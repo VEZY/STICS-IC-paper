@@ -54,3 +54,5 @@ param.sol
 *.mod
 fort.[0-9]*
 !*var.mod
+
+JavaSTICS-11.0.0-STICS-11.0.0
