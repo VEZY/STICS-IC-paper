@@ -356,6 +356,22 @@ file.copy(plant_files, file.path(workspace_v10_single, "plant", basename(plant_f
 lai_files <- all_files_per_usm[grep(".lai$", all_files_per_usm)]
 file.copy(lai_files, file.path(workspace_v10_single, basename(lai_files)), overwrite = TRUE)
 
+
+# Upgrade to v11: (note: you need SticsRFiles v1.6.0 or higher for this to work, or branch https://github.com/SticsRPacks/SticsRFiles/tree/add/xml-upgrades/v11)
+
+workspace_v11 <- "0-data/usms-optim-radiative_v11"
+dir.create(workspace_v11, showWarnings = FALSE)
+
+upgrade_workspace_xml_10_11(
+  workspace_v10_single,
+  javastics = "JavaSTICS-11.0.0-STICS-11.0.0",
+  out_dir = workspace_v11,
+  from_version = "V10.0",
+  target_version = "V11.0",
+  overwrite = TRUE,
+  verbose = TRUE
+)
+
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 dir.create(workspace_v10_single_standard_plants)
 all_files <- list.files(workspace_v10_single, full.names = TRUE) # Important: not recursive as we don't want to include the plant files again
