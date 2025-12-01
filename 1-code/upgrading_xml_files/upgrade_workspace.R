@@ -3,6 +3,7 @@ library("XML")
 
 source("1-code/upgrading_xml_files/upgrade_plant_v85_to_v9.R")
 source("1-code/upgrading_xml_files/upgrade_tec.r")
+source("1-code/upgrading_xml_files/upgrade_ini.r")
 
 upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
   print(paste("Upgrading workspace from V8.5 to V10.0:", workspace_v85))
@@ -59,6 +60,9 @@ upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
       target_version = "V10.0",
       overwrite = TRUE,
     )
+
+    # Fix parameter order: magrain0 should come after lai0
+    fix_ini_parameter_order(file.path(workspace_v10, basename(file)))
   })
 
   # Sols files
