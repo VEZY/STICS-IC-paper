@@ -38,4 +38,5 @@ fix_ini_parameter_order <- function(file) {
 
   # Save the modified XML
   saveXML(xml_doc, file = file)
+  XML::free(xml_doc)
 }

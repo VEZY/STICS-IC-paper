@@ -27,6 +27,7 @@ upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
     attrs_new <- c(format = "real", max = "1.0", min = "1.0E-4")
     SticsRFiles:::add_attrs(xml_doc, path = aangst_path$xpath, named_vector = attrs_new)
     SticsRFiles:::write_xml_file(xml_doc, file, overwrite = TRUE)
+    XML::free(xml_doc@content)
   }
 
   upgrade_aangst(file.path(workspace_v10, basename(file_v8.5_sta)))
@@ -208,7 +209,7 @@ for (i in seq_along(usms_files_per_usm)) { # file = usms_files_per_usm[2]
   }
 }
 SticsRFiles:::write_xml_file(parent_usms_xml, file_usms_single, overwrite = TRUE)
-
+XML::free(parent_usms_xml@content)
 
 # Tec files:
 tec_files_per_usm <- all_files_per_usm[grep("tec.xml$", all_files_per_usm)]
@@ -245,6 +246,7 @@ for (i in ini_auzeville_wfb_idx) { # i = ini_auzeville_wfb_idx[1]
     }
   }
   SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
+  XML::free(usms_xml_doc@content)
 }
 
 ini_to_copy <- ini_files_per_usm[-ini_auzeville_wfb_idx]
@@ -280,6 +282,7 @@ for (i in seq_along(sols_files_per_usm)) { # file = sols_files_per_usm[1]
   })
 }
 SticsRFiles:::write_xml_file(parent_sols_xml, file_sols_single, overwrite = TRUE)
+XML::free(parent_sols_xml@content)
 
 # Climate files:
 clim_files_per_usm <- all_files_per_usm[grep(".[0-9]{4}$", all_files_per_usm)]
@@ -341,6 +344,7 @@ for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
   }
 }
 SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
+XML::free(usms_xml_doc)
 
 # plant files:
 plant_files <- all_files_per_usm[grep("_plt.xml$", all_files_per_usm)]

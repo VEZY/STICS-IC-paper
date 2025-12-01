@@ -110,6 +110,7 @@ upgrade_plant_v85_to_v9 <- function(file_path) {
 
   # Save the modified XML
   saveXML(xml_doc, file = file_path)
+  XML::free(xml_doc)
 
   return(invisible(NULL))
 }

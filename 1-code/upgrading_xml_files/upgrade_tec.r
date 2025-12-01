@@ -31,4 +31,5 @@ fix_irrigauto_stages <- function(file) {
 
   # Save the modified XML
   saveXML(xml_doc, file = file)
+  XML::free(xml_doc)
 }
