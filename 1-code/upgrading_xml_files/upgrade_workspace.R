@@ -1,7 +1,8 @@
 library("SticsRFiles")
 library("XML")
 
-source()
+source("1-code/upgrading_xml_files/upgrade_plant_v85_to_v9.R")
+source("1-code/upgrading_xml_files/upgrade_tec.r")
 
 upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
   print(paste("Upgrading workspace from V8.5 to V10.0:", workspace_v85))
@@ -42,8 +43,10 @@ upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
       param_gen_file = file.path(dir_path_9_2, "param_gen.xml"),
       overwrite = TRUE
     )
-  })
 
+    # Fix stage_start_irrigauto and stage_end_irrigauto to be character instead of integer
+    fix_irrigauto_stages(file.path(workspace_v10, basename(file)))
+  })
 
   # Ini files
   file_v8.5_ini <- list.files(workspace_v85, pattern = "ini.xml", full.names = TRUE)
