@@ -1,6 +1,8 @@
 library("SticsRFiles")
 library("XML")
 
+source()
+
 upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
   print(paste("Upgrading workspace from V8.5 to V10.0:", workspace_v85))
   dir_path_9_2 <- get_examples_path(file_type = "xml", stics_version = "V9.2")
@@ -88,6 +90,7 @@ upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
   file_v8.5_plant <- list.files(file.path(workspace_v85, "plant"), pattern = ".xml", full.names = TRUE)
 
   lapply(file_v8.5_plant, function(file) {
+    # Use the standard conversion from SticsRFiles that applies changes from v9 to v10:
     upgrade_plt_xml(
       file,
       file.path(workspace_v10, "plant"),
@@ -97,6 +100,9 @@ upgrade_v85_to_v10 <- function(workspace_v85, workspace_v10) {
       check_version = TRUE,
       overwrite = TRUE,
     )
+
+    # Further upgrade from v8.5 to v9 structure (other parameters changes):
+    upgrade_plant_v85_to_v9(file.path(workspace_v10, "plant", basename(file)))
   })
 
   # Climate files:
@@ -268,7 +274,6 @@ SticsRFiles:::write_xml_file(parent_sols_xml, file_sols_single, overwrite = TRUE
 
 # Climate files:
 clim_files_per_usm <- all_files_per_usm[grep(".[0-9]{4}$", all_files_per_usm)]
-file.copy(clim_files_per_usm, file.path(workspace_v10_single, basename(clim_files_per_usm)), overwrite = TRUE)
 # Note that climate files are duplicated for usms that share the same climate. By just copy/pasting them,
 # We keep the last one copied, which is fine.
 
@@ -276,33 +281,28 @@ file.copy(clim_files_per_usm, file.path(workspace_v10_single, basename(clim_file
 # These duplicates are "auzevilj.year", "AuzevilleJ.year" and "Climat_Auzeville.year" for some years.
 # We keep the Climat_Auzeville.year files and remove the other duplicates for the same years, and rename the other years in the same format too.
 # Note that we also must update the usms.xml file accordingly.
-clim_files <- list.files(workspace_v10_single, pattern = ".[0-9]{4}$", full.names = TRUE)
-angers_climate_files <- clim_files[grep("angers", basename(clim_files), ignore.case = TRUE)]
+angers_climate_files <- clim_files_per_usm[grep("angers", basename(clim_files_per_usm), ignore.case = TRUE)]
 file.copy(angers_climate_files, file.path(workspace_v10_single, basename(angers_climate_files)), overwrite = TRUE)
 
 auz_climate_files <- grep("auzevil", basename(clim_files_per_usm), ignore.case = TRUE, value = TRUE)
 auz_climate_years <- gsub(".*\\.([0-9]{4})$", "\\1", basename(auz_climate_files))
 
-ref_files <- clim_files_per_usm[grep("Climat_Auzeville", basename(clim_files_per_usm), ignore.case = TRUE)]
-ref_climate_years <- unique(gsub(".*\\.([0-9]{4})$", "\\1", basename(ref_files)))
-file.copy(ref_files, file.path(workspace_v10_single, basename(ref_files)), overwrite = TRUE)
-
-
 # Make a list mapping years to files:
-year_file_map <- sapply(climate_years, function(year) { # year = climate_years[1]
+year_file_map <- sapply(auz_climate_years, function(year) { # year = auz_climate_years[1]
   files_for_year <- clim_files_per_usm[grep(paste0("^(auzevilj|Auzevillej|Climat_Auzeville)\\.", year, "$"), basename(clim_files_per_usm), ignore.case = TRUE)]
   files_for_year
 })
 
-chosen_year_file_map <- sapply(unique(climate_years), function(year) { # year = climate_years[1]
+chosen_year_file_map <- sapply(unique(auz_climate_years), function(year) { # year = auz_climate_years[1]
   files_for_year <- year_file_map[[year]]
   ref_file <- files_for_year[grep("Climat_Auzeville", basename(files_for_year), ignore.case = TRUE)]
   if (length(ref_file) > 0) {
     ref_file <- ref_file[1]
   } else {
     ref_file <- files_for_year[grep("auzevilj", basename(files_for_year))]
-    ref_file <- ref_file[1]
-    if (length(ref_file) == 0) {
+    if (length(ref_file) > 0) {
+      ref_file <- ref_file[1]
+    } else {
       ref_file <- files_for_year[1]
     }
   }
