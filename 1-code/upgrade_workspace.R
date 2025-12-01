@@ -155,6 +155,7 @@ if (length(files_sta) > 0) {
   stop("There are unhandled station files!")
 }
 
+dir.create(workspace_v10_single)
 file.copy(sta_auzeville, file.path(workspace_v10_single, basename(sta_auzeville)), overwrite = TRUE)
 file.copy(file_anger, file.path(workspace_v10_single, basename(file_anger)), overwrite = TRUE)
 
@@ -336,6 +337,7 @@ SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
 
 # To do: .lai files, plant files
 plant_files <- all_files_per_usm[grep("_plt.xml$", all_files_per_usm)]
+dir.create(file.path(workspace_v10_single, "plante"))
 file.copy(plant_files, file.path(workspace_v10_single, "plante", basename(plant_files)), overwrite = TRUE)
 
 # .lai files:
@@ -343,5 +345,7 @@ lai_files <- all_files_per_usm[grep(".lai$", all_files_per_usm)]
 file.copy(lai_files, file.path(workspace_v10_single, basename(lai_files)), overwrite = TRUE)
 
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
+dir.create(workspace_v10_single_standard_plants)
 all_files <- list.files(workspace_v10_single, full.names = TRUE) # Important: not recursive as we don't want to include the plant files again
+file.copy(all_files, file.path(workspace_v10_single_standard_plants, basename(all_files)), overwrite = TRUE)
 standard_plant_files <- list.files(file.path(workspace_v10_single_standard_plants, "plante"), pattern = "_plt.xml$", full.names = TRUE)
