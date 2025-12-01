@@ -247,7 +247,9 @@ for (i in ini_auzeville_wfb_idx) { # i = ini_auzeville_wfb_idx[1]
   SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
 }
 
-file.copy(ini_files_per_usm[-ini_auzeville_wfb_idx], file.path(workspace_v10_single, basename(ini_files_per_usm[-ini_auzeville_wfb_idx])), overwrite = TRUE)
+ini_to_copy <- ini_files_per_usm[-ini_auzeville_wfb_idx]
+ini_to_copy <- ini_to_copy[!duplicated(basename(ini_to_copy))]
+file.copy(ini_to_copy, file.path(workspace_v10_single, basename(ini_to_copy)), overwrite = TRUE)
 # Note: there are other duplicated ini files, but they have the same content, so we just overwrite them (taking the last one).
 # d <- ini_files_per_usm[duplicated(basename(ini_files_per_usm))]
 # grep(basename(d[2]), ini_files_per_usm, value = TRUE)
@@ -281,14 +283,13 @@ SticsRFiles:::write_xml_file(parent_sols_xml, file_sols_single, overwrite = TRUE
 
 # Climate files:
 clim_files_per_usm <- all_files_per_usm[grep(".[0-9]{4}$", all_files_per_usm)]
-# Note that climate files are duplicated for usms that share the same climate. By just copy/pasting them,
-# We keep the last one copied, which is fine.
-
-# But there are still some duplicates that have different names but with the ~same content (same location). We identify them and keep only one copy.
+# Note that climate files are duplicated for usms that share the same climate.
+# There are also some duplicates that have different names but with the ~same content (same location). We identify them and keep only one copy.
 # These duplicates are "auzevilj.year", "AuzevilleJ.year" and "Climat_Auzeville.year" for some years.
 # We keep the Climat_Auzeville.year files and remove the other duplicates for the same years, and rename the other years in the same format too.
 # Note that we also must update the usms.xml file accordingly.
 angers_climate_files <- clim_files_per_usm[grep("angers", basename(clim_files_per_usm), ignore.case = TRUE)]
+angers_climate_files <- angers_climate_files[!duplicated(basename(angers_climate_files))]
 file.copy(angers_climate_files, file.path(workspace_v10_single, basename(angers_climate_files)), overwrite = TRUE)
 
 auz_climate_files <- grep("auzevil", basename(clim_files_per_usm), ignore.case = TRUE, value = TRUE)
@@ -341,11 +342,11 @@ for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
 }
 SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
 
-
-# To do: .lai files, plant files
+# plant files:
 plant_files <- all_files_per_usm[grep("_plt.xml$", all_files_per_usm)]
-dir.create(file.path(workspace_v10_single, "plante"))
-file.copy(plant_files, file.path(workspace_v10_single, "plante", basename(plant_files)), overwrite = TRUE)
+plant_files <- plant_files[!duplicated(basename(plant_files))]
+dir.create(file.path(workspace_v10_single, "plant"))
+file.copy(plant_files, file.path(workspace_v10_single, "plant", basename(plant_files)), overwrite = TRUE)
 
 # .lai files:
 lai_files <- all_files_per_usm[grep(".lai$", all_files_per_usm)]
@@ -355,4 +356,4 @@ file.copy(lai_files, file.path(workspace_v10_single, basename(lai_files)), overw
 dir.create(workspace_v10_single_standard_plants)
 all_files <- list.files(workspace_v10_single, full.names = TRUE) # Important: not recursive as we don't want to include the plant files again
 file.copy(all_files, file.path(workspace_v10_single_standard_plants, basename(all_files)), overwrite = TRUE)
-standard_plant_files <- list.files(file.path(workspace_v10_single_standard_plants, "plante"), pattern = "_plt.xml$", full.names = TRUE)
+standard_plant_files <- list.files(file.path(workspace_v10_single_standard_plants, "plant"), pattern = "_plt.xml$", full.names = TRUE)
