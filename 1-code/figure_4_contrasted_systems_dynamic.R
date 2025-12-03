@@ -18,8 +18,8 @@ source("1-code/functions.R")
 
 # STICS version -----------------------------------------------------------
 
-javastics <- normalizePath("0-javastics", winslash = "/")
-main_dir <- normalizePath("0-data/usms-optim-radiative", winslash = "/")
+javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
+main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
 
@@ -46,6 +46,27 @@ workspace_usms_sc <-
     "Auzeville_wfb-Wheat-SC" = "Wheat_SC_2007"
   )
 
+# Define the variables to simulate ----------------------------------------
+
+sim_variables <- c("hauteur", "lai(n)", "masec(n)", "QNplante", "Qfix")
+# SticsRFiles::get_var_info("Qfix")
+SticsRFiles::gen_varmod(main_dir, sim_variables)
+
+# Generate the txt files
+gen_usms_xml2txt(
+  workspace = main_dir,
+  usm = c(unlist(workspace_usms), unlist(workspace_usms_sc))
+)
+# Setting the mandatory simulations options
+sim_options <- stics_wrapper_options(
+  javastics = javastics,
+  workspace = main_dir
+)
+# SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
+
+# Making the simulations:
+sim <- stics_wrapper(sim_options)$sim_list
+
 worskpaces_paths <- file.path(main_dir, names(workspace_usms))
 worskpaces_paths_sc <- file.path(main_dir, names(workspace_usms_sc))
 
@@ -61,111 +82,55 @@ link_IC_SC <-
 
 # SticsRFiles::get_usms_list("0-data/usms/Auzeville_wfb-Fababean-Wheat-IC/usms.xml")
 
-# Define the variables to simulate ----------------------------------------
-
-sim_variables <- c("hauteur", "lai(n)", "masec(n)", "QNplante", "Qfix")
-# SticsRFiles::get_var_info("Qfix")
-
-# Run the IC simulations -----------------------------------------------------
-
-# usms = SticsRFiles::get_usms_list(usm_path = file.path(workspace_wheat,"usms.xml"))
-mapply(
-  function(x, y) {
-    SticsRFiles::gen_varmod(x, sim_variables)
-    SticsOnR::run_javastics(
-      javastics = javastics,
-      workspace = x,
-      stics_exe = "Stics_IC_v24-05-2022_mac",
-      usm = y
-    )
-  },
-  worskpaces_paths,
-  workspace_usms
-)
-
-sim <- mapply(function(x, y) {
-  get_sim(
-    workspace = x,
-    usm = y,
-    usms_file = file.path(x, "usms.xml")
-  )
-}, worskpaces_paths, workspace_usms)
-names(sim) <- unlist(workspace_usms)
-
-# Run the sole crop simulations -------------------------------------------
-
-mapply(
-  function(x, y) {
-    SticsRFiles::gen_varmod(x, sim_variables)
-    SticsOnR::run_javastics(
-      javastics = javastics,
-      workspace = x,
-      stics_exe = "Stics_IC_v24-05-2022_mac",
-      usm = y
-    )
-  },
-  worskpaces_paths_sc,
-  workspace_usms_sc
-)
-
-sim_sc <- mapply(function(x, y) {
-  get_sim(
-    workspace = x,
-    usm = y,
-    usms_file = file.path(x, "usms.xml")
-  )
-}, worskpaces_paths_sc, workspace_usms_sc)
-names(sim_sc) <- unlist(workspace_usms_sc)
+usms_sc <- sapply(link_IC_SC, unlist)
+usms_ic <- names(link_IC_SC)
 
 # Compute new variables ---------------------------------------------------
 
+sim <- get_sim(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+
 # Add NDFA to sim:
 sim <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim_sc[usms_sc[["p"]]][[1]], sim_sc[usms_sc[["a"]]][[1]])
+  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
   if (!is.null(x$Qfix)) {
     return(x %>% mutate(NDFA = Qfix / QNplante))
   } else {
     x
   }
-}, sim, link_IC_SC[names(sim)], SIMPLIFY = FALSE)
+}, sim[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
 names(sim) <- unlist(workspace_usms)
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- mapply(function(x, y) {
-  get_obs(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-}, worskpaces_paths, workspace_usms)
-names(obs) <- unlist(workspace_usms)
-
-obs_sc <- mapply(function(x, y) {
-  get_obs(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-}, worskpaces_paths_sc, workspace_usms_sc)
-names(obs_sc) <- unlist(workspace_usms_sc)
+obs <- get_obs(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
 
 # Add NDFA to obs:
 obs <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim_sc[usms_sc[["p"]]][[1]], sim_sc[usms_sc[["a"]]][[1]])
+  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
   if (!is.null(x$Qfix)) {
     return(x %>% mutate(NDFA = Qfix / QNplante))
   } else {
     x
   }
-}, obs, link_IC_SC[names(obs)], SIMPLIFY = FALSE)
+}, obs[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
 
 obs <- lapply(obs, function(x) {
-  x[, colnames(x) %in% c(
+  data.frame(x)[, (colnames(x) %in% c(
     "Date", "Dominance", "Plant", SticsRFiles:::var_to_col_names(sim_variables), "NDFA"
-  )]
+  )), drop = FALSE]
 })
+
+# usm_list <- get_usms_list(file.path(main_dir, "usms.xml"))
 
 # Make the plots:
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 # plots = plot(sim,obs=obs, type = "scatter") # dynamic plots just in case
 
-filter(plots$all_situations$data, variable == "masec_n" & Sit_Name == "1Tprecoce2Stardif2012")
+filter(plots$all_situations$data, variable == "masec_n" & sit_name == "1Tprecoce2Stardif2012")
+
 # Statistics --------------------------------------------------------------
 
 stats <-
@@ -206,7 +171,7 @@ df_ic <-
       "tou" = "Sunflower",
       "esc" = "Barley"
     ),
-    Association = recode(Sit_Name,
+    Association = recode(sit_name,
       "IC_PeaBarley_Angers_2003_N0_D50-50" = "Pea-Barley",
       "IC_Wheat_Pea_2005-2006_N0" = "Wheat-Pea (alt.)",
       "IC_Wheat_Pea_2012-2013_N1" = "Wheat-Pea (mix.)",
