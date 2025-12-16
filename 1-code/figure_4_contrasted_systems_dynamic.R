@@ -65,7 +65,11 @@ sim_options <- stics_wrapper_options(
 # SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
 
 # Making the simulations:
-sim <- stics_wrapper(sim_options)$sim_list
+sim <- stics_wrapper(
+  sim_options,
+  situation = c(unlist(workspace_usms), unlist(workspace_usms_sc)),
+  var = sim_variables
+)$sim_list
 
 worskpaces_paths <- file.path(main_dir, names(workspace_usms))
 worskpaces_paths_sc <- file.path(main_dir, names(workspace_usms_sc))
