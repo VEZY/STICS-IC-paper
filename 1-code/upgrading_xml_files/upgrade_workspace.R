@@ -149,8 +149,6 @@ length(all_usms_v10) == length(all_usms)
 
 # Making a single workspace out of all upgraded usms:
 all_files_per_usm <- list.files(workspace_v10_per_usm, full.names = TRUE, recursive = TRUE)
-# filter out the folder with Auzeville-IC-2012 (already included in Auzeville-IC):
-all_files_per_usm <- all_files_per_usm[!grepl("Auzeville-IC-2012|Auzeville-Pea-2012-SC|Auzeville-Wheat-2012-SC", all_files_per_usm)]
 
 # Observation files:
 obs_per_usm <- all_files_per_usm[grep(".obs$", all_files_per_usm)]
@@ -370,6 +368,21 @@ upgrade_workspace_xml_10_11(
   target_version = "V11.0",
   overwrite = TRUE,
   verbose = TRUE
+)
+
+
+upgrade_param_gen_xml_10_11(
+  file.path("JavaSTICS-11.0.0-STICS-11.0.0", "config", "param_gen.xml"),
+  workspace_v11,
+  hauteur_threshold = 0.2,
+  par_to_net = 0.83,
+  overwrite = TRUE
+)
+
+upgrade_param_newform_xml_10_11(
+  file.path("JavaSTICS-11.0.0-STICS-11.0.0", "config", "param_newform.xml"),
+  workspace_v11,
+  overwrite = TRUE
 )
 
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
