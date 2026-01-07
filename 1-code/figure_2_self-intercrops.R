@@ -25,11 +25,11 @@ Sys.setlocale("LC_TIME", "C") # To get the dates in english
 
 # STICS version -----------------------------------------------------------
 
-javastics <- normalizePath("0-javastics", winslash = "/")
+javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
 
-main_dir <- normalizePath("0-data/usms-optim-radiative", winslash = "/")
+main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the variables to simulate ----------------------------------------
 
@@ -41,7 +41,7 @@ to_sum <- c("lai_n", "masec_n", "abso_n", "mafruit", "QNplante", "fapar")
 
 # Run the simulations -----------------------------------------------------
 
-# usms = SticsRFiles::get_usms_list(file = file.path(workspace,"usms.xml"))
+# usms = SticsRFiles::get_usms_list(file = file.path(main_dir,"usms.xml"))
 usms <-
   list(
     "Auzeville-Pea-SC" = c(sc = "SC_Pea_2005-2006_N0", ic = "IC_Pea_Pea_2005-2006_N0"),
@@ -52,7 +52,22 @@ usms <-
     "tourPrecoce2012-SC" = c(sc = "TournPrecoce-SC2012", ic = "TournPrecoce-IC2012")
   )
 
+gen_usms_xml2txt(workspace = main_dir, usm = unlist(usms))
+
+# Setting the mandatory simulations options
+sim_options <- stics_wrapper_options(
+  javastics = javastics,
+  workspace = main_dir,
+)
 # SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
+
+# Making the simulations:
+results <- stics_wrapper(
+  sim_options,
+  situation = unlist(usms),
+  var = sim_variables
+)
+
 
 presentation <- FALSE # FALSE for the paper (white background), TRUE for the presentation
 
@@ -65,13 +80,14 @@ if (presentation) {
 res_scat <- mapply(function(x, y) {
   # x = usms[[1]]
   # y = names(usms)[[1]]
-  workspace <- file.path(main_dir, y)
-  SticsRFiles::gen_varmod(workspace, sim_variables)
-  SticsOnR::run_javastics(
-    javastics = javastics, workspace = workspace,
-    stics_exe = "Stics_IC_v24-05-2022_mac",
-    usm = x
-  )
+  workspace <- main_dir
+  # SticsRFiles::gen_varmod(workspace, sim_variables)
+  # SticsOnR::run_javastics(
+  #   javastics = javastics, workspace = workspace,
+  #   # stics_exe = "stics_modulo_mac",
+  #   usm = x
+  # )
+
   # Get the results
   sim <- get_sim(workspace = workspace, usm = x)
 
@@ -107,7 +123,11 @@ res_scat <- mapply(function(x, y) {
   dates_harvest <- lapply(sim, function(x) x$date_harvest[1])
 
   sim_plot <- lapply(sim, function(u) {
-    select(u, -c(date_harvest, irecs, is_harvested))
+    u <- select(u, -c(date_harvest, irecs, is_harvested))
+    # if ("Dominance" %in% colnames(u)) {
+    #   u <- select(u, -c(Dominance))
+    # }
+    u
   })
   attr(sim_plot, "class") <- "cropr_simulation"
 
