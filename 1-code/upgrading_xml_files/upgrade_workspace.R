@@ -156,7 +156,7 @@ file.copy(obs_per_usm, file.path(workspace_v10_single, basename(obs_per_usm)), o
 
 files_sta <- all_files_per_usm[grep("sta.xml$", all_files_per_usm)]
 # For station files, we have the same station in different files... We take only one and update the values in the usms.xml accordingly:
-files_auzeville_idx = grep("auzevi", files_sta, ignore.case = TRUE)
+files_auzeville_idx <- grep("auzevi", files_sta, ignore.case = TRUE)
 sta_auzeville <- files_sta[grep("Station_Auzeville_sta.xml", files_sta)[1]]
 files_sta <- files_sta[-files_auzeville_idx]
 files_anger_idx <- grep("angers", files_sta, ignore.case = TRUE)
@@ -370,7 +370,6 @@ upgrade_workspace_xml_10_11(
   verbose = TRUE
 )
 
-
 upgrade_param_gen_xml_10_11(
   file.path("JavaSTICS-11.0.0-STICS-11.0.0", "config", "param_gen.xml"),
   workspace_v11,
@@ -384,6 +383,27 @@ upgrade_param_newform_xml_10_11(
   workspace_v11,
   overwrite = TRUE
 )
+
+# Check that the lai files declared in the usms.xml exist in the workspace, and if not remove the reference from the usms.xml file:
+usms_xml_path <- file.path(workspace_v11, "usms.xml")
+usms_xml_doc <- SticsRFiles:::get_xml_doc(usms_xml_path)
+usm_nodes <- SticsRFiles:::get_nodes(usms_xml_doc, "/usms/usm")
+for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
+  # Get all plante nodes within this usm
+  plante_nodes <- XML::getNodeSet(usm_node, "./plante")
+  for (plante_node in plante_nodes) { # plante_node = plante_nodes[[1]]
+    node_lai <- XML::getNodeSet(plante_node, "./flai")
+    if (length(node_lai) > 0) {
+      node_lai <- node_lai[[1]]
+      lai_file <- XML::xmlValue(node_lai)
+      if (lai_file != "null" && !file.exists(file.path(workspace_v11, lai_file))) {
+        XML::xmlValue(node_lai) <- "null"
+      }
+    }
+  }
+}
+SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
+XML::free(usms_xml_doc@content)
 
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 dir.create(workspace_v10_single_standard_plants)
