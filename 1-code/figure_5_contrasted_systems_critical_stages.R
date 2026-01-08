@@ -9,7 +9,7 @@
 
 # Import the packages -----------------------------------------------------
 
-library(ggplot2)
+library(ggplot2) # ggplot2 3.5.1
 library(dplyr)
 library(lubridate)
 library(SticsRPacks) # v0.5.0
@@ -19,8 +19,8 @@ source("1-code/functions.R")
 
 # STICS version -----------------------------------------------------------
 
-javastics <- normalizePath("0-javastics", winslash = "/")
-main_dir <- normalizePath("0-data/usms-optim-radiative", winslash = "/")
+javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
+main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
 
@@ -47,9 +47,6 @@ workspace_usms_sc <-
     "Auzeville_wfb-Wheat-SC" = "Wheat_SC_2007"
   )
 
-worskpaces_paths <- file.path(main_dir, names(workspace_usms))
-worskpaces_paths_sc <- file.path(main_dir, names(workspace_usms_sc))
-
 # Which sole crop usm correspond to a given intercrop system:
 link_IC_SC <-
   list(
@@ -67,61 +64,38 @@ link_IC_SC <-
 sim_variables <- c("lai(n)", "masec(n)", "QNplante", "mafruit", "iflos", "imats", "hauteur", "CNgrain")
 
 # Run the IC simulations -----------------------------------------------------
+SticsRFiles::gen_varmod(main_dir, sim_variables)
 
-mapply(
-  function(x, y) {
-    SticsRFiles::gen_varmod(x, sim_variables)
-    SticsOnR::run_javastics(
-      javastics = javastics,
-      workspace = x,
-      stics_exe = "Stics_IC_v24-05-2022_mac",
-      usm = y
-    )
-  },
-  worskpaces_paths,
-  workspace_usms
+# Generate the txt files
+gen_usms_xml2txt(
+  workspace = main_dir,
+  usm = c(unlist(workspace_usms), unlist(workspace_usms_sc))
 )
-
-sim <- mapply(function(x, y) {
-  get_sim(
-    workspace = x,
-    usm = y,
-    usms_file = file.path(x, "usms.xml")
-  )
-}, worskpaces_paths, workspace_usms)
-names(sim) <- unlist(workspace_usms)
-
-# Run the sole crop simulations -------------------------------------------
-
-mapply(
-  function(x, y) {
-    SticsRFiles::gen_varmod(x, sim_variables)
-    SticsOnR::run_javastics(
-      javastics = javastics,
-      workspace = x,
-      stics_exe = "Stics_IC_v24-05-2022_mac",
-      usm = y
-    )
-  },
-  worskpaces_paths_sc,
-  workspace_usms_sc
+# Setting the mandatory simulations options
+sim_options <- stics_wrapper_options(
+  javastics = javastics,
+  workspace = main_dir
 )
+# SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
 
-sim_sc <- mapply(function(x, y) {
-  get_sim(
-    workspace = x,
-    usm = y,
-    usms_file = file.path(x, "usms.xml")
-  )
-}, worskpaces_paths_sc, workspace_usms_sc)
-names(sim_sc) <- unlist(workspace_usms_sc)
+# Making the simulations:
+sim <- stics_wrapper(
+  sim_options,
+  situation = c(unlist(workspace_usms), unlist(workspace_usms_sc)),
+  var = sim_variables
+)$sim_list
+
+usms_sc <- sapply(link_IC_SC, unlist)
+usms_ic <- names(link_IC_SC)
+
+sim <- get_sim(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
 
 # Compute new variables ---------------------------------------------------
 
 # Add NDFA to sim + put all stages at same value along the whole crop for plotting +
 # make their value relative to ilev:
 sim <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim_sc[usms_sc[["p"]]][[1]], sim_sc[usms_sc[["a"]]][[1]])
+  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
   x <-
     x %>%
@@ -149,34 +123,21 @@ sim <- mapply(function(x, usms_sc) {
   x$Date <- as.POSIXct("2022-08-18")
 
   return(x)
-}, sim, link_IC_SC[names(sim)], SIMPLIFY = FALSE)
-names(sim) <- unlist(workspace_usms)
+}, sim[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- mapply(function(x, y) {
-  obs_df <- get_obs(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-  # Remove duplicated columns:
-  obs_df[[1]] <- obs_df[[1]][, !duplicated(names(obs_df[[1]]))]
-  # mutate(obs_df, day = replace(day, duplicated(ex), NA))
-  return(obs_df)
-}, worskpaces_paths, workspace_usms)
-names(obs) <- unlist(workspace_usms)
-
-obs_sc <- mapply(function(x, y) {
-  obs_df <- get_obs(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-  obs_df[[1]] <- obs_df[[1]][, !duplicated(names(obs_df[[1]]))]
-  obs_df
-}, worskpaces_paths_sc, workspace_usms_sc)
-names(obs_sc) <- unlist(workspace_usms_sc)
-
+obs <- get_obs(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+# Remove duplicated columns:
+obs <- lapply(obs, function(x) {
+  x[, !duplicated(names(x))]
+})
 
 # Add NDFA to obs:
 obs <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim_sc[usms_sc[["p"]]][[1]], sim_sc[usms_sc[["a"]]][[1]])
-  # df_sc = df_sc[,!duplicated(names(df_sc))]
-
+  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
+  df_sc <- df_sc[, !duplicated(names(df_sc))]
   if (!is.null(x$iflos)) {
     x <-
       x %>%
@@ -185,7 +146,6 @@ obs <- mapply(function(x, usms_sc) {
         iflos = ifelse(length(na.omit(.data$iflos)) > 0, na.omit(.data$iflos), NA) %% 365
       )
   }
-
   if (!is.null(x$imats)) {
     x <-
       x %>%
@@ -194,7 +154,6 @@ obs <- mapply(function(x, usms_sc) {
         imats = ifelse(length(na.omit(.data$imats)) > 0, na.omit(.data$imats), NA) %% 365
       )
   }
-
   if (!is.null(x$masec_n)) {
     # We only want the maximum value for masec_n (biomass at harvest):
     x <-
@@ -209,7 +168,6 @@ obs <- mapply(function(x, usms_sc) {
         masec_n = replace(.data$masec_n, is.na(.data$masec_n), na.omit(masec_n))
       )
   }
-
   if (!is.null(x$mafruit)) {
     x <-
       x %>%
@@ -219,7 +177,6 @@ obs <- mapply(function(x, usms_sc) {
         LER = .data$mafruit / max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)], na.rm = TRUE)
       )
   }
-
   if (!is.null(x$CNgrain)) {
     x <-
       x %>%
@@ -228,7 +185,6 @@ obs <- mapply(function(x, usms_sc) {
         CNgrain = replace(.data$CNgrain, is.na(.data$CNgrain), na.omit(CNgrain))
       )
   }
-
   if (!is.null(x$hauteur)) {
     # We only want the maximum value for QNplante (N at harvest):
     x <-
@@ -243,7 +199,6 @@ obs <- mapply(function(x, usms_sc) {
         hauteur = replace(.data$hauteur, is.na(.data$hauteur), unique(na.omit(hauteur))),
       )
   }
-
   if (!is.null(x$QNplante)) {
     # We only want the maximum value for QNplante (N at harvest):
     x <-
@@ -259,7 +214,6 @@ obs <- mapply(function(x, usms_sc) {
         QNplante = replace(.data$QNplante, is.na(.data$QNplante), na.omit(QNplante)),
       )
   }
-
   if (!is.null(x$lai_n)) {
     # Same for LAI, we want the maximum LAI:
     x <-
@@ -284,9 +238,15 @@ obs <- mapply(function(x, usms_sc) {
   x$Date <- as.POSIXct("2022-08-18")
 
   return(x)
-}, obs, link_IC_SC[names(obs)], SIMPLIFY = FALSE)
+}, obs[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
 
 # Make the plots:
+plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
+
+# detach(package:CroPlotR)
+# library(CroPlotR)
+# plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
+devtools::load_all("/Users/rvezy/Documents/dev/SticsRPacks/CroPlotR")
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 
 # Statistics --------------------------------------------------------------
@@ -522,3 +482,36 @@ df_LER <-
 write.csv(df_LER, "2-outputs/stats/stats_LER.csv", row.names = FALSE)
 
 mean(df_LER$nerror)
+
+
+
+plot(sim$`SC_Pea_2005-2006_N0`$hauteur)
+
+
+sim_pea <- stics_wrapper(
+  sim_options,
+  situation = "SC_Pea_2005-2006_N0",
+  var = c(sim_variables, "somupvtsem")
+)$sim_list
+
+sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
+
+plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
+plot(sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
+plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem)
+
+obs
+
+P_hautbase <- 0.0
+P_hautmax <- 0.883333333333333
+P_haut_dev_k = 0.0113605979397447
+P_haut_dev_x0 = 685.395497474724
+somupvtsem <- sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
+potential_height <- P_hautbase + P_hautmax / (1 + exp(-P_haut_dev_k * (somupvtsem - P_haut_dev_x0)))
+
+plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
+lines(sim_pea$`SC_Pea_2005-2006_N0`$Date, potential_height, col = "red")
+
+plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
+lines(sim_pea$`SC_Pea_2005-2006_N0`$Date, potential_height, col = "red")
+points(obs$`SC_Pea_2005-2006_N0`$Date, obs$`SC_Pea_2005-2006_N0`$hauteur, col = "blue", pch = 16)
