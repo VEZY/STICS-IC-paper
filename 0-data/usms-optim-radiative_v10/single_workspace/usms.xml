@@ -14,14 +14,14 @@
     <plante dominance="1">
       <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
       <ftec>1Tournesol2012_tec.xml</ftec>
-      <flai>mais.lai</flai>
-      <fobs>null</fobs>
+      <flai>null</flai>
+      <fobs>1Tprecoce2Stardif2012p.obs</fobs>
     </plante>
     <plante dominance="2">
       <fplt>soybeanAssoTardif_plt.xml</fplt>
       <ftec>2Soja2012_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>null</fobs>
+      <fobs>1Tprecoce2Stardif2012a.obs</fobs>
     </plante>
   </usm>
   <usm nom="IC_PeaBarley_Angers_2003_N0_D50-50">
@@ -192,6 +192,30 @@
       <fobs>Wheat_SC_2007.obs</fobs>
     </plante>
   </usm>
+  <usm nom="IC_Wheat_Pea_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>578</datefin>
+    <finit>IC_Wheat_Pea_2012-2013_N1_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>2</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Wheat_Eric_plt.xml</fplt>
+      <ftec>IC_Wheat_Pea_2012-2013_N1p_tec.xml</ftec>
+      <flai>defaut.lai</flai>
+      <fobs>null</fobs>
+    </plante>
+    <plante dominance="2">
+      <fplt>Pea_Eric_plt.xml</fplt>
+      <ftec>IC_Wheat_Pea_2012-2013_N1a_tec.xml</ftec>
+      <flai>defaut.lai</flai>
+      <fobs>null</fobs>
+    </plante>
+  </usm>
   <usm nom="IC_Wheat_Pea_2005-2006_N0">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
@@ -214,6 +238,24 @@
       <ftec>IC_Wheat_Pea_2005-2006_N0a_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
+    </plante>
+  </usm>
+  <usm nom="SC_Pea_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>575</datefin>
+    <finit>SC_2012-2013_N0_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>1</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Pea_Eric_plt.xml</fplt>
+      <ftec>SC_Pea_2012-2013_N1_tec.xml</ftec>
+      <flai>defaut.lai</flai>
+      <fobs>SC_Pea_2012-2013_N1.obs</fobs>
     </plante>
   </usm>
   <usm nom="SC_Pea_2005-2006_N0">
@@ -256,6 +298,24 @@
       <ftec>IC_Pea_2005-2006_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
+    </plante>
+  </usm>
+  <usm nom="SC_Wheat_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>578</datefin>
+    <finit>SC_2012-2013_N1_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>1</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Wheat_Eric_plt.xml</fplt>
+      <ftec>SC_Wheat_2012-2013_N1_tec.xml</ftec>
+      <flai>SC_Wheat_2012-2013_N1.lai</flai>
+      <fobs>SC_Wheat_2012-2013_N1.obs</fobs>
     </plante>
   </usm>
   <usm nom="SC_Wheat_2005-2006_N0">
@@ -391,4 +451,3 @@
     </plante>
   </usm>
 </usms>
-

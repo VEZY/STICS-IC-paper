@@ -14,7 +14,7 @@
     <plante dominance="1">
       <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
       <ftec>1Tournesol2012_tec.xml</ftec>
-      <flai>mais.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
@@ -122,7 +122,7 @@
     <plante dominance="1">
       <fplt>Plant_FabaBean_plt.xml</fplt>
       <ftec>ITK_2007_SC_mix_Fb_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>Fababean_SC_2007.obs</fobs>
     </plante>
   </usm>
@@ -140,13 +140,13 @@
     <plante dominance="1">
       <fplt>Plant_FabaBean_plt.xml</fplt>
       <ftec>ITK_2007_IC_mix_Fb_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>Plant_FabaBean_plt.xml</fplt>
       <ftec>ITK_2007_IC_mix_Fb_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
@@ -164,13 +164,13 @@
     <plante dominance="1">
       <fplt>Plant_FabaBean_plt.xml</fplt>
       <ftec>ITK_2007_IC_row_Fb_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>Wheat_remi_plt.xml</fplt>
       <ftec>ITK_2007_IC_row_Wh_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
@@ -188,8 +188,32 @@
     <plante dominance="1">
       <fplt>Wheat_remi_plt.xml</fplt>
       <ftec>ITK_2007_SC_mix_Wh_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>Wheat_SC_2007.obs</fobs>
+    </plante>
+  </usm>
+  <usm nom="IC_Wheat_Pea_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>578</datefin>
+    <finit>IC_Wheat_Pea_2012-2013_N1_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>2</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Wheat_Eric_plt.xml</fplt>
+      <ftec>IC_Wheat_Pea_2012-2013_N1p_tec.xml</ftec>
+      <flai>null</flai>
+      <fobs>null</fobs>
+    </plante>
+    <plante dominance="2">
+      <fplt>Pea_Eric_plt.xml</fplt>
+      <ftec>IC_Wheat_Pea_2012-2013_N1a_tec.xml</ftec>
+      <flai>null</flai>
+      <fobs>null</fobs>
     </plante>
   </usm>
   <usm nom="IC_Wheat_Pea_2005-2006_N0">
@@ -206,14 +230,32 @@
     <plante dominance="1">
       <fplt>Wheat_Eric_plt.xml</fplt>
       <ftec>IC_Wheat_Pea_2005-2006_N0p_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>Pea_Eric_plt.xml</fplt>
       <ftec>IC_Wheat_Pea_2005-2006_N0a_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
+    </plante>
+  </usm>
+  <usm nom="SC_Pea_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>575</datefin>
+    <finit>SC_2012-2013_N0_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>1</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Pea_Eric_plt.xml</fplt>
+      <ftec>SC_Pea_2012-2013_N1_tec.xml</ftec>
+      <flai>null</flai>
+      <fobs>SC_Pea_2012-2013_N1.obs</fobs>
     </plante>
   </usm>
   <usm nom="SC_Pea_2005-2006_N0">
@@ -230,7 +272,7 @@
     <plante dominance="1">
       <fplt>Pea_Eric_plt.xml</fplt>
       <ftec>SC_Pea_2005-2006_N0_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>SC_Pea_2005-2006_N0.obs</fobs>
     </plante>
   </usm>
@@ -248,14 +290,32 @@
     <plante dominance="1">
       <fplt>Pea_Eric_plt.xml</fplt>
       <ftec>IC_Pea_2005-2006_N0_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>Pea_Eric_plt.xml</fplt>
       <ftec>IC_Pea_2005-2006_N0_tec.xml</ftec>
-      <flai>defaut.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
+    </plante>
+  </usm>
+  <usm nom="SC_Wheat_2012-2013_N1">
+    <datedebut>269</datedebut>
+    <datefin>578</datefin>
+    <finit>SC_2012-2013_N1_ini.xml</finit>
+    <nomsol>AuzAS13-N1</nomsol>
+    <fstation>Station_Auzeville_sta.xml</fstation>
+    <fclim1>Climat_Auzeville.2012</fclim1>
+    <fclim2>Climat_Auzeville.2013</fclim2>
+    <culturean>0</culturean>
+    <nbplantes>1</nbplantes>
+    <codesimul>0</codesimul>
+    <plante dominance="1">
+      <fplt>Wheat_Eric_plt.xml</fplt>
+      <ftec>SC_Wheat_2012-2013_N1_tec.xml</ftec>
+      <flai>SC_Wheat_2012-2013_N1.lai</flai>
+      <fobs>SC_Wheat_2012-2013_N1.obs</fobs>
     </plante>
   </usm>
   <usm nom="SC_Wheat_2005-2006_N0">
@@ -320,7 +380,7 @@
     <plante dominance="1">
       <fplt>soybeanAssoTardif_plt.xml</fplt>
       <ftec>Soja-SC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>SojaTardif-SC2012.obs</fobs>
     </plante>
   </usm>
@@ -338,13 +398,13 @@
     <plante dominance="1">
       <fplt>soybeanAssoTardif_plt.xml</fplt>
       <ftec>Soja-IC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>soybeanAssoTardif_plt.xml</fplt>
       <ftec>Soja-IC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
@@ -362,7 +422,7 @@
     <plante dominance="1">
       <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
       <ftec>Tournesol-SC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>TournPrecoce-SC2012.obs</fobs>
     </plante>
   </usm>
@@ -380,13 +440,13 @@
     <plante dominance="1">
       <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
       <ftec>Tournesol-IC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
       <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
       <ftec>Tournesol-IC2012_tec.xml</ftec>
-      <flai>sortie.lai</flai>
+      <flai>null</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
