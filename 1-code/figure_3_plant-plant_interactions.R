@@ -19,14 +19,11 @@ Sys.setlocale("LC_TIME", "C") # To get the dates in english
 
 # STICS version -----------------------------------------------------------
 
-javastics <- normalizePath("0-javastics", winslash = "/")
+javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
 
-# Define the workspaces ---------------------------------------------------
+# Define the workspace ---------------------------------------------------
 
-workspace_wheat <- "0-data/usms-optim-radiative/Auzeville-Wheat-SC"
-workspace_pea <- "0-data/usms-optim-radiative/Auzeville-Pea-SC"
-workspace_wheat_pea <- "0-data/usms-optim-radiative/Auzeville-IC"
-workspaces <- list(wheat = workspace_wheat, pea = workspace_pea, wheat_pea = workspace_wheat_pea)
+workspace <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the variables to simulate ----------------------------------------
 
@@ -42,21 +39,27 @@ usms_pea <- "SC_Pea_2005-2006_N0"
 usms_wheat_pea <- "IC_Wheat_Pea_2005-2006_N0"
 usms <- list(wheat = usms_wheat, pea = usms_pea, wheat_pea = usms_wheat_pea)
 
-lapply(workspaces, function(x) SticsRFiles::gen_varmod(x, sim_variables))
+SticsRFiles::gen_varmod(workspace, sim_variables)
 
+gen_usms_xml2txt(workspace = workspace, usm = unlist(usms))
 
-mapply(function(x, y) {
-  SticsOnR::run_javastics(
-    javastics = javastics,
-    workspace = normalizePath(x, winslash = "/"),
-    stics_exe = "Stics_IC_v24-05-2022_mac",
-    usm = y
-  )
-}, workspaces, usms)
+# Setting the mandatory simulations options
+sim_options <- stics_wrapper_options(
+  javastics = javastics,
+  workspace = workspace,
+)
 
-sim <- mapply(function(x, y) {
-  get_sim(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-}, workspaces, usms)
+# Making the simulations:
+res <- stics_wrapper(
+  sim_options,
+  situation = unlist(usms),
+  var = sim_variables
+)
+
+sim <- get_sim(workspace = workspace, usm = unlist(usms), usms_file = file.path(workspace, "usms.xml"))
+# sim <- mapply(function(x, y) {
+#   get_sim(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
+# }, workspaces, usms)
 
 # Add NDFA to sim:
 sim <- lapply(sim, function(x) {
@@ -76,21 +79,18 @@ sim <- lapply(sim, function(x) {
   plants <- unique(x$Plant)
   for (i in 1:length(plants)) {
     jul_rec <- unique(x$irecs[x$Plant == plants[i]])[2]
-    x$date_harvest[x$Plant == plants[i]] <- x$Date[x$Plant == plants[i] & x$irecs == jul_rec][1]
+    x$Date_harvest[x$Plant == plants[i]] <- x$Date[x$Plant == plants[i] & x$irecs == jul_rec][1]
   }
 
-  x$date_harvest <- as.POSIXct(x$date_harvest, tz = "UTC")
+  x$Date_harvest <- as.POSIXct(x$Date_harvest, tz = "UTC")
+  x <- select(x, -irecs)
   return(x)
 })
-names(sim) <- usms
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations
 
-obs <- mapply(function(x, y) {
-  get_obs(workspace = x, usm = y, usms_file = file.path(x, "usms.xml"))
-}, workspaces, usms)
-names(obs) <- usms
+obs <- get_obs(workspace = workspace, usm = unlist(usms), usms_file = file.path(workspace, "usms.xml"))
 
 # Add NDFA to obs:
 obs <- lapply(obs, function(x) {
@@ -112,6 +112,7 @@ obs_sd <- lapply(obs, function(x) {
   if (length(sd_vars) > 1) {
     sd_df <- x[c(1, sd_vars)]
     sd_df$Plant <- x$Plant
+    sd_df$Dominance <- x$Dominance
     colnames(sd_df) <- gsub("_sd", "", colnames(sd_df))
   } else {
     sd_df <- NULL
@@ -135,8 +136,11 @@ obs <- lapply(obs, function(x) {
   return(x[, vars])
 })
 
+# Order observation list as simulations:
+obs <- obs[names(sim)]
+obs_sd <- obs_sd[names(sim)]
 # Make the plots:
-plots <- plot(sim, obs = obs, obs_sd = obs_sd)
+plots <- plot(sim, obs = obs)
 # plots_sd <- plot(sim, obs = obs, obs_sd = obs_sd)
 
 # Computing per ha for both sole crops and intercrops:
@@ -156,24 +160,24 @@ IC_sum <-
     Observed = ifelse(variable %in% to_sum_obs,
       Observed * 2,
       Observed
-    ),
-    Obs_SD = ifelse(variable %in% to_sum_obs,
-      Obs_SD * 2,
-      Obs_SD
-    )
+    ) # ,
+    # Obs_SD = ifelse(variable %in% to_sum_obs,
+    #   Obs_SD * 2,
+    #   Obs_SD
+    # )
   ) %>%
   mutate(
     System = "Intercrop",
     Plant = ifelse(Plant == "poi", "bold(Pea)", "bold(Wheat)"),
-    Date_harvest = unique(sim$`IC_Wheat_Pea_2005-2006_N0`$date_harvest)
+    Date_harvest = unique(sim$`IC_Wheat_Pea_2005-2006_N0`$Date_harvest)
   )
 
 SC_sum <-
   dplyr::bind_rows(
     plots$`SC_Wheat_2005-2006_N0`$data %>%
-      mutate(Plant = "bold(Wheat)", Date_harvest = unique(sim$`SC_Wheat_2005-2006_N0`$date_harvest)),
+      mutate(Plant = "bold(Wheat)", Date_harvest = unique(sim$`SC_Wheat_2005-2006_N0`$Date_harvest)),
     plots$`SC_Pea_2005-2006_N0`$data %>%
-      mutate(Plant = "bold(Pea)", Date_harvest = unique(sim$`SC_Pea_2005-2006_N0`$date_harvest))
+      mutate(Plant = "bold(Pea)", Date_harvest = unique(sim$`SC_Pea_2005-2006_N0`$Date_harvest))
   ) %>%
   mutate(System = "Sole crop")
 
@@ -205,7 +209,7 @@ stats <-
 stat_diff <-
   pivot_wider(stats, names_from = Plant, values_from = c(diff_sim, diff_obs)) %>%
   select(variable, diff_obs_Pea, diff_sim_Pea, diff_obs_Wheat, diff_sim_Wheat) %>%
-  mutate(across(is.numeric, ~ round(.x, 0))) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 0))) %>%
   mutate(
     variable =
       recode(
@@ -229,6 +233,7 @@ write.csv(stat_diff, file = "2-outputs/stats/Table.1_Plant_interactions.csv", ro
 
 numbering <-
   df %>%
+  filter(variable != "Date_harvest") %>%
   group_by(variable) %>%
   summarize(Plant = unique(Plant), y = max(Simulated)) %>%
   group_by(Plant) %>%
@@ -268,6 +273,9 @@ if (presentation) {
 df_harvest <- df
 df_harvest$Simulated[df_harvest$Date >= df_harvest$Date_harvest] <- NA
 max_harvest_date <- max(df_harvest$Date_harvest)
+df_harvest <- select(df_harvest, -Date_harvest)
+df_harvest <- filter(df_harvest, variable != "Date_harvest")
+
 p <-
   df_harvest %>%
   mutate(
@@ -291,12 +299,12 @@ p <-
   ) %>%
   ggplot(aes(x = Date, color = System, fill = System)) +
   geom_line(aes(y = Simulated, lty = System), lwd = 1.3) +
-  geom_errorbar(
-    aes(y = Observed, ymin = Observed - Obs_SD, ymax = Observed + Obs_SD),
-    show.legend = FALSE, lwd = 0.8,
-    # shape = 21, stroke = 1.5, colour = "#F49690", size = 1.5,
-    na.rm = TRUE
-  ) +
+  # geom_errorbar(
+  #   aes(y = Observed, ymin = Observed - Obs_SD, ymax = Observed + Obs_SD),
+  #   show.legend = FALSE, lwd = 0.8,
+  #   # shape = 21, stroke = 1.5, colour = "#F49690", size = 1.5,
+  #   na.rm = TRUE
+  # ) +
   geom_point(aes(y = Observed, shape = System), size = 1.5, stroke = 1.5) +
   facet_grid(
     scales = "free_y", cols = vars(Plant), rows = vars(variable),
@@ -307,7 +315,7 @@ p <-
     x = as.POSIXct("2005-11-30 UTC", tz = "UTC"),
     aes(y = y, label = plot_nb), inherit.aes = FALSE,
     data = numbering, hjust = 0, size = 3.1,
-    label.size = NA, fontface = "bold",
+    linewidth = NA, fontface = "bold",
     parse = FALSE, color = text_color,
     fill = if (presentation) {
       "#2F2F31"
