@@ -9,11 +9,13 @@
 
 # Import the packages -----------------------------------------------------
 
+# remotes::install_version("ggplot2", version = "3.5.1", dependencies = FALSE)
 library(ggplot2) # ggplot2 3.5.1
 library(dplyr)
 library(lubridate)
 library(SticsRPacks) # v0.5.0
 source("1-code/functions.R")
+# detach(package:CroPlotR, unload = TRUE)
 
 # Define javaStics installation -------------------------------------------
 
@@ -88,17 +90,18 @@ sim <- stics_wrapper(
 usms_sc <- sapply(link_IC_SC, unlist)
 usms_ic <- names(link_IC_SC)
 
-sim <- get_sim(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+sim <- get_sim(workspace = main_dir, usm = c(unlist(workspace_usms), unlist(workspace_usms_sc)), usms_file = file.path(main_dir, "usms.xml"))
 
 # Compute new variables ---------------------------------------------------
 
 # Add NDFA to sim + put all stages at same value along the whole crop for plotting +
 # make their value relative to ilev:
-sim <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
+sim <- sapply(usms_ic, function(usm_ic) {
+  usm_sc <- link_IC_SC[[usm_ic]]
+  df_sc <- bind_rows(sim[usm_sc[["p"]]][[1]], sim[usm_sc[["a"]]][[1]])
 
-  x <-
-    x %>%
+  df <-
+    sim[[usm_ic]] %>%
     group_by(Plant) %>%
     mutate(
       iflos = unique(as.integer(.data$iflos))[2] %% 365,
@@ -114,30 +117,34 @@ sim <- mapply(function(x, usms_sc) {
       LER = max(.data$mafruit) / max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)])
     )
 
-  if (!is.null(x$Qfix)) {
-    x <- x %>% mutate(NDFA = Qfix / QNplante)
+  if (!is.null(df$Qfix)) {
+    df <- df %>% mutate(NDFA = Qfix / QNplante)
   }
 
   # Take the first row only
-  x <- filter(group_by(x, Plant), .data$Date == min(.data$Date))
-  x$Date <- as.POSIXct("2022-08-18")
+  df <- filter(group_by(df, Plant), .data$Date == min(.data$Date))
+  df$Date <- as.POSIXct("2022-08-18")
 
-  return(x)
-}, sim[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
+  return(df)
+}, simplify = FALSE)
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- get_obs(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+obs <- get_obs(workspace = main_dir, usm = c(unlist(workspace_usms), unlist(workspace_usms_sc)), usms_file = file.path(main_dir, "usms.xml"))
 # Remove duplicated columns:
 obs <- lapply(obs, function(x) {
   x[, !duplicated(names(x))]
 })
 
 # Add NDFA to obs:
-obs <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
+obs <- sapply(usms_ic, function(usm_ic) {
+  # usm_ic <- "Fababean_Wheat_IC_2007"
+
+  usm_sc <- link_IC_SC[[usm_ic]]
+  df_sc <- bind_rows(obs[usm_sc[["p"]]][[1]], obs[usm_sc[["a"]]][[1]])
   df_sc <- df_sc[, !duplicated(names(df_sc))]
+  x <- obs[[usm_ic]]
   if (!is.null(x$iflos)) {
     x <-
       x %>%
@@ -238,16 +245,12 @@ obs <- mapply(function(x, usms_sc) {
   x$Date <- as.POSIXct("2022-08-18")
 
   return(x)
-}, obs[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
+}, simplify = FALSE)
+
 
 # Make the plots:
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
-
-# detach(package:CroPlotR)
-# library(CroPlotR)
-# plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
-devtools::load_all("/Users/rvezy/Documents/dev/SticsRPacks/CroPlotR")
-plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
+# devtools::load_all("/Users/rvezy/Documents/dev/SticsRPacks/CroPlotR")
 
 # Statistics --------------------------------------------------------------
 
@@ -260,7 +263,7 @@ stats <-
   mutate(RMSEu_stdobs = RMSEu / sd_obs, RMSEs_stdobs = RMSEs / sd_obs) %>%
   select(-group, -situation) %>%
   filter(variable != "Qfix") %>%
-  mutate(across(is.numeric, ~ round(.x, 2))) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
   mutate(
     variable =
       recode_factor(
