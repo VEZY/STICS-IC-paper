@@ -10,10 +10,10 @@
 # Import the packages -----------------------------------------------------
 
 # remotes::install_version("ggplot2", version = "3.5.1", dependencies = FALSE)
-library(ggplot2) # ggplot2 3.5.1
+library(ggplot2) # ggplot2 4.0.1
 library(dplyr)
 library(lubridate)
-library(SticsRPacks) # v0.5.0
+library(SticsRPacks) # v0.7.1
 source("1-code/functions.R")
 # detach(package:CroPlotR, unload = TRUE)
 
@@ -254,9 +254,9 @@ plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 
 # Statistics --------------------------------------------------------------
 
-filter(plots$all_situations$data, variable == "mafruit" & Sit_Name == "1Tprecoce2Stardif2012")
+filter(plots$all_situations$data, var == "mafruit" & sit_name == "1Tprecoce2Stardif2012")
 
-filter(plots$all_situations$data, variable == "mafruit" & Sit_Name == "IC_PeaBarley_Angers_2003_N0_D50-50")
+filter(plots$all_situations$data, var == "mafruit" & sit_name == "IC_PeaBarley_Angers_2003_N0_D50-50")
 
 stats <-
   summary(sim, obs = obs, stats = c("n_obs", "MAPE", "EF", "RMSE", "nRMSE", "Bias", "RMSEu", "RMSEs", "sd_obs")) %>%
@@ -281,8 +281,8 @@ stats <-
         .ordered = TRUE
       )
   ) %>%
-  rename(n = n_obs) %>%
-  arrange(variable)
+  rename(n = n_obs, var = variable) %>%
+  arrange(var)
 stats
 
 write.csv(stats, "2-outputs/stats/stats_constrasted_systems.csv")
@@ -291,7 +291,7 @@ write.csv(stats, "2-outputs/stats/stats_constrasted_systems.csv")
 
 df_ic <-
   plots$all_situations$data %>%
-  filter(variable != "Qfix") %>%
+  filter(var != "Qfix") %>%
   mutate(
     Plant = recode(Plant,
       "poi" = "Pea",
@@ -302,15 +302,15 @@ df_ic <-
       "esc" = "Barley"
     ),
     Association = recode(
-      Sit_Name,
+      sit_name,
       "IC_PeaBarley_Angers_2003_N0_D50-50" = "Pea-Barley",
       "IC_Wheat_Pea_2005-2006_N0" = "Wheat-Pea (alt.)",
       "IC_Wheat_Pea_2012-2013_N1" = "Wheat-Pea (mix.)",
       "1Tprecoce2Stardif2012" = "Sunflower-Soybean",
       "Fababean_Wheat_IC_2007" = "Fababean-Wheat"
     ),
-    variable = recode_factor(
-      variable,
+    var = recode_factor(
+      var,
       "iflos" = "Flowering~(Julian~day)",
       "imats" = "Maturity~(Julian~day)",
       "hauteur" = "Max.~height~(m)",
@@ -323,7 +323,7 @@ df_ic <-
       "LER" = "Partial~LER"
     )
   ) %>%
-  arrange(variable)
+  arrange(var)
 
 # make a dataframe with custom limits for each facet of the plot:
 var_ <- c(
@@ -339,22 +339,22 @@ var_ <- c(
 )
 
 df_limits <- data.frame(
-  variable = factor(var_, levels = unique(var_), ordered = TRUE),
+  var = factor(var_, levels = unique(var_), ordered = TRUE),
   Observed = c(100, 300, 100, 300, 0, 2, 0, 4, 0, 10, 0, 4.5, 0, 250, 0, 4, 0, 1),
   # ymax = c(300, 300, 4, 10, 20, 10, 200, 100, 5, 1)
   Simulated = c(300, 100, 300, 100, 2, 0, 4, 0, 10, 0, 4.5, 0, 250, 0, 4, 0, 1, 0)
 ) %>%
-  arrange(variable)
+  arrange(var)
 
 fig_num <-
   df_limits %>%
-  group_by(variable) %>%
+  group_by(var) %>%
   summarise(
     y = max(Simulated, Observed),
     ymin = min(Simulated, Observed),
   ) %>%
-  mutate(plot_index = paste0(order(variable), ".")) %>%
-  arrange(variable)
+  mutate(plot_index = paste0(order(var), ".")) %>%
+  arrange(var)
 
 # Plotting
 presentation <- FALSE # FALSE for the paper (white background), TRUE for the presentation
@@ -389,7 +389,7 @@ p <-
       y = y - (y - ymin) * 0.33,
       label = paste0("EF:", EF, "\nnRMSE:", nRMSE, "\nRMSE:", RMSE, "\nBias:", Bias, "\nn:", n)
     ),
-    data = left_join(stats, fig_num, by = "variable"), hjust = 0, size = 2.6,
+    data = left_join(stats, fig_num, by = "var"), hjust = 0, size = 2.6,
     label.size = NA, inherit.aes = FALSE,
     parse = FALSE, color = text_color,
     fill = if (presentation) {
@@ -398,7 +398,7 @@ p <-
       "transparent"
     }
   ) +
-  facet_wrap(vars(variable),
+  facet_wrap(vars(var),
     scales = "free",
     ncol = if (presentation) {
       5
@@ -468,7 +468,7 @@ if (!presentation) {
 
 df_LER <-
   df_ic %>%
-  filter(variable == "Partial~LER") %>%
+  filter(var == "Partial~LER") %>%
   group_by(Association, Plant) %>%
   summarise(
     Simulated = unique(Simulated),

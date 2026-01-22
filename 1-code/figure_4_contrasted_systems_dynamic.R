@@ -133,7 +133,7 @@ obs <- lapply(obs, function(x) {
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 # plots = plot(sim,obs=obs, type = "scatter") # dynamic plots just in case
 
-filter(plots$all_situations$data, variable == "masec_n" & sit_name == "1Tprecoce2Stardif2012")
+filter(plots$all_situations$data, var == "masec_n" & sit_name == "1Tprecoce2Stardif2012")
 
 # Statistics --------------------------------------------------------------
 
@@ -155,8 +155,8 @@ stats <-
         "NDFA" = "NDFA~('%')"
       )
   ) %>%
-  rename(n = n_obs) %>%
-  arrange(variable)
+  rename(n = n_obs, var = variable) %>%
+  arrange(var)
 stats
 
 write.csv(stats, "2-outputs/stats/stats_constrasted_systems_all.csv")
@@ -182,7 +182,7 @@ df_ic <-
       "1Tprecoce2Stardif2012" = "Sunflower-Soybean",
       "Fababean_Wheat_IC_2007" = "Fababean-Wheat"
     ),
-    variable = recode(variable,
+    var = recode(var,
       "lai_n" = "LAI~(m^{2}~m^{-2})",
       "masec_n" = "Biomass~(t~ha^{-1})",
       "Qfix" = "N~Fix.~(kg~N~ha^{-1})",
@@ -191,17 +191,17 @@ df_ic <-
       "NDFA" = "NDFA~('%')"
     )
   ) %>%
-  arrange(variable)
+  arrange(var)
 
 fig_num <-
   df_ic %>%
-  group_by(variable) %>%
+  group_by(var) %>%
   summarise(
     y = max(Simulated, Observed),
     ymin = min(Simulated, Observed),
   ) %>%
-  mutate(plot_index = paste0(order(variable), ".")) %>%
-  arrange(variable)
+  mutate(plot_index = paste0(order(var), ".")) %>%
+  arrange(var)
 fig_num
 
 
@@ -247,7 +247,7 @@ p <-
       "transparent"
     }
   ) +
-  facet_wrap(variable ~ .,
+  facet_wrap(var ~ .,
     scales = "free",
     ncol = if (presentation) {
       5

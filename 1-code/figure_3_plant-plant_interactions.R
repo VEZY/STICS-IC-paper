@@ -77,12 +77,13 @@ sim <- lapply(sim, function(x) {
   }
 
   plants <- unique(x$Plant)
-  for (i in 1:length(plants)) {
+  for (i in seq_along(plants)) {
     jul_rec <- unique(x$irecs[x$Plant == plants[i]])[2]
     x$Date_harvest[x$Plant == plants[i]] <- x$Date[x$Plant == plants[i] & x$irecs == jul_rec][1]
   }
 
   x$Date_harvest <- as.POSIXct(x$Date_harvest, tz = "UTC")
+
   x <- select(x, -irecs)
   return(x)
 })
@@ -151,20 +152,20 @@ to_sum_sim <- c(to_sum_obs, "fapar")
 
 IC_sum <-
   plots$`IC_Wheat_Pea_2005-2006_N0`$data %>%
-  group_by(Date, variable, Plant) %>%
+  group_by(Date, var, Plant) %>%
   summarise(
-    Simulated = ifelse(variable %in% to_sum_sim,
+    Simulated = ifelse(var %in% to_sum_sim,
       Simulated * 2, # To give a full 1ha surface of production
       Simulated
     ),
-    Observed = ifelse(variable %in% to_sum_obs,
+    Observed = ifelse(var %in% to_sum_obs,
       Observed * 2,
       Observed
-    ) # ,
-    # Obs_SD = ifelse(variable %in% to_sum_obs,
-    #   Obs_SD * 2,
-    #   Obs_SD
-    # )
+    ),
+    Obs_SD = ifelse(var %in% to_sum_obs,
+      Obs_SD * 2,
+      Obs_SD
+    )
   ) %>%
   mutate(
     System = "Intercrop",
@@ -181,18 +182,18 @@ SC_sum <-
   ) %>%
   mutate(System = "Sole crop")
 
-df <- bind_rows(IC_sum, SC_sum) %>% filter(variable != "Qfix" & variable != "fapar")
+df <- bind_rows(IC_sum, SC_sum) %>% filter(var != "Qfix" & var != "fapar")
 
 # Statistics --------------------------------------------------------------
 
-filter(df, variable == "lai_n" & !is.na(Observed) & System == "Intercrop")
+filter(df, var == "lai_n" & !is.na(Observed) & System == "Intercrop")
 
 stats <-
   df %>%
-  group_by(Plant, System, variable) %>%
+  group_by(Plant, System, var) %>%
   # mutate(diff = Simulated - )%>%
   summarize(
-    sim_max = ifelse(all(variable != "inns"), max(Simulated), min(Simulated)),
+    sim_max = ifelse(all(var != "inns"), max(Simulated), min(Simulated)),
     obs_max = max(Observed, na.rm = TRUE)
   ) %>%
   ungroup()
@@ -224,7 +225,8 @@ stat_diff <-
         "inns" = "N stress eff."
       )
   ) %>%
-  arrange(variable)
+  arrange(variable) %>%
+  rename(var = variable)
 
 
 write.csv(stat_diff, file = "2-outputs/stats/Table.1_Plant_interactions.csv", row.names = FALSE)
@@ -233,14 +235,14 @@ write.csv(stat_diff, file = "2-outputs/stats/Table.1_Plant_interactions.csv", ro
 
 numbering <-
   df %>%
-  filter(variable != "Date_harvest") %>%
-  group_by(variable) %>%
+  filter(var != "Date_harvest") %>%
+  group_by(var) %>%
   summarize(Plant = unique(Plant), y = max(Simulated)) %>%
   group_by(Plant) %>%
   mutate(
-    variable =
+    var =
       recode(
-        .data$variable,
+        .data$var,
         "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
         "masec_n" = "bold(Biomass~(t~ha^{-1}))",
         "fapar" = "bold(FaPAR~('%'))",
@@ -252,9 +254,9 @@ numbering <-
         "hauteur" = "bold(Height~(m))"
       )
   ) %>%
-  arrange(variable) %>%
+  arrange(var) %>%
   mutate(
-    plot_index = order(variable),
+    plot_index = order(var),
     plot_nb = ifelse(
       Plant == "bold(Pea)",
       paste(plot_index, "a", sep = "."),
@@ -274,14 +276,14 @@ df_harvest <- df
 df_harvest$Simulated[df_harvest$Date >= df_harvest$Date_harvest] <- NA
 max_harvest_date <- max(df_harvest$Date_harvest)
 df_harvest <- select(df_harvest, -Date_harvest)
-df_harvest <- filter(df_harvest, variable != "Date_harvest")
+df_harvest <- filter(df_harvest, var != "Date_harvest")
 
 p <-
   df_harvest %>%
   mutate(
-    variable =
+    var =
       recode(
-        variable,
+        var,
         "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
         "masec_n" = "bold(Biomass~(t~ha^{-1}))",
         "fapar" = "bold(FaPAR~('%'))",
@@ -307,7 +309,7 @@ p <-
   # ) +
   geom_point(aes(y = Observed, shape = System), size = 1.5, stroke = 1.5) +
   facet_grid(
-    scales = "free_y", cols = vars(Plant), rows = vars(variable),
+    scales = "free_y", cols = vars(Plant), rows = vars(var),
     labeller = label_parsed,
     switch = "y"
   ) +
