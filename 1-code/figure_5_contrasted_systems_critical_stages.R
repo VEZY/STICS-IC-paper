@@ -118,7 +118,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
   df_sc <- bind_rows(obs[usm_sc[["p"]]][[1]], obs[usm_sc[["a"]]][[1]])
   df_sc <- df_sc[, !duplicated(names(df_sc))]
   x <- obs[[usm_ic]]
-  if (!is.null(x$iflos)) {
+  if ("iflos" %in% names(x)) {
     x <-
       x %>%
       group_by(Plant) %>%
@@ -126,7 +126,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         iflos = ifelse(length(na.omit(.data$iflos)) > 0, na.omit(.data$iflos), NA) %% 365
       )
   }
-  if (!is.null(x$imats)) {
+  if ("imats" %in% names(x)) {
     x <-
       x %>%
       group_by(Plant) %>%
@@ -134,7 +134,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         imats = ifelse(length(na.omit(.data$imats)) > 0, na.omit(.data$imats), NA) %% 365
       )
   }
-  if (!is.null(x$masec_n)) {
+  if ("masec_n" %in% names(x)) {
     # We only want the maximum value for masec_n (biomass at harvest):
     x <-
       x %>%
@@ -148,7 +148,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         masec_n = replace(.data$masec_n, is.na(.data$masec_n), na.omit(masec_n))
       )
   }
-  if (!is.null(x$mafruit)) {
+  if ("mafruit" %in% names(x)) {
     x <-
       x %>%
       group_by(Plant) %>%
@@ -157,7 +157,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         LER = .data$mafruit / max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)], na.rm = TRUE)
       )
   }
-  if (!is.null(x$CNgrain)) {
+  if ("CNgrain" %in% names(x)) {
     x <-
       x %>%
       group_by(Plant) %>%
@@ -165,7 +165,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         CNgrain = replace(.data$CNgrain, is.na(.data$CNgrain), na.omit(CNgrain))
       )
   }
-  if (!is.null(x$hauteur)) {
+  if ("hauteur" %in% names(x)) {
     # We only want the maximum value for QNplante (N at harvest):
     x <-
       x %>%
@@ -179,7 +179,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         hauteur = replace(.data$hauteur, is.na(.data$hauteur), unique(na.omit(hauteur))),
       )
   }
-  if (!is.null(x$QNplante)) {
+  if ("QNplante" %in% names(x)) {
     # We only want the maximum value for QNplante (N at harvest):
     x <-
       x %>%
@@ -194,7 +194,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
         QNplante = replace(.data$QNplante, is.na(.data$QNplante), na.omit(QNplante)),
       )
   }
-  if (!is.null(x$lai_n)) {
+  if ("lai_n" %in% names(x)) {
     # Same for LAI, we want the maximum LAI:
     x <-
       x %>%
@@ -209,7 +209,7 @@ obs <- sapply(usms_ic, function(usm_ic) {
       )
   }
 
-  if (!is.null(x$Qfix)) {
+  if ("Qfix" %in% names(x)) {
     x <- x %>% mutate(NDFA = Qfix / QNplante)
   }
 

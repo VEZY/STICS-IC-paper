@@ -1,7 +1,8 @@
 "variable","diff_obs_Pea","diff_sim_Pea","diff_obs_Wheat","diff_sim_Wheat"
-"Agb (t ha-1)",-8,-12,40,34
-"Gr. yield (t ha-1)",-5,-11,38,37
-"LAI (m2 m-2)",-12,2,48,5
-"N acc. (kg ha-1)",-16,-9,73,43
-"NDFA (%)",24,4,NA,NA
+"Agb (t ha-1)",-8,-7,40,10
+"Date_harvest",NA,0,NA,0
+"Gr. yield (t ha-1)",-5,-6,38,35
+"LAI (m2 m-2)",-12,-15,48,39
+"N acc. (kg ha-1)",-16,1,73,12
+"NDFA (%)",24,0,NA,NA
 "hauteur",-5,0,0,0

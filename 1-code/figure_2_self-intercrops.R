@@ -24,15 +24,12 @@ Sys.setlocale("LC_TIME", "C") # To get the dates in english
 # Define javaStics installation -------------------------------------------
 
 # STICS version -----------------------------------------------------------
-
 javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
-
 main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the variables to simulate ----------------------------------------
-
 sim_variables <- c("lai(n)", "masec(n)", "QNplante", "mafruit", "hauteur", "fapar", "irecs")
 
 # Which variables need to be summed for plot scale results (instead of averaged)
@@ -42,15 +39,15 @@ to_sum <- c("lai_n", "masec_n", "abso_n", "mafruit", "QNplante", "fapar")
 # Run the simulations -----------------------------------------------------
 
 # usms = SticsRFiles::get_usms_list(file = file.path(main_dir,"usms.xml"))
-usms <-
-  list(
-    "Auzeville-Pea-SC" = c(sc = "SC_Pea_2005-2006_N0", ic = "IC_Pea_Pea_2005-2006_N0"),
-    "Auzeville-Wheat-SC" = c(sc = "SC_Wheat_2005-2006_N0", ic = "IC_Wheat_Wheat_2005-2006_N0"),
-    "Angers-SC-Barley" = c(sc = "SC_Barley_Angers_2003_N0", ic = "IC_Barley_Barley_Angers_2003_N0"),
-    "Auzeville_wfb-Fababean-SC" = c(sc = "Fababean_SC_2007", ic = "Fababean_IC_2007"),
-    "sojaTardif2012-SC" = c(sc = "SojaTardif-SC2012", ic = "SojaTardif-IC2012"),
-    "tourPrecoce2012-SC" = c(sc = "TournPrecoce-SC2012", ic = "TournPrecoce-IC2012")
-  )
+
+usms <- list(
+  "Auzeville-Pea-SC" = c(sc = "Auzeville_SC_Pea_2005_N0", ic = "Auzeville_IC_Pea_Pea_2005_N0"),
+  "Auzeville-Wheat-SC" = c(sc = "Auzeville_SC_Wheat_2005_N0", ic = "Auzeville_IC_Wheat_Wheat_2005_N0"),
+  "Angers-SC-Barley" = c(sc = "Angers_SC_Barley_2003_N0", ic = "Angers_IC_Barley_Barley_2003_N0"),
+  "Auzeville_wfb-Fababean-SC" = c(sc = "Auzeville_SC_FabaBean_2006", ic = "Auzeville_IC_FabaBean_FabaBean_2006"),
+  "sojaTardif2012-SC" = c(sc = "Auzeville_SC_Soybean_Late_2012", ic = "Auzeville_IC_Soybean_Soybean_Late_2012"),
+  "tourPrecoce2012-SC" = c(sc = "Auzeville_SC_Sunflower_Early_2012", ic = "Auzeville_IC_Sunflower_Sunflower_Early_2012")
+)
 
 gen_usms_xml2txt(workspace = main_dir, usm = unlist(usms))
 
@@ -59,7 +56,6 @@ sim_options <- stics_wrapper_options(
   javastics = javastics,
   workspace = main_dir,
 )
-# SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
 
 # Making the simulations:
 results <- stics_wrapper(
@@ -81,13 +77,6 @@ res_scat <- mapply(function(x, y) {
   # x = usms[[1]]
   # y = names(usms)[[1]]
   workspace <- main_dir
-  # SticsRFiles::gen_varmod(workspace, sim_variables)
-  # SticsOnR::run_javastics(
-  #   javastics = javastics, workspace = workspace,
-  #   # stics_exe = "stics_modulo_mac",
-  #   usm = x
-  # )
-
   # Get the results
   sim <- get_sim(workspace = workspace, usm = x)
 
@@ -132,24 +121,24 @@ res_scat <- mapply(function(x, y) {
   attr(sim_plot, "class") <- "cropr_simulation"
 
   # Pre-make the plot with {CroPlotR}
-  plots <- plot(sim_plot, obs = obs, obs_sd = sd_list)
+  plots <- plot(sim_plot, obs = obs) # , obs_sd = sd_list)
 
   # Compute the sum (or average) of variables for both intercrops to match the sole crop
 
   df_ic <-
     left_join(
       plots[[grep("(IC_|-IC)", names(plots))]]$data,
-      select(bind_rows(sim[grep("(IC_|-IC)", names(plots))], .id = "Sit_Name"), Sit_Name, Date, Plant, is_harvested),
-      by = join_by(Date, Plant, Sit_Name)
+      select(bind_rows(sim[grep("(IC_|-IC)", names(plots))], .id = "sit_name"), sit_name, Date, Plant, is_harvested),
+      by = join_by(Date, Plant, sit_name)
     ) %>%
-    group_by(.data$Date, .data$variable) %>%
+    group_by(.data$Date, .data$var) %>%
     summarise(
       Simulated_sum = sum(.data$Simulated),
       Simulated_mean = mean(.data$Simulated),
       is_harvested = ifelse(any(.data$is_harvested), TRUE, FALSE)
     ) %>%
     mutate(
-      Simulated = ifelse(.data$variable %in% to_sum, Simulated_sum, Simulated_mean)
+      Simulated = ifelse(.data$var %in% to_sum, Simulated_sum, Simulated_mean)
       # Date_harvest = dates_harvest[[grep("(IC_|-IC)", names(dates_harvest))]],
     ) %>%
     select(-Simulated_sum, -Simulated_mean)
@@ -157,8 +146,8 @@ res_scat <- mapply(function(x, y) {
   df_sc <-
     left_join(
       plots[[grep("(SC_|-SC)", names(plots))]]$data,
-      select(bind_rows(sim[grep("(SC_|-SC)", names(plots))], .id = "Sit_Name"), Sit_Name, Date, is_harvested),
-      by = join_by(Date, Sit_Name)
+      select(bind_rows(sim[grep("(SC_|-SC)", names(plots))], .id = "sit_name"), sit_name, Date, is_harvested),
+      by = join_by(Date, sit_name)
     )
   # mutate(
   #   Date_harvest = dates_harvest[[grep("(SC_|-SC)", names(dates_harvest))]]
@@ -168,7 +157,7 @@ res_scat <- mapply(function(x, y) {
     left_join(
       df_sc,
       df_ic,
-      by = c("Date", "variable"),
+      by = c("Date", "var"),
       suffix = c("_sc", "_ic")
     )
 
@@ -186,7 +175,7 @@ df %>%
   geom_abline() +
   geom_point() +
   facet_wrap(
-    variable ~ .,
+    var ~ .,
     scales = "free",
     labeller = label_parsed,
     strip.position = "left",
@@ -216,7 +205,7 @@ p <-
       "tourPrecoce2012-SC" = "bold(Sunflower)"
     ),
     variable = recode(
-      .data$variable,
+      .data$var,
       "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
       "masec_n" = "bold(Biomass~(t~ha^{-1}))",
       "mafruit" = "bold(Grain~(t~ha^{-1}))",
@@ -230,13 +219,13 @@ p <-
   #   Date <= as.POSIXct("2005-11-30 UTC", tz = "UTC")
   # ) %>%
   ggplot(aes(x = Date)) +
-  geom_errorbar(
-    aes(y = Observed, ymin = Observed - Obs_SD, ymax = Observed + Obs_SD),
-    show.legend = FALSE, lwd = 0.8,
-    # shape = 21, stroke = 1.5,
-    colour = "#F49690",
-    na.rm = TRUE
-  ) +
+  # geom_errorbar(
+  #   aes(y = Observed, ymin = Observed - Obs_SD, ymax = Observed + Obs_SD),
+  #   show.legend = FALSE, lwd = 0.8,
+  #   # shape = 21, stroke = 1.5,
+  #   colour = "#F49690",
+  #   na.rm = TRUE
+  # ) +
   geom_point(
     aes(y = Observed),
     show.legend = FALSE, size = 1.5,
