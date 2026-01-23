@@ -23,28 +23,18 @@ main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
 
-workspace_usms <-
+link_IC_SC <-
   list(
-    "Angers-IC-Pea_Barley" = "IC_PeaBarley_Angers_2003_N0_D50-50", # replace by N1?
-    "Auzeville-IC" = "IC_Wheat_Pea_2005-2006_N0",
-    "Auzeville-IC-2012" = "IC_Wheat_Pea_2012-2013_N1",
-    "1Tprecoce2Stardif2012" = "1Tprecoce2Stardif2012",
-    "Auzeville_wfb-Fababean-Wheat-IC" = "Fababean_Wheat_IC_2007"
+    "Angers_IC_Pea_Barley_2003_N0" = c(p = "Angers_SC_Pea_2003_N0", a = "Angers_SC_Barley_2003_N0"),
+    "Auzeville_IC_alt_Wheat_Pea_2005_N0" = c(p = "Auzeville_SC_Wheat_2005_N0", a = "Auzeville_SC_Pea_2005_N0"),
+    "Auzeville_IC_mix_Wheat_Pea_2012_N1" = c(p = "Auzeville_SC_Wheat_2012_N1", a = "Auzeville_SC_Pea_2012_N1"),
+    "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = c(p = "Auzeville_SC_Sunflower_Early_2012", a = "Auzeville_SC_Soybean_Late_2012"),
+    "Auzeville_IC_FabaBean_Wheat_2006" = c(p = "Auzeville_SC_FabaBean_2006", a = "Auzeville_SC_Wheat_2006")
   )
 
-workspace_usms_sc <-
-  list(
-    "Angers-SC-Barley" = "SC_Barley_Angers_2003_N0",
-    "Angers-SC-Pea" = "SC_Pea_Angers_2003_N0",
-    "Auzeville-Pea-SC" = "SC_Pea_2005-2006_N0",
-    "Auzeville-Wheat-SC" = "SC_Wheat_2005-2006_N0",
-    "Auzeville-Pea-2012-SC" = "SC_Pea_2012-2013_N1",
-    "Auzeville-Wheat-2012-SC" = "SC_Wheat_2012-2013_N1",
-    "sojaTardif2012-SC" = "SojaTardif-SC2012",
-    "tourPrecoce2012-SC" = "TournPrecoce-SC2012",
-    "Auzeville_wfb-Fababean-SC" = "Fababean_SC_2007",
-    "Auzeville_wfb-Wheat-SC" = "Wheat_SC_2007"
-  )
+usms_sc <- unname(unlist(link_IC_SC))
+usms_ic <- names(link_IC_SC)
+usms_to_simulate <- c(usms_ic, usms_sc)
 
 # Define the variables to simulate ----------------------------------------
 
@@ -53,10 +43,8 @@ sim_variables <- c("hauteur", "lai(n)", "masec(n)", "QNplante", "Qfix")
 SticsRFiles::gen_varmod(main_dir, sim_variables)
 
 # Generate the txt files
-gen_usms_xml2txt(
-  workspace = main_dir,
-  usm = c(unlist(workspace_usms), unlist(workspace_usms_sc))
-)
+gen_usms_xml2txt(workspace = main_dir, usm = usms_to_simulate)
+
 # Setting the mandatory simulations options
 sim_options <- stics_wrapper_options(
   javastics = javastics,
@@ -67,54 +55,35 @@ sim_options <- stics_wrapper_options(
 # Making the simulations:
 sim <- stics_wrapper(
   sim_options,
-  situation = c(unlist(workspace_usms), unlist(workspace_usms_sc)),
+  situation = usms_to_simulate,
   var = sim_variables
 )$sim_list
 
-worskpaces_paths <- file.path(main_dir, names(workspace_usms))
-worskpaces_paths_sc <- file.path(main_dir, names(workspace_usms_sc))
-
-# Which sole crop usm correspond to a given intercrop system:
-link_IC_SC <-
-  list(
-    "IC_PeaBarley_Angers_2003_N0_D50-50" = c(p = "SC_Pea_Angers_2003_N0", a = "SC_Barley_Angers_2003_N0"),
-    "IC_Wheat_Pea_2005-2006_N0" = c(p = "SC_Wheat_2005-2006_N0", a = "SC_Pea_2005-2006_N0"),
-    "IC_Wheat_Pea_2012-2013_N1" = c(p = "SC_Wheat_2012-2013_N1", a = "SC_Pea_2012-2013_N1"),
-    "1Tprecoce2Stardif2012" = c(p = "TournPrecoce-SC2012", a = "SojaTardif-SC2012"),
-    "Fababean_Wheat_IC_2007" = c(p = "Fababean_SC_2007", a = "Wheat_SC_2007")
-  )
-
-# SticsRFiles::get_usms_list("0-data/usms/Auzeville_wfb-Fababean-Wheat-IC/usms.xml")
-
-usms_sc <- sapply(link_IC_SC, unlist)
-usms_ic <- names(link_IC_SC)
-
 # Compute new variables ---------------------------------------------------
 
-sim <- get_sim(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+sim <- get_sim(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
 
 # Add NDFA to sim:
 sim <- mapply(function(x, usms_sc) {
   df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
-  if (!is.null(x$Qfix)) {
+  if ("Qfix" %in% names(x)) {
     return(x %>% mutate(NDFA = Qfix / QNplante))
   } else {
     x
   }
 }, sim[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
-names(sim) <- unlist(workspace_usms)
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- get_obs(workspace = main_dir, usms_file = file.path(main_dir, "usms.xml"))
+obs <- get_obs(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
 
 # Add NDFA to obs:
 obs <- mapply(function(x, usms_sc) {
   df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
-  if (!is.null(x$Qfix)) {
+  if ("Qfix" %in% names(x)) {
     return(x %>% mutate(NDFA = Qfix / QNplante))
   } else {
     x
@@ -127,13 +96,9 @@ obs <- lapply(obs, function(x) {
   )), drop = FALSE]
 })
 
-# usm_list <- get_usms_list(file.path(main_dir, "usms.xml"))
-
 # Make the plots:
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 # plots = plot(sim,obs=obs, type = "scatter") # dynamic plots just in case
-
-filter(plots$all_situations$data, var == "masec_n" & sit_name == "1Tprecoce2Stardif2012")
 
 # Statistics --------------------------------------------------------------
 
@@ -175,12 +140,13 @@ df_ic <-
       "tou" = "Sunflower",
       "esc" = "Barley"
     ),
-    Association = recode(sit_name,
-      "IC_PeaBarley_Angers_2003_N0_D50-50" = "Pea-Barley",
-      "IC_Wheat_Pea_2005-2006_N0" = "Wheat-Pea (alt.)",
-      "IC_Wheat_Pea_2012-2013_N1" = "Wheat-Pea (mix.)",
-      "1Tprecoce2Stardif2012" = "Sunflower-Soybean",
-      "Fababean_Wheat_IC_2007" = "Fababean-Wheat"
+    Association = recode(
+      sit_name,
+      "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
+      "Angers_IC_Wheat_Pea_2005_N0" = "Wheat-Pea (alt.)",
+      "Auzeville_IC_mix_Wheat_Pea_2012_N1" = "Wheat-Pea (mix.)",
+      "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = "Sunflower-Soybean",
+      "Auzeville_IC_FabaBean_Wheat_2006" = "Fababean-Wheat"
     ),
     var = recode(var,
       "lai_n" = "LAI~(m^{2}~m^{-2})",

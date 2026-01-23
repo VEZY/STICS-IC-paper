@@ -26,83 +26,55 @@ main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
 
-workspace_usms <-
-  list(
-    "Angers-IC-Pea_Barley" = "IC_PeaBarley_Angers_2003_N0_D50-50", # replace by N1?
-    "Auzeville-IC" = "IC_Wheat_Pea_2005-2006_N0",
-    "Auzeville-IC-2012" = "IC_Wheat_Pea_2012-2013_N1",
-    "1Tprecoce2Stardif2012" = "1Tprecoce2Stardif2012",
-    "Auzeville_wfb-Fababean-Wheat-IC" = "Fababean_Wheat_IC_2007"
-  )
-
-workspace_usms_sc <-
-  list(
-    "Angers-SC-Barley" = "SC_Barley_Angers_2003_N0",
-    "Angers-SC-Pea" = "SC_Pea_Angers_2003_N0",
-    "Auzeville-Pea-SC" = "SC_Pea_2005-2006_N0",
-    "Auzeville-Wheat-SC" = "SC_Wheat_2005-2006_N0",
-    "Auzeville-Pea-2012-SC" = "SC_Pea_2012-2013_N1",
-    "Auzeville-Wheat-2012-SC" = "SC_Wheat_2012-2013_N1",
-    "sojaTardif2012-SC" = "SojaTardif-SC2012",
-    "tourPrecoce2012-SC" = "TournPrecoce-SC2012",
-    "Auzeville_wfb-Fababean-SC" = "Fababean_SC_2007",
-    "Auzeville_wfb-Wheat-SC" = "Wheat_SC_2007"
-  )
-
-# Which sole crop usm correspond to a given intercrop system:
 link_IC_SC <-
   list(
-    "IC_PeaBarley_Angers_2003_N0_D50-50" = c(p = "SC_Pea_Angers_2003_N0", a = "SC_Barley_Angers_2003_N0"),
-    "IC_Wheat_Pea_2005-2006_N0" = c(p = "SC_Wheat_2005-2006_N0", a = "SC_Pea_2005-2006_N0"),
-    "IC_Wheat_Pea_2012-2013_N1" = c(p = "SC_Wheat_2012-2013_N1", a = "SC_Pea_2012-2013_N1"),
-    "1Tprecoce2Stardif2012" = c(p = "TournPrecoce-SC2012", a = "SojaTardif-SC2012"),
-    "Fababean_Wheat_IC_2007" = c(p = "Fababean_SC_2007", a = "Wheat_SC_2007")
+    "Angers_IC_Pea_Barley_2003_N0" = c(p = "Angers_SC_Pea_2003_N0", a = "Angers_SC_Barley_2003_N0"),
+    "Auzeville_IC_alt_Wheat_Pea_2005_N0" = c(p = "Auzeville_SC_Wheat_2005_N0", a = "Auzeville_SC_Pea_2005_N0"),
+    "Auzeville_IC_mix_Wheat_Pea_2012_N1" = c(p = "Auzeville_SC_Wheat_2012_N1", a = "Auzeville_SC_Pea_2012_N1"),
+    "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = c(p = "Auzeville_SC_Sunflower_Early_2012", a = "Auzeville_SC_Soybean_Late_2012"),
+    "Auzeville_IC_FabaBean_Wheat_2006" = c(p = "Auzeville_SC_FabaBean_2006", a = "Auzeville_SC_Wheat_2006")
   )
 
-# SticsRFiles::get_usms_list("0-data/usms/Auzeville_wfb-Fababean-Wheat-IC/usms.xml")
+usms_sc <- unname(unlist(link_IC_SC))
+usms_ic <- names(link_IC_SC)
+usms_to_simulate <- c(usms_ic, usms_sc)
 
 # Define the variables to simulate ----------------------------------------
-
 sim_variables <- c("lai(n)", "masec(n)", "QNplante", "mafruit", "iflos", "imats", "hauteur", "CNgrain")
 
 # Run the IC simulations -----------------------------------------------------
 SticsRFiles::gen_varmod(main_dir, sim_variables)
 
 # Generate the txt files
-gen_usms_xml2txt(
-  workspace = main_dir,
-  usm = c(unlist(workspace_usms), unlist(workspace_usms_sc))
-)
+gen_usms_xml2txt(workspace = main_dir, usm = usms_to_simulate)
+
 # Setting the mandatory simulations options
 sim_options <- stics_wrapper_options(
   javastics = javastics,
   workspace = main_dir
 )
-# SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
 
 # Making the simulations:
 sim <- stics_wrapper(
   sim_options,
-  situation = c(unlist(workspace_usms), unlist(workspace_usms_sc)),
+  situation = usms_to_simulate,
   var = sim_variables
 )$sim_list
 
-usms_sc <- sapply(link_IC_SC, unlist)
-usms_ic <- names(link_IC_SC)
-
-sim <- get_sim(workspace = main_dir, usm = c(unlist(workspace_usms), unlist(workspace_usms_sc)), usms_file = file.path(main_dir, "usms.xml"))
+sim <- get_sim(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
 
 # Compute new variables ---------------------------------------------------
 
 # Add NDFA to sim + put all stages at same value along the whole crop for plotting +
 # make their value relative to ilev:
-sim <- sapply(usms_ic, function(usm_ic) {
+sim <- sapply(usms_ic, function(usm_ic) { # usm_ic <- "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" # usms_ic[1]
   usm_sc <- link_IC_SC[[usm_ic]]
   df_sc <- bind_rows(sim[usm_sc[["p"]]][[1]], sim[usm_sc[["a"]]][[1]])
 
+  print(usm_ic)
   df <-
     sim[[usm_ic]] %>%
-    group_by(Plant) %>%
+    group_by(.data$Plant) %>%
     mutate(
       iflos = unique(as.integer(.data$iflos))[2] %% 365,
       imats = unique(as.integer(.data$imats))[2] %% 365,
@@ -117,7 +89,8 @@ sim <- sapply(usms_ic, function(usm_ic) {
       LER = max(.data$mafruit) / max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)])
     )
 
-  if (!is.null(df$Qfix)) {
+
+  if ("Qfix" %in% names(df)) {
     df <- df %>% mutate(NDFA = Qfix / QNplante)
   }
 
@@ -131,7 +104,7 @@ attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- get_obs(workspace = main_dir, usm = c(unlist(workspace_usms), unlist(workspace_usms_sc)), usms_file = file.path(main_dir, "usms.xml"))
+obs <- get_obs(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
 # Remove duplicated columns:
 obs <- lapply(obs, function(x) {
   x[, !duplicated(names(x))]
@@ -253,11 +226,6 @@ plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 # devtools::load_all("/Users/rvezy/Documents/dev/SticsRPacks/CroPlotR")
 
 # Statistics --------------------------------------------------------------
-
-filter(plots$all_situations$data, var == "mafruit" & sit_name == "1Tprecoce2Stardif2012")
-
-filter(plots$all_situations$data, var == "mafruit" & sit_name == "IC_PeaBarley_Angers_2003_N0_D50-50")
-
 stats <-
   summary(sim, obs = obs, stats = c("n_obs", "MAPE", "EF", "RMSE", "nRMSE", "Bias", "RMSEu", "RMSEs", "sd_obs")) %>%
   mutate(RMSEu_stdobs = RMSEu / sd_obs, RMSEs_stdobs = RMSEs / sd_obs) %>%
@@ -284,8 +252,8 @@ stats <-
   rename(n = n_obs, var = variable) %>%
   arrange(var)
 stats
-
-write.csv(stats, "2-outputs/stats/stats_constrasted_systems.csv")
+# Save the stats:
+write.csv(stats, "2-outputs/stats/stats_contrasted_systems.csv")
 
 # Plot --------------------------------------------------------------------
 
@@ -303,11 +271,11 @@ df_ic <-
     ),
     Association = recode(
       sit_name,
-      "IC_PeaBarley_Angers_2003_N0_D50-50" = "Pea-Barley",
-      "IC_Wheat_Pea_2005-2006_N0" = "Wheat-Pea (alt.)",
-      "IC_Wheat_Pea_2012-2013_N1" = "Wheat-Pea (mix.)",
-      "1Tprecoce2Stardif2012" = "Sunflower-Soybean",
-      "Fababean_Wheat_IC_2007" = "Fababean-Wheat"
+      "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
+      "Angers_IC_Wheat_Pea_2005_N0" = "Wheat-Pea (alt.)",
+      "Auzeville_IC_mix_Wheat_Pea_2012_N1" = "Wheat-Pea (mix.)",
+      "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = "Sunflower-Soybean",
+      "Auzeville_IC_FabaBean_Wheat_2006" = "Fababean-Wheat"
     ),
     var = recode_factor(
       var,
@@ -507,8 +475,8 @@ obs
 
 P_hautbase <- 0.0
 P_hautmax <- 0.883333333333333
-P_haut_dev_k = 0.0113605979397447
-P_haut_dev_x0 = 685.395497474724
+P_haut_dev_k <- 0.0113605979397447
+P_haut_dev_x0 <- 685.395497474724
 somupvtsem <- sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
 potential_height <- P_hautbase + P_hautmax / (1 + exp(-P_haut_dev_k * (somupvtsem - P_haut_dev_x0)))
 
