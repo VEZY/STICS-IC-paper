@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<initialisations version="10.0">
+<initialisations version="11.0">
   <nbplantes>2</nbplantes>
   <plante dominance="1">
     <stade0>snu</stade0>
@@ -29,9 +29,9 @@
   </plante>
   <plante dominance="2">
     <stade0>snu</stade0>
-    <lai0>0.00</lai0>
-    <magrain0>0.00</magrain0>
-    <zrac0>0.00</zrac0>
+    <lai0>0</lai0>
+    <magrain0>0</magrain0>
+    <zrac0>0</zrac0>
     <option choix="2" nom="Simulation of Nitrogen and Carbon reserves" nomParam="code_acti_reserve">
       <choix code="1" nom="yes">
         <maperenne0>0</maperenne0>
@@ -46,11 +46,11 @@
       </choix>
     </option>
     <densinitial>
-      <horizon nh="1">0.00</horizon>
-      <horizon nh="2">0.00</horizon>
-      <horizon nh="3">0.00</horizon>
-      <horizon nh="4">0.00</horizon>
-      <horizon nh="5">0.00</horizon>
+      <horizon nh="1">0</horizon>
+      <horizon nh="2">0</horizon>
+      <horizon nh="3">0</horizon>
+      <horizon nh="4">0</horizon>
+      <horizon nh="5">0</horizon>
     </densinitial>
   </plante>
   <sol>
@@ -83,3 +83,4 @@
     <ps0>0.0</ps0>
   </snow>
 </initialisations>
+

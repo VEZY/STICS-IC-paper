@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <usms version="10.0">
-  <usm nom="1Tprecoce2Stardif2012">
+  <usm nom="Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
-    <finit>toursoja2012_ini.xml</finit>
-    <nomsol>toursoja2012</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2012</fclim2>
+    <finit>Auzeville_IC_Sunflower_Soybean_2012_ini.xml</finit>
+    <nomsol>Auzeville_Sunflower_Soybean_2012</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2012</fclim2>
     <culturean>1</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
-      <ftec>1Tournesol2012_tec.xml</ftec>
-      <flai>null</flai>
-      <fobs>1Tprecoce2Stardif2012p.obs</fobs>
+      <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_1Row_Sunflower_Early_2012_tec.xml</ftec>
+      <flai>mais.lai</flai>
+      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>soybeanAssoTardif_plt.xml</fplt>
-      <ftec>2Soja2012_tec.xml</ftec>
+      <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>1Tprecoce2Stardif2012a.obs</fobs>
+      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="IC_PeaBarley_Angers_2003_N0_D50-50">
+  <usm nom="Angers_IC_Pea_Barley_2003_N0">
     <datedebut>70</datedebut>
     <datefin>210</datefin>
-    <finit>IC_Pea-Barley_2003_ini.xml</finit>
-    <nomsol>Clay-Sand_2003-2004</nomsol>
+    <finit>Angers_IC_Pea_Barley_2003_ini.xml</finit>
+    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -36,23 +36,23 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>pea-remi_plt.xml</fplt>
-      <ftec>IC_Pea_2003_N0_D50_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_IC_Pea_2003_N0_D50_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>null</fobs>
+      <fobs>Angers_IC_Pea_Barley_2003_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>barley-remi_plt.xml</fplt>
-      <ftec>IC_Barley_2003_N0_D50-50_tec.xml</ftec>
+      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_IC_Barley_2003_N0_D50_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>null</fobs>
+      <fobs>Angers_IC_Pea_Barley_2003_N0a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Barley_Angers_2003_N0">
+  <usm nom="Angers_SC_Barley_2003_N0">
     <datedebut>70</datedebut>
     <datefin>200</datefin>
-    <finit>SC_Pea-Barley_2003_ini.xml</finit>
-    <nomsol>Clay-Sand_2003-2004</nomsol>
+    <finit>Angers_SC_Barley_2003_ini.xml</finit>
+    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -60,17 +60,17 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>barley-remi_plt.xml</fplt>
-      <ftec>SC_Barley_2003_N0_tec.xml</ftec>
+      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_SC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>SC_Barley_Angers_2003_N0.obs</fobs>
+      <fobs>Angers_SC_Barley_2003_N0.obs</fobs>
     </plante>
   </usm>
-  <usm nom="IC_Barley_Barley_Angers_2003_N0">
+  <usm nom="Angers_IC_Barley_Barley_2003_N0">
     <datedebut>70</datedebut>
     <datefin>200</datefin>
-    <finit>IC_Pea-Barley_2003_ini.xml</finit>
-    <nomsol>Clay-Sand_2003-2004</nomsol>
+    <finit>Angers_IC_Pea_Barley_2003_ini.xml</finit>
+    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -78,23 +78,23 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>barley-remi_plt.xml</fplt>
-      <ftec>IC_Barley_2003_N0_tec.xml</ftec>
+      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_IC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>barley-remi_plt.xml</fplt>
-      <ftec>IC_Barley_2003_N0_tec.xml</ftec>
+      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_IC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Pea_Angers_2003_N0">
+  <usm nom="Angers_SC_Pea_2003_N0">
     <datedebut>70</datedebut>
     <datefin>210</datefin>
-    <finit>SC_2003_ini.xml</finit>
-    <nomsol>Clay-Sand_2003-2004</nomsol>
+    <finit>Angers_SC_Pea_2003_ini.xml</finit>
+    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -102,238 +102,238 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>pea-remi_plt.xml</fplt>
-      <ftec>SC_Pea_2003_N0_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2003_plt.xml</fplt>
+      <ftec>Angers_SC_Pea_2003_N0_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>SC_Pea_Angers_2003_N0.obs</fobs>
+      <fobs>Angers_SC_Pea_2003_N0.obs</fobs>
     </plante>
   </usm>
-  <usm nom="Fababean_SC_2007">
+  <usm nom="Auzeville_SC_FabaBean_2006">
     <datedebut>268</datedebut>
     <datefin>600</datefin>
-    <finit>Initialisation_2007_ini.xml</finit>
-    <nomsol>Sol_Auzevillle.2007</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2006</fclim1>
-    <fclim2>Climat_Auzeville.2007</fclim2>
+    <finit>Auzeville_SC_2006_ini.xml</finit>
+    <nomsol>Auzeville_Fababean_Wheat_2007</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2006</fclim1>
+    <fclim2>auzevilj.2007</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Plant_FabaBean_plt.xml</fplt>
-      <ftec>ITK_2007_SC_mix_Fb_tec.xml</ftec>
+      <fplt>LOCAL_FabaBean_Auzeville_2006_plt.xml</fplt>
+      <ftec>Auzeville_SC_FabaBean_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>Fababean_SC_2007.obs</fobs>
+      <fobs>Auzeville_SC_FabaBean_2006.obs</fobs>
     </plante>
   </usm>
-  <usm nom="Fababean_IC_2007">
+  <usm nom="Auzeville_IC_FabaBean_FabaBean_2006">
     <datedebut>268</datedebut>
     <datefin>600</datefin>
-    <finit>Initialisation_2007_IC_ini.xml</finit>
-    <nomsol>Sol_Auzevillle.2007</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2006</fclim1>
-    <fclim2>Climat_Auzeville.2007</fclim2>
+    <finit>Auzeville_IC_2006_ini.xml</finit>
+    <nomsol>Auzeville_Fababean_Wheat_2007</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2006</fclim1>
+    <fclim2>auzevilj.2007</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Plant_FabaBean_plt.xml</fplt>
-      <ftec>ITK_2007_IC_mix_Fb_tec.xml</ftec>
+      <fplt>LOCAL_FabaBean_Auzeville_2006_plt.xml</fplt>
+      <ftec>Auzeville_IC_FabaBean_mix_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Plant_FabaBean_plt.xml</fplt>
-      <ftec>ITK_2007_IC_mix_Fb_tec.xml</ftec>
+      <fplt>LOCAL_FabaBean_Auzeville_2006_plt.xml</fplt>
+      <ftec>Auzeville_IC_FabaBean_mix_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
-  <usm nom="Fababean_Wheat_IC_2007">
+  <usm nom="Auzeville_IC_FabaBean_Wheat_2006">
     <datedebut>268</datedebut>
     <datefin>559</datefin>
-    <finit>Initialisation_2007_IC_ini.xml</finit>
-    <nomsol>Sol_Auzevillle.2007</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2006</fclim1>
-    <fclim2>Climat_Auzeville.2007</fclim2>
+    <finit>Auzeville_IC_2006_ini.xml</finit>
+    <nomsol>Auzeville_Fababean_Wheat_2007</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2006</fclim1>
+    <fclim2>auzevilj.2007</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Plant_FabaBean_plt.xml</fplt>
-      <ftec>ITK_2007_IC_row_Fb_tec.xml</ftec>
+      <fplt>LOCAL_FabaBean_Auzeville_2006_plt.xml</fplt>
+      <ftec>Auzeville_IC_FabaBean_row_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_FabaBean_Wheat_2006p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Wheat_remi_plt.xml</fplt>
-      <ftec>ITK_2007_IC_row_Wh_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2006_sole_plt.xml</fplt>
+      <ftec>Auzeville_IC_Wheat_row_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_FabaBean_Wheat_2006a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="Wheat_SC_2007">
+  <usm nom="Auzeville_SC_Wheat_2006">
     <datedebut>268</datedebut>
     <datefin>559</datefin>
-    <finit>Initialisation_2007_ini.xml</finit>
-    <nomsol>Sol_Auzevillle.2007</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2006</fclim1>
-    <fclim2>Climat_Auzeville.2007</fclim2>
+    <finit>Auzeville_SC_2006_ini.xml</finit>
+    <nomsol>Auzeville_Fababean_Wheat_2007</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2006</fclim1>
+    <fclim2>auzevilj.2007</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_remi_plt.xml</fplt>
-      <ftec>ITK_2007_SC_mix_Wh_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2006_sole_plt.xml</fplt>
+      <ftec>Auzeville_SC_Wheat_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>Wheat_SC_2007.obs</fobs>
+      <fobs>Auzeville_SC_Wheat_2006.obs</fobs>
     </plante>
   </usm>
-  <usm nom="IC_Wheat_Pea_2012-2013_N1">
+  <usm nom="Auzeville_IC_mix_Wheat_Pea_2012_N1">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
-    <finit>IC_Wheat_Pea_2012-2013_N1_ini.xml</finit>
-    <nomsol>AuzAS13-N1</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2013</fclim2>
+    <finit>Auzeville_IC_mix_Wheat_Pea_2012_ini.xml</finit>
+    <nomsol>Auzeville_2012_AS13_N1</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2013</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Pea_2012-2013_N1p_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Wheat_mix_2012_N1_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_mix_Wheat_Pea_2012_N1p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Pea_2012-2013_N1a_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Pea_mix_2012_N1_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_mix_Wheat_Pea_2012_N1a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="IC_Wheat_Pea_2005-2006_N0">
+  <usm nom="Auzeville_IC_alt_Wheat_Pea_2005_N0">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
-    <finit>IC_Wheat_Pea_2005-2006_N0_ini.xml</finit>
-    <nomsol>AuzAS6-N0</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2005</fclim1>
-    <fclim2>Climat_Auzeville.2006</fclim2>
+    <finit>Auzeville_IC_alt_Wheat_Pea_2005_ini.xml</finit>
+    <nomsol>Auzeville_2005_AS6_N0</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2005</fclim1>
+    <fclim2>auzevilj.2006</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Pea_2005-2006_N0p_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Wheat_alt_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_alt_Wheat_Pea_2005_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Pea_2005-2006_N0a_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Pea_alt_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_IC_alt_Wheat_Pea_2005_N0a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Pea_2012-2013_N1">
+  <usm nom="Auzeville_SC_Pea_2012_N1">
     <datedebut>269</datedebut>
     <datefin>575</datefin>
-    <finit>SC_2012-2013_N0_ini.xml</finit>
-    <nomsol>AuzAS13-N1</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2013</fclim2>
+    <finit>Auzeville_SC_Pea_2012_ini.xml</finit>
+    <nomsol>Auzeville_2012_AS13_N1</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2013</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>SC_Pea_2012-2013_N1_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Pea_2012_N1_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>SC_Pea_2012-2013_N1.obs</fobs>
+      <fobs>Auzeville_SC_Pea_2012_N1.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Pea_2005-2006_N0">
+  <usm nom="Auzeville_SC_Pea_2005_N0">
     <datedebut>269</datedebut>
     <datefin>575</datefin>
-    <finit>SC_2005-2006_N0_ini.xml</finit>
-    <nomsol>AuzAS6-N0</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2005</fclim1>
-    <fclim2>Climat_Auzeville.2006</fclim2>
+    <finit>Auzeville_SC_Pea_2005_ini.xml</finit>
+    <nomsol>Auzeville_2005_AS6_N0</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2005</fclim1>
+    <fclim2>auzevilj.2006</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>SC_Pea_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
-      <fobs>SC_Pea_2005-2006_N0.obs</fobs>
+      <fobs>Auzeville_SC_Pea_2005_N0.obs</fobs>
     </plante>
   </usm>
-  <usm nom="IC_Pea_Pea_2005-2006_N0">
+  <usm nom="Auzeville_IC_Pea_Pea_2005_N0">
     <datedebut>269</datedebut>
     <datefin>575</datefin>
-    <finit>IC_2005-2006_N0_ini.xml</finit>
-    <nomsol>AuzAS6-N0</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2005</fclim1>
-    <fclim2>Climat_Auzeville.2006</fclim2>
+    <finit>Auzeville_IC_Pea_2005_ini.xml</finit>
+    <nomsol>Auzeville_2005_AS6_N0</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2005</fclim1>
+    <fclim2>auzevilj.2006</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>IC_Pea_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Pea_Eric_plt.xml</fplt>
-      <ftec>IC_Pea_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Wheat_2012-2013_N1">
+  <usm nom="Auzeville_SC_Wheat_2012_N1">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
-    <finit>SC_2012-2013_N1_ini.xml</finit>
-    <nomsol>AuzAS13-N1</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2013</fclim2>
+    <finit>Auzeville_SC_Wheat_2012_ini.xml</finit>
+    <nomsol>Auzeville_2012_AS13_N1</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2013</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>SC_Wheat_2012-2013_N1_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Wheat_2012_N1_tec.xml</ftec>
       <flai>SC_Wheat_2012-2013_N1.lai</flai>
-      <fobs>SC_Wheat_2012-2013_N1.obs</fobs>
+      <fobs>Auzeville_SC_Wheat_2012_N1.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SC_Wheat_2005-2006_N0">
+  <usm nom="Auzeville_SC_Wheat_2005_N0">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
-    <finit>SC_2005-2006_N0_ini.xml</finit>
-    <nomsol>AuzAS6-N0</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2005</fclim1>
-    <fclim2>Climat_Auzeville.2006</fclim2>
+    <finit>Auzeville_SC_Pea_2005_ini.xml</finit>
+    <nomsol>Auzeville_2005_AS6_N0</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2005</fclim1>
+    <fclim2>auzevilj.2006</fclim2>
     <culturean>0</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>SC_Wheat_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Wheat_2005_N0_tec.xml</ftec>
       <flai>SC_Wheat_2005-2006_N0.lai</flai>
-      <fobs>SC_Wheat_2005-2006_N0.obs</fobs>
+      <fobs>Auzeville_SC_Wheat_2005_N0.obs</fobs>
     </plante>
     <plante dominance="2">
       <fplt>null</fplt>
@@ -342,112 +342,113 @@
       <fobs>null</fobs>
     </plante>
   </usm>
-  <usm nom="IC_Wheat_Wheat_2005-2006_N0">
+  <usm nom="Auzeville_IC_Wheat_Wheat_2005_N0">
     <datedebut>269</datedebut>
     <datefin>578</datefin>
-    <finit>IC_2005-2006_N0_ini.xml</finit>
-    <nomsol>AuzAS6-N0</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2005</fclim1>
-    <fclim2>Climat_Auzeville.2006</fclim2>
+    <finit>Auzeville_IC_Pea_2005_ini.xml</finit>
+    <nomsol>Auzeville_2005_AS6_N0</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2005</fclim1>
+    <fclim2>auzevilj.2006</fclim2>
     <culturean>0</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Wheat_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Wheat_Wheat_2005_N0_tec.xml</ftec>
       <flai>SC_Wheat_2005-2006_N0.lai</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_SC_Wheat_2005_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>Wheat_Eric_plt.xml</fplt>
-      <ftec>IC_Wheat_Wheat_2005-2006_N0_tec.xml</ftec>
+      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Wheat_Wheat_2005_N0_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>null</fobs>
+      <fobs>Auzeville_SC_Wheat_2005_N0a.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SojaTardif-SC2012">
+  <usm nom="Auzeville_SC_Soybean_Late_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
-    <finit>toursoja2012-SC_ini.xml</finit>
-    <nomsol>toursoja2012</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2012</fclim2>
+    <finit>Auzeville_SC_Sunflower_Soybean_2012_ini.xml</finit>
+    <nomsol>Auzeville_Sunflower_Soybean_2012</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2012</fclim2>
     <culturean>1</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>soybeanAssoTardif_plt.xml</fplt>
-      <ftec>Soja-SC2012_tec.xml</ftec>
+      <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Soybean_Late_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
-      <fobs>SojaTardif-SC2012.obs</fobs>
+      <fobs>Auzeville_SC_Soybean_Late_2012.obs</fobs>
     </plante>
   </usm>
-  <usm nom="SojaTardif-IC2012">
+  <usm nom="Auzeville_IC_Soybean_Soybean_Late_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
-    <finit>toursoja2012-IC_ini.xml</finit>
-    <nomsol>toursoja2012</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2012</fclim2>
+    <finit>Auzeville_IC_Sunflower_Soybean_2012_ini.xml</finit>
+    <nomsol>Auzeville_Sunflower_Soybean_2012</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2012</fclim2>
     <culturean>1</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>soybeanAssoTardif_plt.xml</fplt>
-      <ftec>Soja-IC2012_tec.xml</ftec>
+      <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Soybean_Late_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>soybeanAssoTardif_plt.xml</fplt>
-      <ftec>Soja-IC2012_tec.xml</ftec>
+      <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Soybean_Late_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
-  <usm nom="TournPrecoce-SC2012">
+  <usm nom="Auzeville_SC_Sunflower_Early_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
-    <finit>toursoja2012-SC_ini.xml</finit>
-    <nomsol>toursoja2012</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2012</fclim2>
+    <finit>Auzeville_SC_Sunflower_Soybean_2012_ini.xml</finit>
+    <nomsol>Auzeville_Sunflower_Soybean_2012</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2012</fclim2>
     <culturean>1</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
-      <ftec>Tournesol-SC2012_tec.xml</ftec>
+      <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_SC_Sunflower_Early_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
-      <fobs>TournPrecoce-SC2012.obs</fobs>
+      <fobs>Auzeville_SC_Sunflower_Early_2012.obs</fobs>
     </plante>
   </usm>
-  <usm nom="TournPrecoce-IC2012">
+  <usm nom="Auzeville_IC_Sunflower_Sunflower_Early_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
-    <finit>toursoja2012-IC_ini.xml</finit>
-    <nomsol>toursoja2012</nomsol>
-    <fstation>Station_Auzeville_sta.xml</fstation>
-    <fclim1>Climat_Auzeville.2012</fclim1>
-    <fclim2>Climat_Auzeville.2012</fclim2>
+    <finit>Auzeville_IC_Sunflower_Soybean_2012_ini.xml</finit>
+    <nomsol>Auzeville_Sunflower_Soybean_2012</nomsol>
+    <fstation>auzevilj_sta.xml</fstation>
+    <fclim1>auzevilj.2012</fclim1>
+    <fclim2>auzevilj.2012</fclim2>
     <culturean>1</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
-      <ftec>Tournesol-IC2012_tec.xml</ftec>
+      <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Sunflower_Early_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>sunflowerPrecoceAsso_plt.xml</fplt>
-      <ftec>Tournesol-IC2012_tec.xml</ftec>
+      <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
+      <ftec>Auzeville_IC_Sunflower_Early_2012_tec.xml</ftec>
       <flai>sortie.lai</flai>
       <fobs>null</fobs>
     </plante>
   </usm>
 </usms>
+
