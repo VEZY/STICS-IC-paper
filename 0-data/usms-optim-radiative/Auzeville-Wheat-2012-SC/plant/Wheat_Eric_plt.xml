@@ -156,9 +156,9 @@
     </option>
   </formalisme>
   <formalisme nom="radiation interception">
-    <option choix="1" nom="radiation interception" nomParam="codetransrad">
+    <option choix="2" nom="radiation interception" nomParam="codetransrad">
       <choix code="1" nom="Beer's law">
-        <param format="real" max="1.5" min="0.1" nom="extin">0.50000</param>
+        <param format="real" max="1.5" min="0.1" nom="extin">0.5</param>
       </choix>
       <choix code="2" nom="radiation transfers">
         <param format="real" max="2.0" min="0.1" nom="ktrou">1.95</param>
