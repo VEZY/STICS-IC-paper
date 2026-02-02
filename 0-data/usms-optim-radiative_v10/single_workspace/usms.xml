@@ -168,7 +168,7 @@
       <fobs>Auzeville_IC_FabaBean_Wheat_2006p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Wheat_Auzeville_2006_sole_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2006_plt.xml</fplt>
       <ftec>Auzeville_IC_Wheat_row_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>Auzeville_IC_FabaBean_Wheat_2006a.obs</fobs>
@@ -186,7 +186,7 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Wheat_Auzeville_2006_sole_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2006_plt.xml</fplt>
       <ftec>Auzeville_SC_Wheat_2006_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>Auzeville_SC_Wheat_2006.obs</fobs>
