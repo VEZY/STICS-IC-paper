@@ -26,7 +26,16 @@ workspace <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 # Define the variables to simulate ----------------------------------------
 
 # sim_variables = c("lai(n)","masec(n)","QNplante","mafruit","Qfix","profexteau","profextN","hauteur")
-sim_variables <- c("lai(n)", "masec(n)", "QNplante", "mafruit", "Qfix", "fapar", "hauteur", "irecs")
+sim_variables <- c(
+  "lai(n)",
+  "masec(n)",
+  "QNplante",
+  "mafruit",
+  "Qfix",
+  "fapar",
+  "hauteur",
+  "irecs"
+)
 # SticsRFiles::get_var_info(keyword = "transpi")
 
 # Run the simulations -----------------------------------------------------
@@ -54,7 +63,11 @@ res <- stics_wrapper(
   var = sim_variables
 )
 
-sim <- get_sim(workspace = workspace, usm = unlist(usms), usms_file = file.path(workspace, "usms.xml"))
+sim <- get_sim(
+  workspace = workspace,
+  usm = unlist(usms),
+  usms_file = file.path(workspace, "usms.xml")
+)
 
 # Add NDFA to sim:
 sim <- lapply(sim, function(x) {
@@ -76,7 +89,9 @@ sim <- lapply(sim, function(x) {
   plants <- unique(x$Plant)
   for (i in seq_along(plants)) {
     jul_rec <- unique(x$irecs[x$Plant == plants[i]])[2]
-    x$Date_harvest[x$Plant == plants[i]] <- x$Date[x$Plant == plants[i] & x$irecs == jul_rec][1]
+    x$Date_harvest[x$Plant == plants[i]] <- x$Date[
+      x$Plant == plants[i] & x$irecs == jul_rec
+    ][1]
   }
 
   x$Date_harvest <- as.POSIXct(x$Date_harvest, tz = "UTC")
@@ -88,7 +103,11 @@ attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations
 
-obs <- get_obs(workspace = workspace, usm = unlist(usms), usms_file = file.path(workspace, "usms.xml"))
+obs <- get_obs(
+  workspace = workspace,
+  usm = unlist(usms),
+  usms_file = file.path(workspace, "usms.xml")
+)
 
 # Add NDFA to obs:
 obs <- lapply(obs, function(x) {
@@ -110,7 +129,12 @@ obs <- lapply(obs, function(x) {
 })
 
 obs_sd <- lapply(obs, function(x) {
-  sd_vars <- unlist(lapply(sim_variables, function(y) grep(pattern = paste0(SticsRFiles:::var_to_col_names(y), "_sd"), x = colnames(x))))
+  sd_vars <- unlist(lapply(sim_variables, function(y) {
+    grep(
+      pattern = paste0(SticsRFiles:::var_to_col_names(y), "_sd"),
+      x = colnames(x)
+    )
+  }))
 
   if (length(sd_vars) > 1) {
     sd_df <- x[c(1, sd_vars)]
@@ -153,18 +177,13 @@ IC_sum <-
   plots$`Auzeville_IC_alt_Wheat_Pea_2005_N0`$data %>%
   group_by(Date, var, Plant) %>%
   summarise(
-    Simulated = ifelse(var %in% to_sum_sim,
+    Simulated = ifelse(
+      var %in% to_sum_sim,
       Simulated * 2, # To give a full 1ha surface of production
       Simulated
     ),
-    Observed = ifelse(var %in% to_sum_obs,
-      Observed * 2,
-      Observed
-    ),
-    Obs_SD = ifelse(var %in% to_sum_obs,
-      Obs_SD * 2,
-      Obs_SD
-    )
+    Observed = ifelse(var %in% to_sum_obs, Observed * 2, Observed),
+    Obs_SD = ifelse(var %in% to_sum_obs, Obs_SD * 2, Obs_SD)
   ) %>%
   mutate(
     System = "Intercrop",
@@ -175,9 +194,15 @@ IC_sum <-
 SC_sum <-
   dplyr::bind_rows(
     plots$`Auzeville_SC_Wheat_2005_N0`$data %>%
-      mutate(Plant = "bold(Wheat)", Date_harvest = unique(sim$`Auzeville_SC_Wheat_2005_N0`$Date_harvest)),
+      mutate(
+        Plant = "bold(Wheat)",
+        Date_harvest = unique(sim$`Auzeville_SC_Wheat_2005_N0`$Date_harvest)
+      ),
     plots$`Auzeville_SC_Pea_2005_N0`$data %>%
-      mutate(Plant = "bold(Pea)", Date_harvest = unique(sim$`Auzeville_SC_Pea_2005_N0`$Date_harvest))
+      mutate(
+        Plant = "bold(Pea)",
+        Date_harvest = unique(sim$`Auzeville_SC_Pea_2005_N0`$Date_harvest)
+      )
   ) %>%
   mutate(System = "Sole crop")
 
@@ -197,8 +222,18 @@ stats <-
   ) %>%
   ungroup()
 
-stats$diff_sim[stats$System == "Intercrop"] <- (stats$sim_max[stats$System == "Intercrop"] - stats$sim_max[stats$System == "Sole crop"]) / stats$sim_max[stats$System == "Sole crop"] * 100
-stats$diff_obs[stats$System == "Intercrop"] <- (stats$obs_max[stats$System == "Intercrop"] - stats$obs_max[stats$System == "Sole crop"]) / stats$obs_max[stats$System == "Sole crop"] * 100
+stats$diff_sim[stats$System == "Intercrop"] <- (stats$sim_max[
+  stats$System == "Intercrop"
+] -
+  stats$sim_max[stats$System == "Sole crop"]) /
+  stats$sim_max[stats$System == "Sole crop"] *
+  100
+stats$diff_obs[stats$System == "Intercrop"] <- (stats$obs_max[
+  stats$System == "Intercrop"
+] -
+  stats$obs_max[stats$System == "Sole crop"]) /
+  stats$obs_max[stats$System == "Sole crop"] *
+  100
 
 stats <-
   stats %>%
@@ -207,28 +242,35 @@ stats <-
   mutate(Plant = ifelse(Plant == "bold(Pea)", "Pea", "Wheat"))
 
 stat_diff <-
-  pivot_wider(stats, names_from = Plant, values_from = c(diff_sim, diff_obs)) %>%
+  pivot_wider(
+    stats,
+    names_from = Plant,
+    values_from = c(diff_sim, diff_obs)
+  ) %>%
   select(var, diff_obs_Pea, diff_sim_Pea, diff_obs_Wheat, diff_sim_Wheat) %>%
   mutate(across(where(is.numeric), ~ round(.x, 0))) %>%
   mutate(
-    var =
-      recode(
-        var,
-        "lai_n" = "LAI (m2 m-2)",
-        "masec_n" = "Agb (t ha-1)",
-        "fapar" = "FaPAR (%)",
-        "mafruit" = "Gr. yield (t ha-1)",
-        "Qfix" = "N Fix. (kg ha-1)",
-        "QNplante" = "N acc. (kg ha-1)",
-        "NDFA" = "NDFA (%)",
-        "inns" = "N stress eff."
-      )
+    var = recode(
+      var,
+      "lai_n" = "LAI (m2 m-2)",
+      "masec_n" = "Agb (t ha-1)",
+      "fapar" = "FaPAR (%)",
+      "mafruit" = "Gr. yield (t ha-1)",
+      "Qfix" = "N Fix. (kg ha-1)",
+      "QNplante" = "N acc. (kg ha-1)",
+      "NDFA" = "NDFA (%)",
+      "inns" = "N stress eff."
+    )
   ) %>%
   arrange(var) %>%
   rename(variable = var)
 
 
-write.csv(stat_diff, file = "2-outputs/stats/Table.1_Plant_interactions.csv", row.names = FALSE)
+write.csv(
+  stat_diff,
+  file = "2-outputs/stats/Table.1_Plant_interactions.csv",
+  row.names = FALSE
+)
 
 # Plotting
 
@@ -239,19 +281,18 @@ numbering <-
   summarize(Plant = unique(Plant), y = max(Simulated)) %>%
   group_by(Plant) %>%
   mutate(
-    var =
-      recode(
-        .data$var,
-        "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
-        "masec_n" = "bold(Biomass~(t~ha^{-1}))",
-        "fapar" = "bold(FaPAR~('%'))",
-        "mafruit" = "bold(Grain~(t~ha^{-1}))",
-        "Qfix" = "bold(N~Fix.~(kg[N]~ha^{-1}))",
-        "QNplante" = "bold(N~acq.~(kg~N~ha^{-1}))",
-        "NDFA" = "bold(NDFA~('%'))",
-        "inns" = "bold(N~stress~eff.)",
-        "hauteur" = "bold(Height~(m))"
-      )
+    var = recode(
+      .data$var,
+      "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
+      "masec_n" = "bold(Biomass~(t~ha^{-1}))",
+      "fapar" = "bold(FaPAR~('%'))",
+      "mafruit" = "bold(Grain~(t~ha^{-1}))",
+      "Qfix" = "bold(N~Fix.~(kg[N]~ha^{-1}))",
+      "QNplante" = "bold(N~acq.~(kg~N~ha^{-1}))",
+      "NDFA" = "bold(NDFA~('%'))",
+      "inns" = "bold(N~stress~eff.)",
+      "hauteur" = "bold(Height~(m))"
+    )
   ) %>%
   arrange(var) %>%
   mutate(
@@ -280,19 +321,18 @@ df_harvest <- filter(df_harvest, var != "Date_harvest")
 p <-
   df_harvest %>%
   mutate(
-    var =
-      recode(
-        var,
-        "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
-        "masec_n" = "bold(Biomass~(t~ha^{-1}))",
-        "fapar" = "bold(FaPAR~('%'))",
-        "mafruit" = "bold(Grain~(t~ha^{-1}))",
-        "Qfix" = "bold(N~Fix.~(kg[N]~ha^{-1}))",
-        "QNplante" = "bold(N~acq.~(kg~N~ha^{-1}))",
-        "NDFA" = "bold(NDFA~('%'))",
-        "inns" = "bold(N~stress~eff.)",
-        "hauteur" = "bold(Height~(m))"
-      )
+    var = recode(
+      var,
+      "lai_n" = "bold(LAI~(m^{2}~m^{-2}))",
+      "masec_n" = "bold(Biomass~(t~ha^{-1}))",
+      "fapar" = "bold(FaPAR~('%'))",
+      "mafruit" = "bold(Grain~(t~ha^{-1}))",
+      "Qfix" = "bold(N~Fix.~(kg[N]~ha^{-1}))",
+      "QNplante" = "bold(N~acq.~(kg~N~ha^{-1}))",
+      "NDFA" = "bold(NDFA~('%'))",
+      "inns" = "bold(N~stress~eff.)",
+      "hauteur" = "bold(Height~(m))"
+    )
   ) %>%
   filter(
     Date >= as.POSIXct("2005-11-30 UTC", tz = "UTC") &
@@ -302,22 +342,30 @@ p <-
   geom_line(aes(y = Simulated, lty = System), lwd = 1.3) +
   geom_errorbar(
     aes(y = Observed, ymin = Observed - Obs_SD, ymax = Observed + Obs_SD),
-    show.legend = FALSE, lwd = 0.8,
+    show.legend = FALSE,
+    lwd = 0.8,
     # shape = 21, stroke = 1.5, colour = "#F49690", size = 1.5,
     na.rm = TRUE
   ) +
   geom_point(aes(y = Observed, shape = System), size = 1.5, stroke = 1.5) +
   facet_grid(
-    scales = "free_y", cols = vars(Plant), rows = vars(var),
+    scales = "free_y",
+    cols = vars(Plant),
+    rows = vars(var),
     labeller = label_parsed,
     switch = "y"
   ) +
   geom_label(
     x = as.POSIXct("2005-11-30 UTC", tz = "UTC"),
-    aes(y = y, label = plot_nb), inherit.aes = FALSE,
-    data = numbering, hjust = 0, size = 3.1,
-    linewidth = NA, fontface = "bold",
-    parse = FALSE, color = text_color,
+    aes(y = y, label = plot_nb),
+    inherit.aes = FALSE,
+    data = numbering,
+    hjust = 0,
+    size = 3.1,
+    linewidth = NA,
+    fontface = "bold",
+    parse = FALSE,
+    color = text_color,
     fill = if (presentation) {
       "#2F2F31"
     } else {
@@ -326,11 +374,20 @@ p <-
   ) +
   theme_minimal() +
   labs(y = NULL) +
-  scale_colour_manual(values = c("Intercrop" = "#6EC0C0", "Sole crop" = "#746EC2")) +
-  scale_fill_manual(values = c("Intercrop" = "#6EC0C04C", "Sole crop" = "#746EC24C")) +
+  scale_colour_manual(
+    values = c("Intercrop" = "#6EC0C0", "Sole crop" = "#746EC2")
+  ) +
+  scale_fill_manual(
+    values = c("Intercrop" = "#6EC0C04C", "Sole crop" = "#746EC24C")
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0.1, 0.1))) + # expand the limits of the plots
   scale_shape_manual(values = c("Intercrop" = 21, "Sole crop" = 23)) +
-  labs(colour = "Cropping system:", lty = "Cropping system:", shape = "Cropping system:", fill = "Cropping system:") +
+  labs(
+    colour = "Cropping system:",
+    lty = "Cropping system:",
+    shape = "Cropping system:",
+    fill = "Cropping system:"
+  ) +
   theme(
     strip.text.x = element_text(size = 12, face = "bold"),
     strip.text.y = element_text(size = 8),
@@ -356,13 +413,21 @@ if (presentation) {
 
 
 if (!presentation) {
-  ggsave(p,
-    filename = "Fig.3_sole_vs_intercrop.png", path = "2-outputs/plots",
-    width = 16, height = 18, units = "cm"
+  ggsave(
+    p,
+    filename = "Fig.3_sole_vs_intercrop.png",
+    path = "2-outputs/plots",
+    width = 16,
+    height = 18,
+    units = "cm"
   )
 } else {
-  ggsave(p,
-    filename = "Fig.3_sole_vs_intercrop.png", path = "2-outputs/plots/presentation",
-    width = 22, height = 17.5, units = "cm"
+  ggsave(
+    p,
+    filename = "Fig.3_sole_vs_intercrop.png",
+    path = "2-outputs/plots/presentation",
+    width = 22,
+    height = 17.5,
+    units = "cm"
   )
 }
