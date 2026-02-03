@@ -62,7 +62,11 @@
     </option>
   </formalisme>
   <formalisme nom="New Roots">
-    <param format="integer" max="1.0" min="0.0" nom="humirac">1</param>
+    <option choix="1" nom="option to calculate the root growth reduction factor due to soil water content" nomParam="code_humirac">
+      <choix code="0" nom="no effect of soil water content"/>
+      <choix code="1" nom="using a discontinuous function with a threshold at hminf"/>
+      <choix code="2" nom="using a linear function between hminf and hccf"/>
+    </option>
   </formalisme>
   <formalisme nom="ISOP">
     <option choix="2" nom="activation of ISOP equations" nomParam="code_ISOP">
