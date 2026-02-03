@@ -496,7 +496,7 @@
           <param format="real" max="2.0" min="0.1" nom="hautbase">0</param>
           <param format="real" max="5.0" min="0.1" nom="hautmax">1.8</param>
           <param format="real" max="2.0" min="0.2" nom="khaut">0.7</param>
-          <param format="real" max="500.0" min="10.0" nom="durvieF">250</param>
+          <param format="real" max="500.0" min="10.0" nom="durvieF">260</param>
           <optionv nom="codlainet">
             <param code="1" format="real" max="6000.0" min="0.0" nom="stlaxsen">200</param>
             <param code="1" format="real" max="6000.0" min="0.0" nom="stsenlan">473</param>
