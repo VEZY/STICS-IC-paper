@@ -25,11 +25,26 @@ main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 link_IC_SC <-
   list(
-    "Angers_IC_Pea_Barley_2003_N0" = c(p = "Angers_SC_Pea_2003_N0", a = "Angers_SC_Barley_2003_N0"),
-    "Auzeville_IC_alt_Wheat_Pea_2005_N0" = c(p = "Auzeville_SC_Wheat_2005_N0", a = "Auzeville_SC_Pea_2005_N0"),
-    "Auzeville_IC_mix_Wheat_Pea_2012_N1" = c(p = "Auzeville_SC_Wheat_2012_N1", a = "Auzeville_SC_Pea_2012_N1"),
-    "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = c(p = "Auzeville_SC_Sunflower_Early_2012", a = "Auzeville_SC_Soybean_Late_2012"),
-    "Auzeville_IC_FabaBean_Wheat_2006" = c(p = "Auzeville_SC_FabaBean_2006", a = "Auzeville_SC_Wheat_2006")
+    "Angers_IC_Pea_Barley_2003_N0" = c(
+      p = "Angers_SC_Pea_2003_N0",
+      a = "Angers_SC_Barley_2003_N0"
+    ),
+    "Auzeville_IC_alt_Wheat_Pea_2005_N0" = c(
+      p = "Auzeville_SC_Wheat_2005_N0",
+      a = "Auzeville_SC_Pea_2005_N0"
+    ),
+    "Auzeville_IC_mix_Wheat_Pea_2012_N1" = c(
+      p = "Auzeville_SC_Wheat_2012_N1",
+      a = "Auzeville_SC_Pea_2012_N1"
+    ),
+    "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = c(
+      p = "Auzeville_SC_Sunflower_Early_2012",
+      a = "Auzeville_SC_Soybean_Late_2012"
+    ),
+    "Auzeville_IC_FabaBean_Wheat_2006" = c(
+      p = "Auzeville_SC_FabaBean_2006",
+      a = "Auzeville_SC_Wheat_2006"
+    )
   )
 
 usms_sc <- unname(unlist(link_IC_SC))
@@ -61,39 +76,65 @@ sim <- stics_wrapper(
 
 # Compute new variables ---------------------------------------------------
 
-sim <- get_sim(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
+sim <- get_sim(
+  workspace = main_dir,
+  usm = usms_to_simulate,
+  usms_file = file.path(main_dir, "usms.xml")
+)
 
 # Add NDFA to sim:
-sim <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
+sim <- mapply(
+  function(x, usms_sc) {
+    df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
-  if ("Qfix" %in% names(x)) {
-    return(x %>% mutate(NDFA = Qfix / QNplante))
-  } else {
-    x
-  }
-}, sim[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
+    if ("Qfix" %in% names(x)) {
+      return(x %>% mutate(NDFA = Qfix / QNplante))
+    } else {
+      x
+    }
+  },
+  sim[usms_ic],
+  link_IC_SC,
+  SIMPLIFY = FALSE
+)
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
 
-obs <- get_obs(workspace = main_dir, usm = usms_to_simulate, usms_file = file.path(main_dir, "usms.xml"))
+obs <- get_obs(
+  workspace = main_dir,
+  usm = usms_to_simulate,
+  usms_file = file.path(main_dir, "usms.xml")
+)
 
 # Add NDFA to obs:
-obs <- mapply(function(x, usms_sc) {
-  df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
+obs <- mapply(
+  function(x, usms_sc) {
+    df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
 
-  if ("Qfix" %in% names(x)) {
-    return(x %>% mutate(NDFA = Qfix / QNplante))
-  } else {
-    x
-  }
-}, obs[usms_ic], link_IC_SC, SIMPLIFY = FALSE)
+    if ("Qfix" %in% names(x)) {
+      return(x %>% mutate(NDFA = Qfix / QNplante))
+    } else {
+      x
+    }
+  },
+  obs[usms_ic],
+  link_IC_SC,
+  SIMPLIFY = FALSE
+)
 
 obs <- lapply(obs, function(x) {
-  data.frame(x)[, (colnames(x) %in% c(
-    "Date", "Dominance", "Plant", SticsRFiles:::var_to_col_names(sim_variables), "NDFA"
-  )), drop = FALSE]
+  data.frame(x)[,
+    (colnames(x) %in%
+      c(
+        "Date",
+        "Dominance",
+        "Plant",
+        SticsRFiles:::var_to_col_names(sim_variables),
+        "NDFA"
+      )),
+    drop = FALSE
+  ]
 })
 
 # Make the plots:
@@ -103,22 +144,35 @@ plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
 # Statistics --------------------------------------------------------------
 
 stats <-
-  summary(sim, obs = obs, stats = c("n_obs", "MAPE", "EF", "RMSE", "nRMSE", "Bias", "RMSEu", "RMSEs", "sd_obs")) %>%
+  summary(
+    sim,
+    obs = obs,
+    stats = c(
+      "n_obs",
+      "MAPE",
+      "EF",
+      "RMSE",
+      "nRMSE",
+      "Bias",
+      "RMSEu",
+      "RMSEs",
+      "sd_obs"
+    )
+  ) %>%
   mutate(RMSEu_stdobs = RMSEu / sd_obs, RMSEs_stdobs = RMSEs / sd_obs) %>%
   select(-group, -situation) %>%
   # filter(variable != "Qfix")%>%
   mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
   mutate(
-    variable =
-      recode(
-        variable,
-        "lai_n" = "LAI~(m^{2}~m^{-2})",
-        "masec_n" = "Biomass~(t~ha^{-1})",
-        "Qfix" = "N~Fix.~(kg~N~ha^{-1})",
-        "QNplante" = "N~acq.~(kg~N~ha^{-1})",
-        "hauteur" = "Height~(m)",
-        "NDFA" = "NDFA~('%')"
-      )
+    variable = recode(
+      variable,
+      "lai_n" = "LAI~(m^{2}~m^{-2})",
+      "masec_n" = "Biomass~(t~ha^{-1})",
+      "Qfix" = "N~Fix.~(kg~N~ha^{-1})",
+      "QNplante" = "N~acq.~(kg~N~ha^{-1})",
+      "hauteur" = "Height~(m)",
+      "NDFA" = "NDFA~('%')"
+    )
   ) %>%
   rename(n = n_obs, var = variable) %>%
   arrange(var)
@@ -132,7 +186,8 @@ df_ic <-
   plots$all_situations$data %>%
   # filter(variable != "Qfix")%>%
   mutate(
-    Plant = recode(Plant,
+    Plant = recode(
+      Plant,
       "poi" = "Pea",
       "ble" = "Wheat",
       "soj" = "Soybean",
@@ -143,12 +198,13 @@ df_ic <-
     Association = recode(
       sit_name,
       "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
-      "Angers_IC_Wheat_Pea_2005_N0" = "Wheat-Pea (alt.)",
+      "Auzeville_IC_alt_Wheat_Pea_2005_N0" = "Wheat-Pea (alt.)",
       "Auzeville_IC_mix_Wheat_Pea_2012_N1" = "Wheat-Pea (mix.)",
       "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = "Sunflower-Soybean",
       "Auzeville_IC_FabaBean_Wheat_2006" = "Fababean-Wheat"
     ),
-    var = recode(var,
+    var = recode(
+      var,
       "lai_n" = "LAI~(m^{2}~m^{-2})",
       "masec_n" = "Biomass~(t~ha^{-1})",
       "Qfix" = "N~Fix.~(kg~N~ha^{-1})",
@@ -182,16 +238,34 @@ if (presentation) {
 }
 
 p <-
-  ggplot(df_ic, aes(x = Observed, color = Plant, fill = Plant, shape = Association)) +
-  geom_point(aes(y = Simulated), size = 1.5, fill = "transparent", stroke = 1.5) +
-  geom_point(aes(y = Simulated, fill = Plant), size = 1.5, alpha = 0.5, stroke = 1) +
+  ggplot(
+    df_ic,
+    aes(x = Observed, color = Plant, fill = Plant, shape = Association)
+  ) +
+  geom_point(
+    aes(y = Simulated),
+    size = 1.5,
+    fill = "transparent",
+    stroke = 1.5
+  ) +
+  geom_point(
+    aes(y = Simulated, fill = Plant),
+    size = 1.5,
+    alpha = 0.5,
+    stroke = 1
+  ) +
   geom_point(aes(y = Observed), color = "transparent", fill = "transparent") + # Just to get y=x scales
   geom_label(
     x = -Inf,
-    aes(y = y, label = plot_index), inherit.aes = FALSE,
-    data = fig_num, hjust = 0, size = 3.1,
-    label.size = NA, fontface = "bold",
-    parse = FALSE, color = text_color,
+    aes(y = y, label = plot_index),
+    inherit.aes = FALSE,
+    data = fig_num,
+    hjust = 0,
+    size = 3.1,
+    label.size = NA,
+    fontface = "bold",
+    parse = FALSE,
+    color = text_color,
     fill = if (presentation) {
       "#2F2F31"
     } else {
@@ -202,18 +276,34 @@ p <-
     x = -Inf,
     aes(
       y = y - (y - ymin) * 0.31,
-      label = paste0("EF:", EF, "\nnRMSE:", nRMSE, "\nRMSE:", RMSE, "\nBias:", Bias, "\nn:", n)
+      label = paste0(
+        "EF:",
+        EF,
+        "\nnRMSE:",
+        nRMSE,
+        "\nRMSE:",
+        RMSE,
+        "\nBias:",
+        Bias,
+        "\nn:",
+        n
+      )
     ),
-    data = stats %>% mutate(y = fig_num$y, ymin = fig_num$ymin), hjust = 0, size = 2.6,
-    label.size = NA, inherit.aes = FALSE,
-    parse = FALSE, color = text_color,
+    data = stats %>% mutate(y = fig_num$y, ymin = fig_num$ymin),
+    hjust = 0,
+    size = 2.6,
+    label.size = NA,
+    inherit.aes = FALSE,
+    parse = FALSE,
+    color = text_color,
     fill = if (presentation) {
       "#2F2F31"
     } else {
       "transparent"
     }
   ) +
-  facet_wrap(var ~ .,
+  facet_wrap(
+    var ~ .,
     scales = "free",
     ncol = if (presentation) {
       5
@@ -271,12 +361,18 @@ if (presentation) {
 
 if (!presentation) {
   ggsave(
-    filename = "Fig.4_contrasted_systems_all.png", path = "2-outputs/plots",
-    width = 16, height = 14, units = "cm"
+    filename = "Fig.4_contrasted_systems_all.png",
+    path = "2-outputs/plots",
+    width = 16,
+    height = 14,
+    units = "cm"
   )
 } else {
   ggsave(
-    filename = "Fig.4_contrasted_systems_all.png", path = "2-outputs/plots/presentation",
-    width = 24, height = 14, units = "cm"
+    filename = "Fig.4_contrasted_systems_all.png",
+    path = "2-outputs/plots/presentation",
+    width = 24,
+    height = 14,
+    units = "cm"
   )
 }
