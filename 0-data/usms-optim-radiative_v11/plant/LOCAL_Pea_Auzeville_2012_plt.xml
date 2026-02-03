@@ -156,14 +156,14 @@
     </option>
   </formalisme>
   <formalisme nom="Plant height computation">
-    <param format="character" nom="stage_const_height">mat</param>
+    <param format="character" nom="stage_const_height">no</param>
     <param format="real" max="2.0" min="1.0" nom="elongation">1</param>
     <param format="real" max="1.0" min="0.0" nom="nw_height">0</param>
     <option choix="2" nom="LAI, Dry mass or phasic development relationship - Principal plant" nomParam="code_shape">
       <choix code="1" nom="LAI"/>
       <choix code="2" nom="Development">
-        <param format="real" max="5000.0" min="0.0" nom="haut_dev_x0">685.395497474724</param>
-        <param format="real" max="0.05" min="0.0" nom="haut_dev_k">0.0113605979397447</param>
+        <param format="real" max="5000.0" min="0.0" nom="haut_dev_x0">728.515940636168</param>
+        <param format="real" max="0.05" min="0.0" nom="haut_dev_k">0.0114879816045983</param>
       </choix>
     </option>
   </formalisme>

@@ -162,8 +162,8 @@
     <option choix="2" nom="LAI, Dry mass or phasic development relationship - Principal plant" nomParam="code_shape">
       <choix code="1" nom="LAI"/>
       <choix code="2" nom="Development">
-        <param format="real" max="5000.0" min="0.0" nom="haut_dev_x0">886.219548558914</param>
-        <param format="real" max="0.05" min="0.0" nom="haut_dev_k">0.00538369741357949</param>
+        <param format="real" max="5000.0" min="0.0" nom="haut_dev_x0">667.759055880149</param>
+        <param format="real" max="0.05" min="0.0" nom="haut_dev_k">0.00665998033328452</param>
       </choix>
     </option>
   </formalisme>

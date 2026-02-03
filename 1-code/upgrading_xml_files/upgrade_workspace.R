@@ -249,6 +249,68 @@ set_param_xml(
 )
 set_param_xml(tec_files_strip, param = "nrow", values = 2, overwrite = TRUE)
 
+# Make sure all new parameters are set to the optimized values in the plant files:
+plant_files <- list.files(
+  file.path(workspace_v11, "plant"),
+  pattern = "_plt.xml$",
+  full.names = TRUE
+)
+
+# usms = get_usms_list(file.path(workspace_v11, "usms.xml"))
+usms_xml_doc <- SticsRFiles:::get_xml_doc(file.path(
+  workspace_v11,
+  "usms.xml"
+))
+usm_nodes <- SticsRFiles:::get_nodes(usms_xml_doc, "/usms/usm")
+
+for (usm_node in usm_nodes) {
+  # usm_node = usm_nodes[[5]]
+
+  nbplantes <- XML::getNodeSet(usm_node, "./nbplantes")[[1]]
+  nbplantes_value <- as.integer(XML::xmlValue(nbplantes))
+  # Don't repeat for intercrops, aleady treated when processing single crops:
+  if (nbplantes_value > 1) {
+    next
+  }
+
+  usm_name <- XML::xmlAttrs(usm_node)["nom"]
+  folder_v8.5 = names(usm_folder_rename)[usm_folder_rename == usm_name]
+  param_newform_file = file.path(
+    workspace_v85,
+    folder_v8.5,
+    "param_newform.xml"
+  )
+
+  orig_params = get_param_xml(
+    param_newform_file,
+    c("stage_const_height1", "haut_dev_x01", "haut_dev_k1")
+  )[[1]]
+
+  plant_file_name <- XML::getNodeSet(usm_node, "./plante/fplt")[[1]]
+  plant_file_value <- XML::xmlValue(plant_file_name)
+
+  plant_file_path <- file.path(
+    workspace_v11,
+    "plant",
+    plant_file_value
+  )
+
+  set_param_xml(
+    plant_file_path,
+    "stage_const_height",
+    orig_params$stage_const_height1,
+    overwrite = TRUE
+  )
+
+  set_param_xml(
+    plant_file_path,
+    c("haut_dev_x0", "haut_dev_k"),
+    unlist(orig_params[c("haut_dev_x01", "haut_dev_k1")]),
+    overwrite = TRUE
+  )
+}
+XML::free(usms_xml_doc@content)
+
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 # dir.create(workspace_v10_single_standard_plants)
 # all_files <- list.files(workspace_v10_single, full.names = TRUE) # Important: not recursive as we don't want to include the plant files again
