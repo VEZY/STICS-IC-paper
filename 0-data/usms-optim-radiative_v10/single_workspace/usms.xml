@@ -228,13 +228,13 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Wheat_alt_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>Auzeville_IC_alt_Wheat_Pea_2005_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Pea_alt_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>Auzeville_IC_alt_Wheat_Pea_2005_N0a.obs</fobs>
@@ -270,7 +270,7 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_SC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>Auzeville_SC_Pea_2005_N0.obs</fobs>
@@ -288,13 +288,13 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Pea_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Pea_2005_N0_tec.xml</ftec>
       <flai>defaut.lai</flai>
       <fobs>null</fobs>
@@ -330,7 +330,7 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_SC_Wheat_2005_N0_tec.xml</ftec>
       <flai>SC_Wheat_2005-2006_N0.lai</flai>
       <fobs>Auzeville_SC_Wheat_2005_N0.obs</fobs>
@@ -354,13 +354,13 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Wheat_Wheat_2005_N0_tec.xml</ftec>
       <flai>SC_Wheat_2005-2006_N0.lai</flai>
       <fobs>Auzeville_SC_Wheat_2005_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Wheat_Auzeville_2012_plt.xml</fplt>
+      <fplt>LOCAL_Wheat_Auzeville_2005_plt.xml</fplt>
       <ftec>Auzeville_IC_Wheat_Wheat_2005_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>Auzeville_SC_Wheat_2005_N0a.obs</fobs>
