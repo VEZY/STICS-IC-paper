@@ -11,7 +11,10 @@ workspace_v85 <- "0-data/usms-optim-radiative"
 workspace_v10 <- "0-data/usms-optim-radiative_v10"
 workspace_v10_per_usm <- file.path(workspace_v10, "per_usm")
 workspace_v10_single <- file.path(workspace_v10, "single_workspace")
-workspace_v10_single_standard_plants <- file.path(workspace_v10, "single_workspace_standard_plants")
+workspace_v10_single_standard_plants <- file.path(
+  workspace_v10,
+  "single_workspace_standard_plants"
+)
 
 all_usms <- list.files(workspace_v85)
 lapply(all_usms, function(usm) {
@@ -125,7 +128,7 @@ ini_files_rename <- list(
   "toursoja2012-SC_ini.xml" = "Auzeville_SC_Sunflower_Soybean_2012_ini.xml"
 )
 
-soil_renaming <- list(
+soil_rename <- list(
   "toursoja2010" = "Auzeville_Sunflower_Soybean_2010",
   "toursoja2012" = "Auzeville_Sunflower_Soybean_2012",
   "Clay-Sand_2003-2004" = "Angers_Clay_Sand_2003_2004",
@@ -136,10 +139,10 @@ soil_renaming <- list(
 
 # file.copy(plant_files, file.path(workspace_v10_single, "plant", basename(plant_files)), overwrite = TRUE)
 # Rename the plant files to have a more standard naming:
-plant_file_names <- list(
+plant_file_rename <- list(
   "barley-remi_plt.xml" = "LOCAL_Barley_Auzeville_2003_plt.xml",
   "pea-remi_plt.xml" = "LOCAL_Pea_Auzeville_2003_plt.xml",
-  "Wheat_remi_plt.xml" = "LOCAL_Wheat_Auzeville_2006_sole_plt.xml",
+  "Wheat_remi_plt.xml" = "LOCAL_Wheat_Auzeville_2006_plt.xml",
   "Plant_FabaBean_plt.xml" = "LOCAL_FabaBean_Auzeville_2006_plt.xml",
   "Pea_Eric_plt.xml" = list(
     "2005" = "LOCAL_Pea_Auzeville_2005_plt.xml",
@@ -160,16 +163,26 @@ single_workspace_from_folders(
   usm_rename,
   tec_file_rename,
   ini_files_rename,
-  soil_renaming,
-  plant_file_names
+  soil_rename,
+  plant_file_rename
+)
+
+
+all_files_per_usm <- list.files(
+  workspace_v10_per_usm,
+  full.names = TRUE,
+  recursive = TRUE
 )
 # Note, we expect a warning for:
 # "Auzeville-Pea-2012-SC -> SC_Pea_2012-2013_N1_D0.5.obs" and "Auzeville-Pea-SC -> SC_Pea_2005-2006_N0_D0.5.obs"
 
-# .lai files (NB: not anymore):
-# lai_files <- all_files_per_usm[grep(".lai$", all_files_per_usm)]
-# file.copy(lai_files, file.path(workspace_v10_single, basename(lai_files)), overwrite = TRUE)
-
+# .lai files:
+lai_files <- all_files_per_usm[grep(".lai$", all_files_per_usm)]
+file.copy(
+  lai_files,
+  file.path(workspace_v10_single, basename(lai_files)),
+  overwrite = TRUE
+)
 
 # Upgrade to v11: (note: you need SticsRFiles v1.6.0 or higher for this to work, or branch https://github.com/SticsRPacks/SticsRFiles/tree/add/xml-upgrades/v11)
 
@@ -203,15 +216,19 @@ upgrade_param_newform_xml_10_11(
 usms_xml_path <- file.path(workspace_v11, "usms.xml")
 usms_xml_doc <- SticsRFiles:::get_xml_doc(usms_xml_path)
 usm_nodes <- SticsRFiles:::get_nodes(usms_xml_doc, "/usms/usm")
-for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
+for (usm_node in usm_nodes) {
+  # usm_node = usm_nodes[[1]]
   # Get all plante nodes within this usm
   plante_nodes <- XML::getNodeSet(usm_node, "./plante")
-  for (plante_node in plante_nodes) { # plante_node = plante_nodes[[1]]
+  for (plante_node in plante_nodes) {
+    # plante_node = plante_nodes[[1]]
     node_lai <- XML::getNodeSet(plante_node, "./flai")
     if (length(node_lai) > 0) {
       node_lai <- node_lai[[1]]
       lai_file <- XML::xmlValue(node_lai)
-      if (lai_file != "null" && !file.exists(file.path(workspace_v11, lai_file))) {
+      if (
+        lai_file != "null" && !file.exists(file.path(workspace_v11, lai_file))
+      ) {
         XML::xmlValue(node_lai) <- "null"
       }
     }
@@ -220,8 +237,44 @@ for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
 SticsRFiles:::write_xml_file(usms_xml_doc, usms_xml_path, overwrite = TRUE)
 XML::free(usms_xml_doc@content)
 
+
+# Activate the code_strip option for the tec files with strips (set to 1):
+tec_files_strip <- "0-data/usms-optim-radiative_v11/Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml"
+
+set_param_xml(
+  tec_files_strip,
+  param = "code_strip",
+  values = 1,
+  overwrite = TRUE
+)
+set_param_xml(tec_files_strip, param = "nrow", values = 2, overwrite = TRUE)
+
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 # dir.create(workspace_v10_single_standard_plants)
 # all_files <- list.files(workspace_v10_single, full.names = TRUE) # Important: not recursive as we don't want to include the plant files again
 # file.copy(all_files, file.path(workspace_v10_single_standard_plants, basename(all_files)), overwrite = TRUE)
 # standard_plant_files <- list.files(file.path(workspace_v10_single_standard_plants, "plant"), pattern = "_plt.xml$", full.names = TRUE)
+
+# SticsRFiles::get_cultivars_list   SticsRFiles::get_cultivars_param
+
+# Keep only the cultivars we are using in the usms:
+# workspace_v11 <- "0-data/usms-optim-radiative_v11"
+# plant_files <- list.files(file.path(workspace_v11, "plant"), pattern = "_plt.xml$", full.names = TRUE)
+# for (p in plant_files) { # p = plant_files[[1]]
+#   SticsRFiles::get_cultivars_list(p)
+#   SticsRFiles::get_cultivars_param(p)
+# }
+
+# # The cultivar used for each usm is found in the tec file associated to the usm. So first we need to get the tec files used in each usm.
+# usms_xml_path <- file.path(workspace_v11, "usms.xml")
+# usms_xml_doc <- SticsRFiles:::get_xml_doc(usms_xml_path)
+# usm_nodes <- SticsRFiles:::get_nodes(usms_xml_doc, "/usms/usm")
+# for (usm_node in usm_nodes) { # usm_node = usm_nodes[[1]]
+#   usm_name <- XML::xmlGetAttr(usm_node, "name")
+#   # tec file is per plant:
+#   plante_nodes <- XML::getNodeSet(usm_node, "./plante")
+#   for (plante_node in plante_nodes) { # plante_node = plante_nodes[[1]]
+#     tec_node <- XML::getNodeSet(plante_node, "./tec")
+#     if (length(tec_node) > 0) {
+#       tec_node <- tec_node[[1]]
+#       tec_file <- XML::xmlValue(tec_node)
