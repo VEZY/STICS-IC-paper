@@ -49,7 +49,7 @@ usm_folder_rename <- list(
   "Auzeville-IC-2012" = "Auzeville_IC_mix_Wheat_Pea_2012_N1",
   "tourPrecoce2012-SC" = "Auzeville_SC_Sunflower_Early_2012",
   "sojaTardif2012-SC" = "Auzeville_SC_Soybean_Late_2012",
-  "1Tprecoce2Stardif2012" = "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012"
+  "1Tprecoce2Stardif2012" = "Auzeville_IC_1_Sunflower_2_Soybean_2012"
 )
 
 # Making a list for renaming the usm names:
@@ -74,7 +74,7 @@ usm_rename <- list(
   "TournPrecoce-SC2012" = "Auzeville_SC_Sunflower_Early_2012",
   "SojaTardif-IC2012" = "Auzeville_IC_Soybean_Soybean_Late_2012",
   "TournPrecoce-IC2012" = "Auzeville_IC_Sunflower_Sunflower_Early_2012",
-  "1Tprecoce2Stardif2012" = "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012"
+  "1Tprecoce2Stardif2012" = "Auzeville_IC_1_Sunflower_2_Soybean_2012"
 )
 
 # Renaming tec files to match the usm renaming:
@@ -274,14 +274,14 @@ for (usm_node in usm_nodes) {
   }
 
   usm_name <- XML::xmlAttrs(usm_node)["nom"]
-  folder_v8.5 = names(usm_folder_rename)[usm_folder_rename == usm_name]
-  param_newform_file = file.path(
+  folder_v8.5 <- names(usm_folder_rename)[usm_folder_rename == usm_name]
+  param_newform_file <- file.path(
     workspace_v85,
     folder_v8.5,
     "param_newform.xml"
   )
 
-  orig_params = get_param_xml(
+  orig_params <- get_param_xml(
     param_newform_file,
     c("stage_const_height1", "haut_dev_x01", "haut_dev_k1")
   )[[1]]
@@ -310,6 +310,15 @@ for (usm_node in usm_nodes) {
   )
 }
 XML::free(usms_xml_doc@content)
+
+# Copy the workspace into a more standard name (to avoid being overwritten by the optimization process):
+workspace_v11_standard <- file.path("0-data/usms_v11")
+file.copy(
+  workspace_v11,
+  workspace_v11_standard,
+  recursive = TRUE,
+  overwrite = TRUE
+)
 
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 # dir.create(workspace_v10_single_standard_plants)

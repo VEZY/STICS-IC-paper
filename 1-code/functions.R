@@ -4,25 +4,48 @@ run_simulation <- function(workspaces, variables, javastics, usms = NULL) {
       if (!is.null(usms)) {
         usms_i <- usms[[basename(i)]]
       } else {
-        usms_i <- SticsRFiles::get_usms_list(usm_path = file.path(i, "usms.xml"))
+        usms_i <- SticsRFiles::get_usms_list(
+          usm_path = file.path(i, "usms.xml")
+        )
       }
       # Generate the var.mod file:
       SticsRFiles::gen_varmod(i, variables)
       # Run the simulations:
       SticsOnR::run_javastics(
-        javastics = javastics, workspace = i,
+        javastics = javastics,
+        workspace = i,
         stics_exe = "Stics_IC_v24-05-2022_mac",
         usm = usms_i
       )
       # Get the results
-      sim <- get_sim(workspace = i, usm = usms_i, usms_file = file.path(i, "usms.xml"))
+      sim <- get_sim(
+        workspace = i,
+        usm = usms_i,
+        usms_file = file.path(i, "usms.xml")
+      )
 
       # Get the observations
-      obs <- get_obs(workspace = i, usm = usms_i, usms_file = file.path(i, "usms.xml"))
+      obs <- get_obs(
+        workspace = i,
+        usm = usms_i,
+        usms_file = file.path(i, "usms.xml")
+      )
 
-      sim <- lapply(sim, rename_plant, "poi" = "pea", "ble" = "wheat", "esc" = "barley")
+      sim <- lapply(
+        sim,
+        rename_plant,
+        "poi" = "pea",
+        "ble" = "wheat",
+        "esc" = "barley"
+      )
       class(sim) <- append(class(sim), "cropr_simulation")
-      obs <- lapply(obs, rename_plant, "poi" = "pea", "ble" = "wheat", "esc" = "barley")
+      obs <- lapply(
+        obs,
+        rename_plant,
+        "poi" = "pea",
+        "ble" = "wheat",
+        "esc" = "barley"
+      )
       list(sim = sim, obs = obs)
     })
   names(res) <- basename(workspaces)
@@ -37,16 +60,38 @@ import_simulations <- function(workspaces, variables, usms = NULL) {
       if (!is.null(usms)) {
         usms_i <- usms[[basename(i)]]
       } else {
-        usms_i <- SticsRFiles::get_usms_list(usm_path = file.path(i, "usms.xml"))
+        usms_i <- SticsRFiles::get_usms_list(
+          usm_path = file.path(i, "usms.xml")
+        )
       }
 
       # Get the results
-      sim <- get_sim(workspace = i, usm_name = usms, usms_filepath = file.path(i, "usms.xml"))
+      sim <- get_sim(
+        workspace = i,
+        usm_name = usms,
+        usms_filepath = file.path(i, "usms.xml")
+      )
       # Get the observations
-      obs <- get_obs(workspace = i, usm_name = usms, usms_filepath = file.path(i, "usms.xml"))
-      sim <- lapply(sim, rename_plant, "poi" = "pea", "ble" = "wheat", "esc" = "barley")
+      obs <- get_obs(
+        workspace = i,
+        usm_name = usms,
+        usms_filepath = file.path(i, "usms.xml")
+      )
+      sim <- lapply(
+        sim,
+        rename_plant,
+        "poi" = "pea",
+        "ble" = "wheat",
+        "esc" = "barley"
+      )
       class(sim) <- append(class(sim), "cropr_simulation")
-      obs <- lapply(obs, rename_plant, "poi" = "pea", "ble" = "wheat", "esc" = "barley")
+      obs <- lapply(
+        obs,
+        rename_plant,
+        "poi" = "pea",
+        "ble" = "wheat",
+        "esc" = "barley"
+      )
       list(sim = sim, obs = obs)
     })
   names(res) <- basename(workspaces)
@@ -78,7 +123,6 @@ merge_sim <- function(sim) {
 }
 
 
-
 optim_height <- function(workspace, usms) {
   # Choose the variables we want in output:
   sim_variables <- c("hauteur", "somupvtsem", "masec(n)", "lai(n)")
@@ -89,19 +133,28 @@ optim_height <- function(workspace, usms) {
   SticsRFiles::gen_varmod(workspace, sim_variables)
 
   run_javastics(
-    javastics_path = javastics, workspace_path = workspace,
+    javastics_path = javastics,
+    workspace_path = workspace,
     stics_exe = "Stics_IC_v24-05-2022.exe",
     usms_list = usms
   )
 
-
   # Get the results ---------------------------------------------------------
 
   sim <- get_sim(workspace = workspace, usm_name = usms)
-  obs <- get_obs(workspace = workspace, usm_name = usms, usms_filepath = file.path(workspace, "usms.xml"))
+  obs <- get_obs(
+    workspace = workspace,
+    usm_name = usms,
+    usms_filepath = file.path(workspace, "usms.xml")
+  )
 
-  x0 <- get_param_xml(file.path(workspace, "param_newform.xml"), "haut_dev_x01")[[1]][[1]]
-  k <- get_param_xml(file.path(workspace, "param_newform.xml"), "haut_dev_k1")[[1]][[1]]
+  x0 <- get_param_xml(
+    file.path(workspace, "param_newform.xml"),
+    "haut_dev_x01"
+  )[[1]][[1]]
+  k <- get_param_xml(file.path(workspace, "param_newform.xml"), "haut_dev_k1")[[
+    1
+  ]][[1]]
   plant_file <- list.files(file.path(workspace, "plant"), full.names = TRUE)
   hautmax_ref <- get_param_xml(file = plant_file, param = "hautmax")[[1]][[1]]
 
@@ -109,7 +162,9 @@ optim_height <- function(workspace, usms) {
 
   sim_merged <- CroPlotR::bind_rows(sim)
 
-  res_all <- left_join(obs_merged, sim_merged %>% select("situation", "Date", "somupvtsem"),
+  res_all <- left_join(
+    obs_merged,
+    sim_merged %>% select("situation", "Date", "somupvtsem"),
     by = c("situation", "Date")
   )
 
@@ -165,7 +220,13 @@ optim_height <- function(workspace, usms) {
 }
 
 
-optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, javastics_path, stics_version = "Stics_IC_v24-05-2022.exe") {
+optimize_workspace <- function(
+  worspaces_path,
+  workspace_usms,
+  parameters_vars,
+  javastics_path,
+  stics_version = "modulostics_mac"
+) {
   param_values <- list()
 
   # setup parallel backend to use many processors
@@ -179,51 +240,86 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
   for (i in 1:length(workspace_usms)) {
     param_workspace_vals <- c()
 
+    javastics_workspace_path <- normalizePath(
+      worspaces_path,
+      winslash = "/"
+    )
+    usms <- workspace_usms[[i]]
+
     for (j in 1:length(parameters_vars)) {
-      javastics_workspace_path <- normalizePath(file.path(worspaces_path, names(workspace_usms)[i]), winslash = "/")
-      stics_inputs_path <- file.path(javastics_workspace_path, paste(parameters_vars[[j]]$params, collapse = "_"))
-      usms <- workspace_usms[[i]]
+      stics_inputs_path <- file.path(
+        javastics_workspace_path,
+        paste(
+          paste(
+            usms,
+            collapse = "_"
+          ),
+          paste(parameters_vars[[j]]$params, collapse = "_"),
+          sep = "_"
+        )
+      )
 
       var_name <- parameters_vars[[j]]$vars
-      obs_list <- get_obs(javastics_workspace_path, usm = usms)
-      obs_list <- filter_obs(obs_list, var = var_name, include = TRUE)
+      obs_list <- get_obs(javastics_workspace_path, usm = usms, var = var_name)
 
       # Remove the usms with no observations:
       obs_list <- lapply(obs_list, function(x) {
-        if (length(colnames(x)) == 2 && colnames(x) == c("Date", "Plant")) {
+        if (
+          (length(colnames(x)) == 2) &
+            identical(colnames(x), c("Date", "Plant"))
+        ) {
           return()
         } else {
           return(x)
         }
       })
+
       obs_list <- obs_list[unlist(lapply(obs_list, function(x) !is.null(x)))]
 
       if (length(obs_list) == 0) {
         warning(
-          "Skipping optimisation of [", paste(parameters_vars[[j]]$params, collapse = ", "),
-          "] for workspace ", usms, ". No obs found for [",
-          paste(var_name, collapse = ", "), "]."
+          "Skipping optimisation of [",
+          paste(parameters_vars[[j]]$params, collapse = ", "),
+          "] for workspace ",
+          usms,
+          ". No obs found for [",
+          paste(var_name, collapse = ", "),
+          "]."
         )
         next
       }
 
-      dir.create(stics_inputs_path, showWarnings = FALSE)
+      obs_list <- filter_obs(obs_list, var = var_name, include = TRUE)
 
+      file.remove(
+        list.files(
+          stics_inputs_path,
+          recursive = TRUE,
+          full.names = TRUE
+        )
+      )
+      dir.create(stics_inputs_path, showWarnings = FALSE)
       gen_usms_xml2txt(
-        javastics = javastics_path,
+        # javastics = javastics_path,
         workspace = javastics_workspace_path,
         out_dir = stics_inputs_path,
         usm = usms,
         verbose = TRUE
+        #dir_per_usm_flag = FALSE
+      )
+
+      gen_varmod(
+        workspace = file.path(stics_inputs_path, usms),
+        var = var_name
       )
 
       # Set the model options (see '? stics_wrapper_options' for details)
       model_options <-
         stics_wrapper_options(
-          javastics_path = javastics_path,
-          data_dir = stics_inputs_path,
-          parallel = FALSE, # Because we have only one usm per workspace so no need
-          stics_exe = stics_version
+          javastics = javastics_path,
+          workspace = stics_inputs_path,
+          parallel = FALSE # Because we have only one usm per workspace so no need
+          # stics_exe = stics_version
         )
 
       lb <- parameters_vars[[j]]$params_lb
@@ -235,7 +331,7 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
       optim_options <- list()
       optim_options$nb_rep <- 7
       optim_options$maxeval <- 500 # Maximum number of evaluations of the minimized criteria
-      optim_options$xtol_rel <- 1e-03 # Tolerance criterion between two iterations
+      # optim_options$xtol_rel <- 1e-03 # Tolerance criterion between two iterations
       # (threshold for the relative difference of parameter values between the 2 previous
       # iterations)
       dir_estim_results <- stics_inputs_path
@@ -261,14 +357,22 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
           } else if (parameters_vars[[j]]$process == "Yield") {
             function(model_results, obs_list, param_values, model_options) {
               res <-
-                mapply(function(x, y) {
-                  # dates_obs = filter(x, !is.na(mafruit))$Date
-                  # filter(y, Date %in% dates_obs)
-                  sim_yield <- filter(y, .data$mafruit == max(.data$mafruit))
-                  sim_yield <- tail(sim_yield, 1)
-                  sim_yield$Date <- tail(filter(x, !is.na(.data$mafruit))$Date, 1)
-                  sim_yield
-                }, obs_list, model_results$sim_list, SIMPLIFY = FALSE)
+                mapply(
+                  function(x, y) {
+                    # dates_obs = filter(x, !is.na(mafruit))$Date
+                    # filter(y, Date %in% dates_obs)
+                    sim_yield <- filter(y, .data$mafruit == max(.data$mafruit))
+                    sim_yield <- tail(sim_yield, 1)
+                    sim_yield$Date <- tail(
+                      filter(x, !is.na(.data$mafruit))$Date,
+                      1
+                    )
+                    sim_yield
+                  },
+                  obs_list,
+                  model_results$sim_list,
+                  SIMPLIFY = FALSE
+                )
 
               list(error = model_results$error, sim_list = res)
             }
@@ -278,7 +382,13 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
           transform_obs = if (parameters_vars[[j]]$process == "Phenology") {
             function(model_results, obs_list, param_values, model_options) {
               lapply(obs_list, function(x) {
-                dplyr::mutate(x, across(where(is.numeric), ~ tail(sort(.x, na.last = FALSE), 1)))
+                dplyr::mutate(
+                  x,
+                  across(
+                    where(is.numeric),
+                    ~ tail(sort(.x, na.last = FALSE), 1)
+                  )
+                )
               })
             }
           } else if (parameters_vars[[j]]$process == "Yield") {
@@ -297,7 +407,11 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
 
       param_workspace_vals <- c(param_workspace_vals, res$final_values)
 
-      plant_file <- list.files(file.path(javastics_workspace_path, "plant"), full.names = TRUE)
+      plant_file <- SticsRFiles::get_files_list(
+        workspace = javastics_workspace_path,
+        usm = usms,
+        file_type = "fplt"
+      )[[1]]$paths
 
       if (length(plant_file) > 1) {
         stop(
@@ -307,13 +421,8 @@ optimize_workspace <- function(worspaces_path, workspace_usms, parameters_vars, 
       }
 
       for (params in parameters_vars[[j]]$params) {
-        if (params == "haut_dev_x01" | params == "haut_dev_k1") {
-          xml_file <- file.path(javastics_workspace_path, "param_newform.xml")
-        } else {
-          xml_file <- plant_file
-        }
         set_param_xml(
-          xml_file = xml_file,
+          file = plant_file,
           param = params,
           values = res$final_values[params],
           overwrite = TRUE
@@ -343,8 +452,14 @@ extract_parameters <- function(df_optim) {
   for (i in 1:nrow(df_optim)) {
     parameters_vars[[i]] <- list(
       params = trimws(unlist(strsplit(df_optim$Parameter[i], ","))),
-      params_lb = as.numeric(trimws(unlist(strsplit(df_optim$low_boundary[i], ",")))),
-      params_ub = as.numeric(trimws(unlist(strsplit(df_optim$high_boundary[i], ",")))),
+      params_lb = as.numeric(trimws(unlist(strsplit(
+        df_optim$low_boundary[i],
+        ","
+      )))),
+      params_ub = as.numeric(trimws(unlist(strsplit(
+        df_optim$high_boundary[i],
+        ","
+      )))),
       vars = trimws(unlist(strsplit(df_optim$Variable[i], ","))),
       process = df_optim$Process[i]
     )
@@ -365,24 +480,29 @@ extract_parameters <- function(df_optim) {
 #' @return A data.frame with parameter values and wether they were optimized or not
 #' @export
 #'
-summarize_optimization <- function(workspaces_orig, workspaces_opti, parameters_vars) {
+summarize_optimization <- function(
+  workspaces_orig,
+  workspaces_opti,
+  parameters_vars
+) {
   params <- unique(unlist(lapply(parameters_vars, function(x) x$params)))
-  plant_file_orig <- list.files(file.path(workspaces_orig, "plant"), full.names = TRUE)
-  plant_file_optim <- list.files(file.path(workspaces_opti, "plant"), full.names = TRUE)
+  plant_file_orig <- list.files(
+    file.path(workspaces_orig, "plant"),
+    full.names = TRUE
+  )
+  plant_file_optim <- list.files(
+    file.path(workspaces_opti, "plant"),
+    full.names = TRUE
+  )
   param_orig <- get_param_xml(file = plant_file_orig, param = params)
   param_optim <- get_param_xml(file = plant_file_optim, param = params)
 
-  param_orig2 <- get_param_xml(
-    file = file.path(workspaces_orig, "param_newform.xml"),
-    param = params
+  df <- data.frame(
+    plant = NA,
+    parameter = params,
+    original_value = NA,
+    optimized_value = NA
   )
-  param_optim2 <- get_param_xml(
-    file = file.path(workspaces_opti, "param_newform.xml"),
-    param = params
-  )
-  names(param_orig2) <- names(param_optim2) <- names(param_orig)
-
-  df <- data.frame(plant = NA, parameter = params, original_value = NA, optimized_value = NA)
   df <- df[rep(1:nrow(df), length(names(param_orig))), ]
   df$plant <- rep(names(param_orig), each = length(params))
   for (i in seq_along(param_orig)) {
@@ -392,13 +512,6 @@ summarize_optimization <- function(workspaces_orig, workspaces_opti, parameters_
         paste(param_orig[[i]][j], collapse = ", ")
       df[df$parameter == names(param_optim[[i]][j]) & df$plant == plant_i, 4] <-
         paste(param_optim[[i]][j], collapse = ", ")
-    }
-
-    for (j in seq_along(param_orig2[[i]])) {
-      df[df$parameter == names(param_orig2[[i]][j]) & df$plant == plant_i, 3] <-
-        paste(param_orig2[[i]][j], collapse = ", ")
-      df[df$parameter == names(param_optim2[[i]][j]) & df$plant == plant_i, 4] <-
-        paste(param_optim2[[i]][j], collapse = ", ")
     }
   }
 
@@ -412,5 +525,13 @@ gg_circle <- function(r, xc, yc, color = "black", fill = NA, ...) {
   x <- xc + r * cos(seq(0, pi, length.out = 100))
   ymax <- yc + r * sin(seq(0, pi, length.out = 100))
   ymin <- yc + r * sin(seq(0, -pi, length.out = 100))
-  annotate("ribbon", x = x, ymin = ymin, ymax = ymax, color = color, fill = fill, ...)
+  annotate(
+    "ribbon",
+    x = x,
+    ymin = ymin,
+    ymax = ymax,
+    color = color,
+    fill = fill,
+    ...
+  )
 }

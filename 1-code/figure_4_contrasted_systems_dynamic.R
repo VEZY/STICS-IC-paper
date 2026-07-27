@@ -18,7 +18,10 @@ source("1-code/functions.R")
 
 # STICS version -----------------------------------------------------------
 
-javastics <- normalizePath("JavaSTICS-11.0.0-STICS-11.0.0", winslash = "/")
+javastics <- normalizePath(
+  "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
+  winslash = "/"
+)
 main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
 # Define the workspaces ---------------------------------------------------
@@ -37,7 +40,7 @@ link_IC_SC <-
       p = "Auzeville_SC_Wheat_2012_N1",
       a = "Auzeville_SC_Pea_2012_N1"
     ),
-    "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = c(
+    "Auzeville_IC_1_Sunflower_2_Soybean_2012" = c(
       p = "Auzeville_SC_Sunflower_Early_2012",
       a = "Auzeville_SC_Soybean_Late_2012"
     ),
@@ -53,7 +56,15 @@ usms_to_simulate <- c(usms_ic, usms_sc)
 
 # Define the variables to simulate ----------------------------------------
 
-sim_variables <- c("hauteur", "lai(n)", "masec(n)", "QNplante", "Qfix")
+sim_variables <- c(
+  "hauteur",
+  "lai(n)",
+  "masec(n)",
+  "QNplante",
+  "Qfix",
+  "fapar",
+  "chargefruit"
+)
 # SticsRFiles::get_var_info("Qfix")
 SticsRFiles::gen_varmod(main_dir, sim_variables)
 
@@ -200,7 +211,7 @@ df_ic <-
       "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
       "Auzeville_IC_alt_Wheat_Pea_2005_N0" = "Wheat-Pea (alt.)",
       "Auzeville_IC_mix_Wheat_Pea_2012_N1" = "Wheat-Pea (mix.)",
-      "Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012" = "Sunflower-Soybean",
+      "Auzeville_IC_1_Sunflower_2_Soybean_2012" = "Sunflower-Soybean",
       "Auzeville_IC_FabaBean_Wheat_2006" = "Fababean-Wheat"
     ),
     var = recode(
@@ -289,7 +300,7 @@ p <-
         n
       )
     ),
-    data = stats %>% mutate(y = fig_num$y, ymin = fig_num$ymin),
+    data = left_join(stats, fig_num, by = "var"),
     hjust = 0,
     size = 2.6,
     label.size = NA,

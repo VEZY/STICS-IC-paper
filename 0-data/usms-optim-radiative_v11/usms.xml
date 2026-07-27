@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <usms version="11.0">
-  <usm nom="Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012">
+  <usm nom="Auzeville_IC_1_Sunflower_2_Soybean_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
     <finit>Auzeville_IC_Sunflower_Soybean_2012_ini.xml</finit>
@@ -15,13 +15,13 @@
       <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
       <ftec>Auzeville_IC_1Row_Sunflower_Early_2012_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012p.obs</fobs>
+      <fobs>Auzeville_IC_1_Sunflower_2_Soybean_2012p.obs</fobs>
     </plante>
     <plante dominance="2">
       <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
       <ftec>Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012a.obs</fobs>
+      <fobs>Auzeville_IC_1_Sunflower_2_Soybean_2012a.obs</fobs>
     </plante>
   </usm>
   <usm nom="Angers_IC_Pea_Barley_2003_N0">
@@ -116,7 +116,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2006</fclim1>
     <fclim2>auzevilj.2007</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -134,7 +134,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2006</fclim1>
     <fclim2>auzevilj.2007</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -158,7 +158,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2006</fclim1>
     <fclim2>auzevilj.2007</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -182,7 +182,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2006</fclim1>
     <fclim2>auzevilj.2007</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -200,7 +200,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2012</fclim1>
     <fclim2>auzevilj.2013</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -224,7 +224,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2005</fclim1>
     <fclim2>auzevilj.2006</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -248,7 +248,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2012</fclim1>
     <fclim2>auzevilj.2013</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -266,7 +266,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2005</fclim1>
     <fclim2>auzevilj.2006</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -284,7 +284,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2005</fclim1>
     <fclim2>auzevilj.2006</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -308,7 +308,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2012</fclim1>
     <fclim2>auzevilj.2013</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -326,7 +326,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2005</fclim1>
     <fclim2>auzevilj.2006</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -350,7 +350,7 @@
     <fstation>auzevilj_sta.xml</fstation>
     <fclim1>auzevilj.2005</fclim1>
     <fclim2>auzevilj.2006</fclim2>
-    <culturean>0</culturean>
+    <culturean>2</culturean>
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
@@ -451,4 +451,3 @@
     </plante>
   </usm>
 </usms>
-

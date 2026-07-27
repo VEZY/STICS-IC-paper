@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <usms version="10.0">
-  <usm nom="Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012">
+  <usm nom="Auzeville_IC_1_Sunflower_2_Soybean_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
     <finit>Auzeville_IC_Sunflower_Soybean_2012_ini.xml</finit>
@@ -15,13 +15,13 @@
       <fplt>LOCAL_Sunflower_Early_Auzeville_2012_plt.xml</fplt>
       <ftec>Auzeville_IC_1Row_Sunflower_Early_2012_tec.xml</ftec>
       <flai>mais.lai</flai>
-      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012p.obs</fobs>
+      <fobs>Auzeville_IC_1_Sunflower_2_Soybean_2012p.obs</fobs>
     </plante>
     <plante dominance="2">
       <fplt>LOCAL_Soybean_Late_Auzeville_2012_plt.xml</fplt>
       <ftec>Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml</ftec>
       <flai>null</flai>
-      <fobs>Auzeville_IC_1Row_Sunflower_Early_2Rows_Soybean_Late_2012a.obs</fobs>
+      <fobs>Auzeville_IC_1_Sunflower_2_Soybean_2012a.obs</fobs>
     </plante>
   </usm>
   <usm nom="Angers_IC_Pea_Barley_2003_N0">
@@ -451,4 +451,3 @@
     </plante>
   </usm>
 </usms>
-
