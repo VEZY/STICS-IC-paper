@@ -140,8 +140,8 @@ soil_rename <- list(
 # file.copy(plant_files, file.path(workspace_v10_single, "plant", basename(plant_files)), overwrite = TRUE)
 # Rename the plant files to have a more standard naming:
 plant_file_rename <- list(
-  "barley-remi_plt.xml" = "LOCAL_Barley_Auzeville_2003_plt.xml",
-  "pea-remi_plt.xml" = "LOCAL_Pea_Auzeville_2003_plt.xml",
+  "barley-remi_plt.xml" = "LOCAL_Barley_Angers_2003_plt.xml",
+  "pea-remi_plt.xml" = "LOCAL_Pea_Angers_2003_plt.xml",
   "Wheat_remi_plt.xml" = "LOCAL_Wheat_Auzeville_2006_plt.xml",
   "Plant_FabaBean_plt.xml" = "LOCAL_FabaBean_Auzeville_2006_plt.xml",
   "Pea_Eric_plt.xml" = list(

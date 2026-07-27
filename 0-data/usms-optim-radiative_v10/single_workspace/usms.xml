@@ -36,13 +36,13 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Pea_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Angers_2003_plt.xml</fplt>
       <ftec>Angers_IC_Pea_2003_N0_D50_tec.xml</ftec>
       <flai>null</flai>
       <fobs>Angers_IC_Pea_Barley_2003_N0p.obs</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Barley_Angers_2003_plt.xml</fplt>
       <ftec>Angers_IC_Barley_2003_N0_D50_tec.xml</ftec>
       <flai>null</flai>
       <fobs>Angers_IC_Pea_Barley_2003_N0a.obs</fobs>
@@ -60,7 +60,7 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Barley_Angers_2003_plt.xml</fplt>
       <ftec>Angers_SC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>Angers_SC_Barley_2003_N0.obs</fobs>
@@ -78,13 +78,13 @@
     <nbplantes>2</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Barley_Angers_2003_plt.xml</fplt>
       <ftec>Angers_IC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>null</fobs>
     </plante>
     <plante dominance="2">
-      <fplt>LOCAL_Barley_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Barley_Angers_2003_plt.xml</fplt>
       <ftec>Angers_IC_Barley_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>null</fobs>
@@ -102,7 +102,7 @@
     <nbplantes>1</nbplantes>
     <codesimul>0</codesimul>
     <plante dominance="1">
-      <fplt>LOCAL_Pea_Auzeville_2003_plt.xml</fplt>
+      <fplt>LOCAL_Pea_Angers_2003_plt.xml</fplt>
       <ftec>Angers_SC_Pea_2003_N0_tec.xml</ftec>
       <flai>null</flai>
       <fobs>Angers_SC_Pea_2003_N0.obs</fobs>
