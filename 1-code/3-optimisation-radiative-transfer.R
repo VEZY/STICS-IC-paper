@@ -34,20 +34,9 @@ worspaces_path <- normalizePath(
   winslash = "/"
 )
 
-unlink(
-  list.files(worspaces_path, full.names = TRUE, recursive = TRUE),
-  recursive = TRUE
-)
-
-# Copy the usms optimized for the Beer-lambert law of extinction into the new folder for the radiative transfer optimization:
+unlink(worspaces_path, recursive = TRUE, force = TRUE)
 dir.create(worspaces_path, recursive = TRUE, showWarnings = FALSE)
-# file.copy(
-#   from = "0-data/usms-optim-beer_v11",
-#   to = worspaces_path
-#   # recursive = TRUE,
-#   # overwrite = TRUE
-# )
-system2("cp", c("-R", "0-data/usms-optim-beer_v11", worspaces_path))
+system2("cp", c("-R", "0-data/usms-optim-beer_v11/.", worspaces_path))
 
 # workspace_usms is a list of workspace-name -> usm names for all sole crop USMs
 workspace_usms <-
@@ -116,6 +105,7 @@ workspaces_opti <- normalizePath(
 parameters_vars <- extract_parameters(df_optim)
 
 df <- summarize_optimization(workspaces_orig, workspaces_opti, parameters_vars)
+filter(df, plant == "LOCAL_Pea_Angers_2003_plt.xml" & parameter == "cgrain")
 
 write.csv(df, "2-outputs/optimization/optim_results.csv", row.names = FALSE)
 

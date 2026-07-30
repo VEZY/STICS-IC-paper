@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<usms version="11.0">
+<usms version="11.0.0">
   <usm nom="Auzeville_IC_1_Sunflower_2_Soybean_2012">
     <datedebut>90</datedebut>
     <datefin>300</datefin>
@@ -451,3 +451,4 @@
     </plante>
   </usm>
 </usms>
+

@@ -8,7 +8,7 @@ single_workspace_from_folders <- function(
   soil_rename,
   plant_file_rename
 ) {
-  dir.create(workspace_v10_single, showWarnings = FALSE)
+  dir.create(workspace_v10_single, showWarnings = FALSE, recursive = TRUE)
 
   all_files_per_usm <- list.files(
     workspace_v10_per_usm,
@@ -507,7 +507,7 @@ single_workspace_from_folders <- function(
   for (plant_file in plant_files) {
     # plant_file = plant_files[5]
     usm_path <- dirname(dirname(plant_file))
-    usms_this_plant = get_usms_list(file.path(usm_path, "usms.xml"))
+    usms_this_plant <- get_usms_list(file.path(usm_path, "usms.xml"))
     # usms_this_plant <- sapply(usms_this_plant, function(usm) {
     #   usm_rename[[usm]]
     # })
@@ -547,7 +547,7 @@ single_workspace_from_folders <- function(
     # usm_nodes <- SticsRFiles:::get_nodes(usms_xml_doc, "/usms/usm")
     for (usm_node in usm_nodes) {
       # usm_node = usm_nodes[[3]]
-      this_usm_name = XML::xmlAttrs(usm_node)["nom"]
+      this_usm_name <- XML::xmlAttrs(usm_node)["nom"]
       if (this_usm_name %in% usms_this_plant) {
         # This usm uses this plant file
         plante_nodes <- XML::getNodeSet(usm_node, "./plante")

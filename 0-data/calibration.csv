@@ -11,6 +11,6 @@ Step;Process;Parameter;low_boundary;high_boundary;Variable;usm;comment
 10;Root growth & N uptake;Vmax2, inngrain2;0.004,0.8;0.15,1.6;QNplante;all;
 11;LAI (stresses & frost effect on LAI);innturgmin, innsen, rsmin;-0.75,0.1,50;1,0.8,300;lai_n;all;
 12;Shoot biomass;efcroijuv, efcroiveg, efcroirepro;1,1,1;4.5,4.5,4.5;masec_n;all;
-13;Yield formation;cgrain, nbgrmin;0.01,100;0.3,3000;chargefruit;all;
+13;Yield formation;cgrain, nbgrmin;0.01,100;0.15,3000;chargefruit;all;
 14;Yield;vitircarbT;0.0005;0.003;mafruit;all;
 15;Protein concentration;vitirazo;0.001;0.05;CNgrain;all;

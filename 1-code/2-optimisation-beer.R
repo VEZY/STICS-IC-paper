@@ -15,6 +15,8 @@ library(doParallel)
 library(dplyr)
 source("1-code/functions.R")
 
+update <- FALSE
+
 # First step --------------------------------------------------------------
 
 # Copy all USMs into a new folder were we will change the parameter values (and keep the original files).
@@ -31,7 +33,13 @@ javastics_path <- normalizePath(
   "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
   winslash = "/"
 )
+
 worspaces_path <- normalizePath("0-data/usms-optim-beer_v11", winslash = "/")
+if (update) {
+  unlink(worspaces_path, recursive = TRUE, force = TRUE)
+  dir.create(worspaces_path, recursive = TRUE, showWarnings = FALSE)
+  system2("cp", c("-R", "0-data/usms_v11/.", worspaces_path))
+}
 
 # workspace_usms is a list of workspace-name -> usm names for all sole crop USMs
 workspace_usms <-

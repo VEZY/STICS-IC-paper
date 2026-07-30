@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<sols version="11.0">
+<sols version="11.0.0">
   <sol nom="Auzeville_Sunflower_Soybean_2010">
     <param format="real" max="60.0" min="0.0" nom="argi">28.34</param>
     <param format="real" max="0.5" min="0.05" nom="norg">0.13</param>

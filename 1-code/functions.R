@@ -300,7 +300,7 @@ optimize_workspace <- function(
       )
       dir.create(stics_inputs_path, showWarnings = FALSE)
       gen_usms_xml2txt(
-        # javastics = javastics_path,
+        javastics = javastics_path,
         workspace = javastics_workspace_path,
         out_dir = stics_inputs_path,
         usm = usms,
@@ -338,6 +338,7 @@ optimize_workspace <- function(
       optim_options$path_results <- dir_estim_results # path where to store the results (graph and Rdata)
       optim_options$ranseed <- 1 # set random seed so that each execution give the same results
       # If you want randomization, don't set it.
+      # sim <- stics_wrapper(model_options)
 
       res <-
         estim_param(
@@ -346,60 +347,60 @@ optimize_workspace <- function(
           model_options = model_options,
           optim_options = optim_options,
           param_info = param_info,
-          transform_sim = if (parameters_vars[[j]]$process == "Phenology") {
-            function(model_results, obs_list, param_values, model_options) {
-              res <-
-                lapply(model_results$sim_list, function(x) {
-                  mutate(x, across(where(is.numeric), ~ tail(unique(.x), 1)))
-                })
-              list(error = model_results$error, sim_list = res)
-            }
-          } else if (parameters_vars[[j]]$process == "Yield") {
-            function(model_results, obs_list, param_values, model_options) {
-              res <-
-                mapply(
-                  function(x, y) {
-                    # dates_obs = filter(x, !is.na(mafruit))$Date
-                    # filter(y, Date %in% dates_obs)
-                    sim_yield <- filter(y, .data$mafruit == max(.data$mafruit))
-                    sim_yield <- tail(sim_yield, 1)
-                    sim_yield$Date <- tail(
-                      filter(x, !is.na(.data$mafruit))$Date,
-                      1
-                    )
-                    sim_yield
-                  },
-                  obs_list,
-                  model_results$sim_list,
-                  SIMPLIFY = FALSE
-                )
+          # transform_sim = if (parameters_vars[[j]]$process == "Phenology") {
+          #   function(model_results, obs_list, param_values, model_options) {
+          #     res <-
+          #       lapply(model_results$sim_list, function(x) {
+          #         mutate(x, across(where(is.numeric), ~ tail(unique(.x), 1)))
+          #       })
+          #     list(error = model_results$error, sim_list = res)
+          #   }
+          # } else if (parameters_vars[[j]]$process == "Yield") {
+          #   function(model_results, obs_list, param_values, model_options) {
+          #     res <-
+          #       mapply(
+          #         function(x, y) {
+          #           # dates_obs = filter(x, !is.na(mafruit))$Date
+          #           # filter(y, Date %in% dates_obs)
+          #           sim_yield <- filter(y, .data$mafruit == max(.data$mafruit))
+          #           sim_yield <- tail(sim_yield, 1)
+          #           sim_yield$Date <- tail(
+          #             filter(x, !is.na(.data$mafruit))$Date,
+          #             1
+          #           )
+          #           sim_yield
+          #         },
+          #         obs_list,
+          #         model_results$sim_list,
+          #         SIMPLIFY = FALSE
+          #       )
 
-              list(error = model_results$error, sim_list = res)
-            }
-          } else {
-            NULL
-          },
-          transform_obs = if (parameters_vars[[j]]$process == "Phenology") {
-            function(model_results, obs_list, param_values, model_options) {
-              lapply(obs_list, function(x) {
-                dplyr::mutate(
-                  x,
-                  across(
-                    where(is.numeric),
-                    ~ tail(sort(.x, na.last = FALSE), 1)
-                  )
-                )
-              })
-            }
-          } else if (parameters_vars[[j]]$process == "Yield") {
-            function(model_results, obs_list, param_values, model_options) {
-              lapply(obs_list, function(x) {
-                tail(filter(x, !is.na(mafruit)), 1)
-              })
-            }
-          } else {
-            NULL
-          }
+          #     list(error = model_results$error, sim_list = res)
+          #   }
+          # } else {
+          #   NULL
+          # },
+          # transform_obs = if (parameters_vars[[j]]$process == "Phenology") {
+          #   function(model_results, obs_list, param_values, model_options) {
+          #     lapply(obs_list, function(x) {
+          #       dplyr::mutate(
+          #         x,
+          #         across(
+          #           where(is.numeric),
+          #           ~ tail(sort(.x, na.last = FALSE), 1)
+          #         )
+          #       )
+          #     })
+          #   }
+          # } else if (parameters_vars[[j]]$process == "Yield") {
+          #   function(model_results, obs_list, param_values, model_options) {
+          #     lapply(obs_list, function(x) {
+          #       tail(filter(x, !is.na(mafruit)), 1)
+          #     })
+          #   }
+          # } else {
+          #   NULL
+          # }
         )
       # NB: the functions given to transform_sim and transform_obs helps us use
       # one value only for the phenology stages. This is applied to be independent

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<fichierplt version="11.0">
+<fichierplt version="11.0.0">
   <formalisme nom="plant name and group">
     <param format="character" nom="codeplante">tou</param>
     <option choix="2" nom="monocot or dicot" nomParam="codemonocot">
@@ -120,14 +120,14 @@
     <param format="real" max="50.0" min="1.0E-4" nom="tcxstop">100.00000</param>
     <option choix="1" nom="leaf dynamics" nomParam="codelaitr">
       <choix code="1" nom="LAI">
-        <param format="real" max="2.5" min="1.5" nom="vlaimax">2.49972840139184</param>
-        <param format="real" max="10.0" min="0.0" nom="pentlaimax">2.04717553708545</param>
+        <param format="real" max="2.5" min="1.5" nom="vlaimax">1.5</param>
+        <param format="real" max="10.0" min="0.0" nom="pentlaimax">1</param>
         <param format="real" max="3.0" min="1.0" nom="udlaimax">3</param>
         <param format="real" max="1.0" min="0.0" nom="ratiodurvieI">0.9</param>
         <param format="real" max="1.0" min="0.0" nom="ratiosen">0.80000</param>
         <param format="real" max="100.0" min="0.0" nom="abscission">0.00000</param>
         <param format="real" max="20.0" min="10.0" nom="parazofmorte">13.00000</param>
-        <param format="real" max="1.0" min="-2.0" nom="innturgmin">0.842520015297822</param>
+        <param format="real" max="1.0" min="-2.0" nom="innturgmin">0.193009329803469</param>
         <param format="real" max="1.0" min="0.01" nom="dlaimin">0.00000</param>
         <option choix="2" nom="LAI calculation option" nomParam="codlainet">
           <choix code="1" nom="direct LAInet">
@@ -159,7 +159,7 @@
     <param format="character" nom="stage_const_height">no</param>
     <param format="real" max="2.0" min="1.0" nom="elongation">1</param>
     <param format="real" max="1.0" min="0.0" nom="nw_height">0</param>
-    <option choix="2" nom="LAI, Dry mass or phasic development relationship - Principal plant" nomParam="code_shape">
+    <option choix="2" nom="LAI or phasic development relationship" nomParam="code_shape">
       <choix code="1" nom="LAI"/>
       <choix code="2" nom="Development">
         <param format="real" max="5000.0" min="0.0" nom="haut_dev_x0">645.895914862214</param>
@@ -172,7 +172,7 @@
       <choix code="1" nom="Beer's law"/>
       <choix code="2" nom="radiation transfers">
         <param format="integer" max="3" min="1" nom="forme">1</param>
-        <param format="real" max="5.0" min="-5.0" nom="rapforme">2</param>
+        <param format="real" max="5.0" min="-5.0" nom="rapforme">3</param>
         <param format="real" max="10.0" min="-10.0" nom="adfol">1</param>
         <param format="real" max="10.0" min="1.0" nom="dfolbas">5</param>
         <param format="real" max="10.0" min="1.0" nom="dfolhaut">5</param>
@@ -182,9 +182,9 @@
   <formalisme nom="shoot biomass growth">
     <param format="real" max="40.0" min="15.0" nom="temax">38.00000</param>
     <param format="real" max="30.0" min="10.0" nom="teoptbis">28.00000</param>
-    <param format="real" max="7.0" min="1.0" nom="efcroijuv">2.50721249041275</param>
-    <param format="real" max="10.0" min="1.0" nom="efcroiveg">4.5</param>
-    <param format="real" max="10.0" min="1.0" nom="efcroirepro">1.648940552651</param>
+    <param format="real" max="7.0" min="1.0" nom="efcroijuv">1.00000269045597</param>
+    <param format="real" max="10.0" min="1.0" nom="efcroiveg">4.05266724682146</param>
+    <param format="real" max="10.0" min="1.0" nom="efcroirepro">2.26519928205398</param>
     <param format="real" max="0.5" min="0.0" nom="remobres">0.02000</param>
     <param format="real" max="50.0" min="2.0" nom="coefmshaut">0.00000</param>
   </formalisme>
@@ -386,7 +386,7 @@
         <param format="real" max="4.0" min="1.0" nom="kmax">1.0000</param>
       </choix>
       <choix code="2" nom="resistance approach">
-        <param format="real" max="500.0" min="20.0" nom="rsmin">217.339323036029</param>
+        <param format="real" max="500.0" min="20.0" nom="rsmin">201.755943830708</param>
       </choix>
     </option>
     <option choix="2" nom="interception of water by foliage" nomParam="codeintercept">
@@ -496,20 +496,20 @@
           <param format="real" max="2.0" min="0.1" nom="hautbase">0</param>
           <param format="real" max="5.0" min="0.1" nom="hautmax">1.8</param>
           <param format="real" max="2.0" min="0.2" nom="khaut">0.7</param>
-          <param format="real" max="500.0" min="10.0" nom="durvieF">201.983608046014</param>
+          <param format="real" max="500.0" min="10.0" nom="durvieF">235.967983046014</param>
           <optionv nom="codlainet">
             <param code="1" format="real" max="6000.0" min="0.0" nom="stlaxsen">200</param>
             <param code="1" format="real" max="6000.0" min="0.0" nom="stsenlan">473</param>
             <param code="1" format="real" max="0.5" min="5.0E-6" nom="dlaimax">0.0078</param>
-            <param code="2" format="real" max="0.5" min="5.0E-6" nom="dlaimaxbrut">0.00179727098047794</param>
-            <param code="2" format="real" max="1.0" min="-2.0" nom="innsen">0.664695435372734</param>
+            <param code="2" format="real" max="0.5" min="5.0E-6" nom="dlaimaxbrut">0.00190245699585143</param>
+            <param code="2" format="real" max="1.0" min="-2.0" nom="innsen">0.797132790936403</param>
             <param code="2" format="real" max="1.5" min="0.5" nom="rapsenturg">0.6</param>
           </optionv>
         </formalismev>
         <formalismev nom="radiation interception">
           <optionv nom="codetransrad">
-            <param code="1" format="real" max="1.5" min="0.1" nom="extin">1.02212544795392</param>
-            <param code="2" format="real" max="2.0" min="0.1" nom="ktrou">0.820641147611209</param>
+            <param code="1" format="real" max="1.5" min="0.1" nom="extin">1.3007330022628</param>
+            <param code="2" format="real" max="2.0" min="0.1" nom="ktrou">1.2</param>
           </optionv>
         </formalismev>
         <formalismev nom="shoot biomass growth">

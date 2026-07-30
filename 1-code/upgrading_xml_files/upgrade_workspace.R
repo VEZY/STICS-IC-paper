@@ -7,8 +7,8 @@ source("1-code/upgrading_xml_files/upgrade_ini.r")
 source("1-code/upgrading_xml_files/upgrade_v85_to_v10.R")
 source("1-code/upgrading_xml_files/make_single_workspace_v10.r")
 
-workspace_v85 <- "0-data/usms-optim-radiative"
-workspace_v10 <- "0-data/usms-optim-radiative_v10"
+workspace_v85 <- "0-data/usms_v8.5"
+workspace_v10 <- "0-data/usms_v10"
 workspace_v10_per_usm <- file.path(workspace_v10, "per_usm")
 workspace_v10_single <- file.path(workspace_v10, "single_workspace")
 workspace_v10_single_standard_plants <- file.path(
@@ -20,7 +20,7 @@ all_usms <- list.files(workspace_v85)
 lapply(all_usms, function(usm) {
   workspace_v85 <- file.path(workspace_v85, usm)
   workspace_v10 <- file.path(workspace_v10_per_usm, usm)
-  dir.create(workspace_v10, recursive = TRUE, showWarnings = FALSE)
+  dir.create(workspace_v10, recursive = TRUE, showWarnings = TRUE)
   upgrade_v85_to_v10(workspace_v85, workspace_v10)
 })
 
@@ -186,28 +186,35 @@ file.copy(
 
 # Upgrade to v11: (note: you need SticsRFiles v1.6.0 or higher for this to work, or branch https://github.com/SticsRPacks/SticsRFiles/tree/add/xml-upgrades/v11)
 
-workspace_v11 <- "0-data/usms-optim-radiative_v11"
+workspace_v11 <- "0-data/usms_v11"
 dir.create(workspace_v11, showWarnings = FALSE)
 
-upgrade_workspace_xml_10_11(
+upgrade_workspace_xml(
   workspace_v10_single,
-  javastics = "JavaSTICS-11.0.0-STICS-11.0.0",
   out_dir = workspace_v11,
-  from_version = "V10.0",
+  javastics = "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
   overwrite = TRUE,
   verbose = TRUE
 )
 
-upgrade_param_gen_xml_10_11(
-  file.path("JavaSTICS-11.0.0-STICS-11.0.0", "config", "param_gen.xml"),
+upgrade_param_gen_xml(
+  file.path(
+    "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
+    "config",
+    "param_gen.xml"
+  ),
   workspace_v11,
   hauteur_threshold = 0.2,
   par_to_net = 0.83,
   overwrite = TRUE
 )
 
-upgrade_param_newform_xml_10_11(
-  file.path("JavaSTICS-11.0.0-STICS-11.0.0", "config", "param_newform.xml"),
+upgrade_param_newform_xml(
+  file.path(
+    "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
+    "config",
+    "param_newform.xml"
+  ),
   workspace_v11,
   overwrite = TRUE
 )
@@ -239,7 +246,7 @@ XML::free(usms_xml_doc@content)
 
 
 # Activate the code_strip option for the tec files with strips (set to 1):
-tec_files_strip <- "0-data/usms-optim-radiative_v11/Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml"
+tec_files_strip <- "0-data/usms_v11/Auzeville_IC_2Rows_Soybean_Late_2012_tec.xml"
 
 set_param_xml(
   tec_files_strip,
@@ -295,6 +302,14 @@ for (usm_node in usm_nodes) {
     plant_file_value
   )
 
+  # This one we just set to 2 because in the old one we had three options (and the now second option was third)
+  set_param_xml(
+    plant_file_path,
+    "code_shape",
+    2,
+    overwrite = TRUE
+  )
+
   set_param_xml(
     plant_file_path,
     "stage_const_height",
@@ -310,15 +325,6 @@ for (usm_node in usm_nodes) {
   )
 }
 XML::free(usms_xml_doc@content)
-
-# Copy the workspace into a more standard name (to avoid being overwritten by the optimization process):
-workspace_v11_standard <- file.path("0-data/usms_v11")
-file.copy(
-  workspace_v11,
-  workspace_v11_standard,
-  recursive = TRUE,
-  overwrite = TRUE
-)
 
 # Last step, make a workspace that will use the standard plant files (only the plants missing are added):
 # dir.create(workspace_v10_single_standard_plants)
