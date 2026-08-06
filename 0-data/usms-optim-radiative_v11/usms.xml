@@ -28,7 +28,7 @@
     <datedebut>70</datedebut>
     <datefin>210</datefin>
     <finit>Angers_IC_Pea_Barley_2003_ini.xml</finit>
-    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
+    <nomsol>Angers_Clay_Loam_2003</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -52,7 +52,7 @@
     <datedebut>70</datedebut>
     <datefin>200</datefin>
     <finit>Angers_SC_Barley_2003_ini.xml</finit>
-    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
+    <nomsol>Angers_Clay_Loam_2003</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -70,7 +70,7 @@
     <datedebut>70</datedebut>
     <datefin>200</datefin>
     <finit>Angers_IC_Pea_Barley_2003_ini.xml</finit>
-    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
+    <nomsol>Angers_Clay_Loam_2003</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -94,7 +94,7 @@
     <datedebut>70</datedebut>
     <datefin>210</datefin>
     <finit>Angers_SC_Pea_2003_ini.xml</finit>
-    <nomsol>Angers_Clay_Sand_2003_2004</nomsol>
+    <nomsol>Angers_Clay_Loam_2003</nomsol>
     <fstation>angers_sta.xml</fstation>
     <fclim1>angers.2003</fclim1>
     <fclim2>angers.2003</fclim2>
@@ -451,4 +451,3 @@
     </plante>
   </usm>
 </usms>
-

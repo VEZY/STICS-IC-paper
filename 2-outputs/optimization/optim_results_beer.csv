@@ -1,241 +1,45 @@
-"plant","parameter","original_value","optimized_value","is_optimized"
-"LOCAL_Barley_Angers_2003_plt.xml","stlevamf","c(380, 380)","c(364.144172492836, 364.144172492836)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","stlevdrp","c(650, 850)","c(853.889011718067, 853.889011718067)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","stamflax","c(240, 300)","c(240, 300)",FALSE
-"LOCAL_Barley_Angers_2003_plt.xml","stdrpmat","c(800, 730)","c(731.824684412485, 731.824684412485)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","stdrpdes","c(700, 500)","c(700, 500)",FALSE
-"LOCAL_Barley_Angers_2003_plt.xml","dlaimaxbrut","c(0.00028, 0.00028)","c(0.000326318168209391, 0.000326318168209391)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","vlaimax","2","1.8355437792937",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","pentlaimax","6","2.97437731493252",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","durvieF","c(200, 155)","c(163.897670546014, 163.897670546014)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","extin","c(0.5, 0.5)","c(0.713193343033182, 0.713193343033182)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","fixmaxveg","30","30",FALSE
-"LOCAL_Barley_Angers_2003_plt.xml","fixmaxgr","9.5","9.5",FALSE
-"LOCAL_Barley_Angers_2003_plt.xml","Vmax2","0.0205","0.004",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","inngrain2","1.18","1.49687104416745",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","innturgmin","0.28","0.75883458861341",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","innsen","c(0.151, 0.151)","c(0.731377071517705, 0.731377071517705)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","rsmin","137","200.520020727391",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","efcroijuv","2.05","1.23016511653038",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","efcroiveg","3.24","4.5",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","efcroirepro","2.37","4.5",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","cgrain","0.01928","0.0867807456711307",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","nbgrmin","c(2881, 2881)","c(2264.01153901326, 2264.01153901326)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","vitircarbT","c(0.000792, 0.000792)","c(0.000797352828783915, 0.000797352828783915)",TRUE
-"LOCAL_Barley_Angers_2003_plt.xml","vitirazo","c(0.01842, 0.01842)","c(0.0183496749424376, 0.0183496749424376)",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","stlevamf","483","483",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","stlevdrp","1180","1180",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","stamflax","480","480",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","stdrpmat","261","261",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","stdrpdes","300","300",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","dlaimaxbrut","0.0017","0.00199999999999998",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","vlaimax","2.2","2.31812580193166",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","pentlaimax","5.5","2.53473515498497",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","durvieF","352","354.774404756193",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","extin","0.85","0.85",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","fixmaxveg","25","25",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","fixmaxgr","17","17",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","Vmax2","0.00624","0.0337724892583562",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","inngrain2","0.9","0.8",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","innturgmin","0.3","-0.75",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","innsen","0.35","0.132695605300988",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","rsmin","100","173.265156146402",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","efcroijuv","1.83","2.12740178688491",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","efcroiveg","4.15","3.01567759765696",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","efcroirepro","1.1","1.18074412533827",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","cgrain","0.026","0.026",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","nbgrmin","400","400",FALSE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","vitircarbT","0.002","0.00215064465038345",TRUE
-"LOCAL_FabaBean_Auzeville_2006_plt.xml","vitirazo","0.0357","0.0357",FALSE
-"LOCAL_Pea_Angers_2003_plt.xml","stlevamf","310","310",FALSE
-"LOCAL_Pea_Angers_2003_plt.xml","stlevdrp","880","867.170261718067",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","stamflax","430","411.826368249834",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","stdrpmat","720","740.418434412485",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","stdrpdes","490","490",FALSE
-"LOCAL_Pea_Angers_2003_plt.xml","dlaimaxbrut","0.00028","0.000406575954798661",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","vlaimax","2.2","2.49999772241091",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","pentlaimax","5.5","2.99865059084782",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","durvieF","137","152.252162733514",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","extin","0.85","0.6",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","fixmaxveg","22","21.09293074846",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","fixmaxgr","18","45.7504757501359",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","Vmax2","0.0085","0.0063822497306669",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","inngrain2","1.28","1.6",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","innturgmin","0.525","0.136206910310577",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","innsen","0.417","0.8",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","rsmin","102","140.067549492074",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","efcroijuv","2","1",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","efcroiveg","3.2","3.27540019207407",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","efcroirepro","2.1","2.3842878414168",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","cgrain","0.0612","0.0867807456711307",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","nbgrmin","300","2264.01153901326",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","vitircarbT","0.00112","0.000594659230630246",TRUE
-"LOCAL_Pea_Angers_2003_plt.xml","vitirazo","0.0365","0.0172817654801322",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","stlevamf","310","343.050422492836",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","stlevdrp","845","847.248386718067",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","stamflax","400","359.431874060205",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","stdrpmat","505","392.405128748422",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","stdrpdes","490","283.313647046245",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","dlaimaxbrut","0.000225","0.000327539213872802",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","vlaimax","2.2","2.5",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","pentlaimax","5.5","2.24576430201255",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","durvieF","137","131.234016242836",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","extin","0.85","0.6",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","fixmaxveg","17.6","15.6342849967649",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","fixmaxgr","13.1","5",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","Vmax2","0.0085","0.010046589067871",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","inngrain2","1.28","0.80144632249538",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","innturgmin","0.525","0.600029785819619",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","innsen","0.417","0.105231172311793",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","rsmin","102","100.001215385722",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","efcroijuv","2","1.18122490860097",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","efcroiveg","3.2","3.41791116353339",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","efcroirepro","2.1","1.60713994343409",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","cgrain","0.0612","0.0867807456711307",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","nbgrmin","300","2264.01153901326",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","vitircarbT","0.00112","0.00163611828319595",TRUE
-"LOCAL_Pea_Auzeville_2005_plt.xml","vitirazo","0.0365","0.0302901351475157",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","stlevamf","310","293.408168592889",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","stlevdrp","845","798.667301247562",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","stamflax","400","361.40524862068",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","stdrpmat","505","499.827003748422",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","stdrpdes","490","366.647772673917",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","dlaimaxbrut","0.000225","0.000252794883414085",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","vlaimax","2.2","2.15790037597834",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","pentlaimax","5.5","3",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","durvieF","137","143.371547499139",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","extin","0.85","0.85",FALSE
-"LOCAL_Pea_Auzeville_2012_plt.xml","fixmaxveg","17.6","17.7393340061618",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","fixmaxgr","13.1","28.1799561862967",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","Vmax2","0.0085","0.011506860385519",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","inngrain2","1.28","0.8",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","innturgmin","0.525","0.246575057684097",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","innsen","0.417","0.366968206379485",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","rsmin","102","299.692155913476",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","efcroijuv","2","1.28145982190172",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","efcroiveg","3.2","2.5900620390261",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","efcroirepro","2.1","2.60172140812425",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","cgrain","0.0612","0.0349182441580471",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","nbgrmin","300","2484.54365155359",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","vitircarbT","0.00112","0.0014343970917897",TRUE
-"LOCAL_Pea_Auzeville_2012_plt.xml","vitirazo","0.0365","0.0333526351475157",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stlevamf","290","290",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stlevdrp","900","867.222141600879",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stamflax","440","684.407459997705",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stdrpmat","555","560.504630962392",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stdrpdes","150","150",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","dlaimaxbrut","0.001","0.00134004629145298",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","vlaimax","1.6","2.49995749692454",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","pentlaimax","6.5","1.55452799277303",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","durvieF","330","271.278311006193",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","extin","1","0.879835929109582",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","fixmaxveg","40","40",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","fixmaxgr","30","30",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","Vmax2","0.00386","0.00386",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","inngrain2","1.5","1.5",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","innturgmin","0.9","0.931529408064898",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","innsen","0.8","0.786308314106871",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","rsmin","250","300",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","efcroijuv","2.5","1.41959150450397",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","efcroiveg","3.7","4.34692115383736",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","efcroirepro","3.5","4.48553912953008",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","cgrain","0.035","0.035",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","nbgrmin","0","0",FALSE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","vitircarbT","0.00123","0.00139441906444595",TRUE
-"LOCAL_Soybean_Late_Auzeville_2012_plt.xml","vitirazo","0.029","0.029",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stlevamf","300","300",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stlevdrp","1080","1077.99834430213",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stamflax","490","555.13083455818",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stdrpmat","650","630.089948758749",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stdrpdes","400","400",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","dlaimaxbrut","0.0012","0.00190245699585143",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","vlaimax","1.5","1.5",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","pentlaimax","3.5","1",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","durvieF","300","235.967983046014",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","extin","0.9","1.3007330022628",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","fixmaxveg","30","30",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","fixmaxgr","9.5","9.5",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","Vmax2","0.018","0.018",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","inngrain2","1","1",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","innturgmin","-0.75","0.193009329803469",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","innsen","0.3","0.797132790936403",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","rsmin","150","201.755943830708",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","efcroijuv","3.3","1.00000269045597",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","efcroiveg","3.9","4.05266724682146",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","efcroirepro","2.4","2.26519928205398",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","cgrain","0.037","0.037",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","nbgrmin","1500","1500",FALSE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","vitircarbT","0.00041","5e-04",TRUE
-"LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","vitirazo","0.02","0.02",FALSE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","stlevamf","385","400",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","stlevdrp","965","924.524155684446",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","stamflax","535","478.230702185205",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","stdrpmat","555","491.233253748422",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","stdrpdes","500","526.66821945126",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","dlaimaxbrut","0.0003064","0.000342602184991388",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","vlaimax","2.2","2.5",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","pentlaimax","5","1",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","durvieF","155","125.097621717889",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","extin","0.5","1.0317727181994",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","fixmaxveg","30","30",FALSE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","fixmaxgr","9.5","9.5",FALSE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","Vmax2","0.0205","0.004",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","inngrain2","1.18","1.49687104416745",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","innturgmin","0.28","1",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","innsen","0.151","0.323835254278825",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","rsmin","137","287.590294456216",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","efcroijuv","2.05","1",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","efcroiveg","3.24","4.22319700311796",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","efcroirepro","2.37","4.5",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","cgrain","0.01928","0.0867807456711307",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","nbgrmin","2881","2264.01153901326",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","vitircarbT","0.000792","0.000951570321806928",TRUE
-"LOCAL_Wheat_Auzeville_2005_plt.xml","vitirazo","0.01842","0.0287424361729063",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","stlevamf","325","325",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","stlevdrp","800","800",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","stamflax","350","350",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","stdrpmat","530","530",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","stdrpdes","500","500",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","dlaimaxbrut","0.0003064","0.000414658623970345",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","vlaimax","2.2","2.5",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","pentlaimax","5","2.99504924300358",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","durvieF","380","400",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","extin","0.5","0.5",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","fixmaxveg","30","30",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","fixmaxgr","9.5","9.5",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","Vmax2","0.0205","0.15",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","inngrain2","1.18","1.49687104416745",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","innturgmin","0.28","0.0706875711373403",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","innsen","0.151","0.230318248117653",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","rsmin","137","293.610515299418",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","efcroijuv","2.05","2.25486104052068",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","efcroiveg","3.24","2.71934980558631",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","efcroirepro","2.37","4.5",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","cgrain","0.01928","0.01928",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","nbgrmin","2881","2881",FALSE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","vitircarbT","0.000792","0.000939722446850429",TRUE
-"LOCAL_Wheat_Auzeville_2006_plt.xml","vitirazo","0.01842","0.01842",FALSE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","stlevamf","385","364.855922499139",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","stlevdrp","965","911.557926247562",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","stamflax","535","491.884459980897",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","stdrpmat","555","655.871198758749",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","stdrpdes","500","750",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","dlaimaxbrut","0.0003064","0.000281411581379184",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","vlaimax","2.2","2.42247666583942",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","pentlaimax","5","2.75404103482226",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","durvieF","155","162.8435106297",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","extin","0.5","0.5",FALSE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","fixmaxveg","30","30",FALSE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","fixmaxgr","9.5","9.5",FALSE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","Vmax2","0.0205","0.00486263771669776",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","inngrain2","1.18","1.49144654465573",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","innturgmin","0.28","0.435586314161861",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","innsen","0.151","0.536530669463512",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","rsmin","137","108.445615943372",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","efcroijuv","2.05","1",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","efcroiveg","3.24","2.89977761864344",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","efcroirepro","2.37","4.5",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","cgrain","0.01928","0.01",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","nbgrmin","2881","2999.64810512334",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","vitircarbT","0.000792","0.000781164894861702",TRUE
-"LOCAL_Wheat_Auzeville_2012_plt.xml","vitirazo","0.01842","0.015964843000099",TRUE
+"phase","calibration_passes","species","step","process","factor_name","usm","plant_file","parameter","occurrence","original_value","start_factor","screened_value","lower_factor","lower_value","final_factor","optimized_value","upper_factor","upper_value","at_boundary","variables","optimize","reason"
+"beer",1,"barley",0,"standard barley grain structure","fixed_cgrainv0","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","cgrainv0",1,0.645,0,0,1,0,1,0,1,0,FALSE,"",FALSE,"Set the zero-growth intercept to the STICS standard barley value so absolute grain number is not sustained without pre-flowering growth"
+"beer",1,"barley",0,"standard barley nitrogen response","fixed_codazofruit","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","codazofruit",1,2,0.5,1,1,1,1,1,1,1,FALSE,"",FALSE,"Use the STICS standard barley option without a second direct INN multiplier because pre-grain biomass already integrates nitrogen stress"
+"beer",1,"barley",0,"screened fixed protein state","fixed_protein","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","vitirazo",2,0.01842,0.9,0.016578,1,0.016578,1,0.016578,1,0.016578,FALSE,"",FALSE,"Retain the screened protein value because one observation cannot identify it jointly with grain formation"
+"beer",1,"barley",1,"light interception","extin","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","extin",2,0.5,1.155,0.5775,0.9,0.51975,1.1,0.63525,1.1,0.63525,TRUE,"fapar",TRUE,"Four fAPAR observations support one narrow extinction refinement"
+"beer",1,"barley",2,"nitrogen uptake","Vmax2","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","Vmax2",1,0.0205,0.9,0.01845,0.9,0.016605,0.9,0.016605,1.1,0.020295,TRUE,"QNplante",TRUE,"Angers N0 is intentionally unfertilized, and retained soil N during reproductive stress supports fitting uptake capacity before biomass but not a joint uptake parameter fit"
+"beer",1,"barley",3,"biomass","efcroi","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","efcroijuv",1,2.05,1.1,2.255,0.9,2.0295,1.1,2.4805,1.1,2.4805,TRUE,"masec_n",TRUE,"Fit only after Vmax2 so conversion efficiency does not compensate for unresolved N uptake while one factor preserves the three efficiency ratios"
+"beer",1,"barley",3,"biomass","efcroi","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","efcroiveg",1,3.24,1.1,3.564,0.9,3.2076,1.1,3.9204,1.1,3.9204,TRUE,"masec_n",TRUE,"Fit only after Vmax2 so conversion efficiency does not compensate for unresolved N uptake while one factor preserves the three efficiency ratios"
+"beer",1,"barley",3,"biomass","efcroi","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","efcroirepro",1,2.37,1.1,2.607,0.9,2.3463,1.1,2.8677,1.1,2.8677,TRUE,"masec_n",TRUE,"Fit only after Vmax2 so conversion efficiency does not compensate for unresolved N uptake while one factor preserves the three efficiency ratios"
+"beer",1,"barley",4,"grain number","cgrain","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","cgrain",1,0.01928,1.86721991701245,0.036,0.85,0.0306,1.01341637913603,0.0364829896488972,1.15,0.0414,FALSE,"chargefruit",TRUE,"Start from the STICS standard barley slope of 0.036 and refine one parameter within 0.0306 to 0.0414 using sole-crop grain number only"
+"beer",1,"barley",5,"height","hautmax","Angers_SC_Barley_2003_N0","LOCAL_Barley_Angers_2003_plt.xml","hautmax",2,0.86,1.2,1.032,0.9,0.9288,1.03264075110596,1.06568525514135,1.15,1.1868,FALSE,"hauteur",TRUE,"Repeated height observations identify one height parameter"
+"beer",1,"pea",1,"harvest stage","stdrpdes","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","stdrpdes",1,490,0.6,294,0.85,249.9,1.03262021256145,303.590342493067,1.15,338.1,FALSE,"irecs",TRUE,"Two unforced harvest stage observations support a narrow refinement"
+"beer",1,"pea",1,"harvest stage","stdrpdes","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","stdrpdes",1,490,0.6,294,0.85,249.9,1.03262021256145,303.590342493067,1.15,338.1,FALSE,"irecs",TRUE,"Two unforced harvest stage observations support a narrow refinement"
+"beer",1,"pea",2,"leaf senescence","durvieF","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","durvieF",1,137,0.9,123.3,0.9,110.97,0.907693021344021,111.918549531718,1.1,135.63,FALSE,"lai_n",TRUE,"Use only the complete whole USM at-potential dataset"
+"beer",1,"pea",3,"nitrogen fixation","fixmaxgr","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","fixmaxgr",1,18,0.6,10.8,0.8,8.64,1.2,12.96,1.2,12.96,TRUE,"Qfix",TRUE,"Repeated fixation observations support fixmaxgr while fixmaxveg stays fixed"
+"beer",1,"pea",3,"nitrogen fixation","fixmaxgr","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","fixmaxgr",1,13.1,0.6,7.86,0.8,6.288,1.2,9.432,1.2,9.432,TRUE,"Qfix",TRUE,"Repeated fixation observations support fixmaxgr while fixmaxveg stays fixed"
+"beer",1,"pea",3,"nitrogen fixation","fixmaxgr","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","fixmaxgr",1,13.1,0.6,7.86,0.8,6.288,1.2,9.432,1.2,9.432,TRUE,"Qfix",TRUE,"Repeated fixation observations support fixmaxgr while fixmaxveg stays fixed"
+"beer",1,"pea",4,"nitrogen uptake","Vmax2","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","Vmax2",1,0.0085,0.9,0.00765,0.9,0.006885,0.902148575354368,0.00690143660146091,1.1,0.008415,FALSE,"QNplante",TRUE,"Three seasons support Vmax2 while inngrain2 stays fixed"
+"beer",1,"pea",4,"nitrogen uptake","Vmax2","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","Vmax2",1,0.0085,0.9,0.00765,0.9,0.006885,0.902148575354368,0.00690143660146091,1.1,0.008415,FALSE,"QNplante",TRUE,"Three seasons support Vmax2 while inngrain2 stays fixed"
+"beer",1,"pea",4,"nitrogen uptake","Vmax2","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","Vmax2",1,0.0085,0.9,0.00765,0.9,0.006885,0.902148575354368,0.00690143660146091,1.1,0.008415,FALSE,"QNplante",TRUE,"Three seasons support Vmax2 while inngrain2 stays fixed"
+"beer",1,"pea",5,"biomass","efcroi","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","efcroijuv",1,2,0.9,1.8,0.9,1.62,1.04251744536683,1.87653140166029,1.1,1.98,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","efcroiveg",1,3.2,0.9,2.88,0.9,2.592,1.04251744536683,3.00245024265647,1.1,3.168,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","efcroirepro",1,2.1,0.9,1.89,0.9,1.701,1.04251744536683,1.97035797174331,1.1,2.079,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","efcroijuv",1,2,0.9,1.8,0.9,1.62,1.04251744536683,1.87653140166029,1.1,1.98,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","efcroiveg",1,3.2,0.9,2.88,0.9,2.592,1.04251744536683,3.00245024265647,1.1,3.168,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","efcroirepro",1,2.1,0.9,1.89,0.9,1.701,1.04251744536683,1.97035797174331,1.1,2.079,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","efcroijuv",1,2,0.9,1.8,0.9,1.62,1.04251744536683,1.87653140166029,1.1,1.98,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","efcroiveg",1,3.2,0.9,2.88,0.9,2.592,1.04251744536683,3.00245024265647,1.1,3.168,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",5,"biomass","efcroi","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","efcroirepro",1,2.1,0.9,1.89,0.9,1.701,1.04251744536683,1.97035797174331,1.1,2.079,FALSE,"masec_n",TRUE,"One shared factor limits compensation among conversion efficiencies"
+"beer",1,"pea",6,"yield","vitircarbT","Angers_SC_Pea_2003_N0","LOCAL_Pea_Angers_2003_plt.xml","vitircarbT",1,0.00112,1.1,0.001232,0.95,0.0011704,1.02080415657256,0.00125763072089739,1.05,0.0012936,FALSE,"mafruit",TRUE,"Three yield observations permit only a very narrow refinement"
+"beer",1,"pea",6,"yield","vitircarbT","Auzeville_SC_Pea_2005_N0","LOCAL_Pea_Auzeville_2005_plt.xml","vitircarbT",1,0.00112,1.1,0.001232,0.95,0.0011704,1.02080415657256,0.00125763072089739,1.05,0.0012936,FALSE,"mafruit",TRUE,"Three yield observations permit only a very narrow refinement"
+"beer",1,"pea",6,"yield","vitircarbT","Auzeville_SC_Pea_2012_N1","LOCAL_Pea_Auzeville_2012_plt.xml","vitircarbT",1,0.00112,1.1,0.001232,0.95,0.0011704,1.02080415657256,0.00125763072089739,1.05,0.0012936,FALSE,"mafruit",TRUE,"Three yield observations permit only a very narrow refinement"
+"beer",1,"fababean",1,"nitrogen uptake","Vmax2","Auzeville_SC_FabaBean_2006","LOCAL_FabaBean_Auzeville_2006_plt.xml","Vmax2",1,0.00624,1.1,0.006864,0.9,0.0061776,1.1,0.0075504,1.1,0.0075504,TRUE,"QNplante",TRUE,"Crop N observations support one uptake parameter"
+"beer",1,"fababean",2,"height","hautmax","Auzeville_SC_FabaBean_2006","LOCAL_FabaBean_Auzeville_2006_plt.xml","hautmax",1,1.5,1.2,1.8,0.9,1.62,0.958505436836276,1.7253097863053,1.15,2.07,FALSE,"hauteur",TRUE,"Repeated height observations identify one height parameter"
+"beer",1,"soybean",0,"screened fixed state","fixed_yield","Auzeville_SC_Soybean_Late_2012","LOCAL_Soybean_Late_Auzeville_2012_plt.xml","vitircarbT",1,0.00123,1.1,0.001353,1,0.001353,1,0.001353,1,0.001353,FALSE,"",FALSE,"Retain the screened yield value but do not fit it from one observation"
+"beer",1,"soybean",1,"phenology","stamflax","Auzeville_SC_Soybean_Late_2012","LOCAL_Soybean_Late_Auzeville_2012_plt.xml","stamflax",1,440,1.4,616,0.85,523.6,1.10954180364963,683.47775104817,1.15,708.4,FALSE,"ilaxs",TRUE,"The observed unforced stage is identifiable while growth and stress parameters remain fixed"
+"beer",1,"sunflower",1,"phenology","stamflax","Auzeville_SC_Sunflower_Early_2012","LOCAL_Sunflower_Early_Auzeville_2012_plt.xml","stamflax",1,490,1.2,588,0.9,529.2,0.948541111098602,557.742173325978,1.1,646.8,FALSE,"ilaxs",TRUE,"The observed unforced stage is identifiable while growth and stress parameters remain fixed"
+"beer",1,"wheat",1,"light interception","extin","Auzeville_SC_Wheat_2005_N0","LOCAL_Wheat_Auzeville_2005_plt.xml","extin",1,0.5,1.155,0.5775,0.9,0.51975,1.1,0.63525,1.1,0.63525,TRUE,"fapar",TRUE,"The 2005 fAPAR series supports one narrow extinction refinement"
+"beer",1,"wheat",2,"grain number","cgrain","Auzeville_SC_Wheat_2005_N0","LOCAL_Wheat_Auzeville_2005_plt.xml","cgrain",1,0.01928,0.9,0.017352,0.9,0.0156168,0.9,0.0156168,1.1,0.0190872,TRUE,"chargefruit",TRUE,"Two grain number observations support cgrain while nbgrmin stays fixed"
+"beer",1,"wheat",2,"grain number","cgrain","Auzeville_SC_Wheat_2012_N1","LOCAL_Wheat_Auzeville_2012_plt.xml","cgrain",1,0.01928,0.9,0.017352,0.9,0.0156168,0.9,0.0156168,1.1,0.0190872,TRUE,"chargefruit",TRUE,"Two grain number observations support cgrain while nbgrmin stays fixed"
+"beer",1,"wheat",3,"yield","vitircarbT","Auzeville_SC_Wheat_2005_N0","LOCAL_Wheat_Auzeville_2005_plt.xml","vitircarbT",1,0.000792,1.1,0.0008712,0.9,0.00078408,1.05448879101314,0.000918670634730644,1.1,0.00095832,FALSE,"mafruit",TRUE,"Three seasons support a narrow yield refinement"
+"beer",1,"wheat",3,"yield","vitircarbT","Auzeville_SC_Wheat_2006","LOCAL_Wheat_Auzeville_2006_plt.xml","vitircarbT",1,0.000792,1.1,0.0008712,0.9,0.00078408,1.05448879101314,0.000918670634730644,1.1,0.00095832,FALSE,"mafruit",TRUE,"Three seasons support a narrow yield refinement"
+"beer",1,"wheat",3,"yield","vitircarbT","Auzeville_SC_Wheat_2012_N1","LOCAL_Wheat_Auzeville_2012_plt.xml","vitircarbT",1,0.000792,1.1,0.0008712,0.9,0.00078408,1.05448879101314,0.000918670634730644,1.1,0.00095832,FALSE,"mafruit",TRUE,"Three seasons support a narrow yield refinement"
+"beer",1,"wheat",4,"protein","vitirazo","Auzeville_SC_Wheat_2005_N0","LOCAL_Wheat_Auzeville_2005_plt.xml","vitirazo",1,0.01842,0.9,0.016578,0.9,0.0149202,1.01358292463236,0.0168031777245552,1.1,0.0182358,FALSE,"CNgrain",TRUE,"Two protein observations support one narrow refinement"
+"beer",1,"wheat",4,"protein","vitirazo","Auzeville_SC_Wheat_2012_N1","LOCAL_Wheat_Auzeville_2012_plt.xml","vitirazo",1,0.01842,0.9,0.016578,0.9,0.0149202,1.01358292463236,0.0168031777245552,1.1,0.0182358,FALSE,"CNgrain",TRUE,"Two protein observations support one narrow refinement"

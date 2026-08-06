@@ -120,14 +120,14 @@
     <param format="real" max="100.0" min="0.0" nom="tcxstop">45.00000</param>
     <option choix="1" nom="leaf dynamics" nomParam="codelaitr">
       <choix code="1" nom="LAI">
-        <param format="real" max="2.5" min="1.5" nom="vlaimax">2.49995749692454</param>
-        <param format="real" max="10.0" min="0.0" nom="pentlaimax">1.55452799277303</param>
+        <param format="real" max="2.5" min="1.5" nom="vlaimax">1.60000</param>
+        <param format="real" max="10.0" min="0.0" nom="pentlaimax">6.50000</param>
         <param format="real" max="3.0" min="1.0" nom="udlaimax">3.0</param>
         <param format="real" max="1.0" min="0.0" nom="ratiodurvieI">0.80000</param>
         <param format="real" max="1.0" min="0.0" nom="ratiosen">1</param>
         <param format="real" max="100.0" min="0.0" nom="abscission">1</param>
         <param format="real" max="20.0" min="10.0" nom="parazofmorte">13.00000</param>
-        <param format="real" max="1.0" min="-2.0" nom="innturgmin">0.931529408064898</param>
+        <param format="real" max="1.0" min="-2.0" nom="innturgmin">0.9</param>
         <param format="real" max="1.0" min="0.01" nom="dlaimin">0.01000</param>
         <option choix="2" nom="LAI calculation option" nomParam="codlainet">
           <choix code="1" nom="direct LAInet">
@@ -182,9 +182,9 @@
   <formalisme nom="shoot biomass growth">
     <param format="real" max="40.0" min="15.0" nom="temax">45.00000</param>
     <param format="real" max="30.0" min="10.0" nom="teoptbis">32.00000</param>
-    <param format="real" max="7.0" min="1.0" nom="efcroijuv">1.41959150450397</param>
-    <param format="real" max="10.0" min="1.0" nom="efcroiveg">4.34692115383736</param>
-    <param format="real" max="10.0" min="1.0" nom="efcroirepro">4.48553912953008</param>
+    <param format="real" max="7.0" min="1.0" nom="efcroijuv">2.5</param>
+    <param format="real" max="10.0" min="1.0" nom="efcroiveg">3.7</param>
+    <param format="real" max="10.0" min="1.0" nom="efcroirepro">3.5</param>
     <param format="real" max="0.5" min="0.0" nom="remobres">0.20000</param>
     <param format="real" max="50.0" min="2.0" nom="coefmshaut">0.00000</param>
   </formalisme>
@@ -386,7 +386,7 @@
         <param format="real" max="4.0" min="0.5" nom="kmax">1.15</param>
       </choix>
       <choix code="2" nom="resistance approach">
-        <param format="real" max="500.0" min="20.0" nom="rsmin">300</param>
+        <param format="real" max="500.0" min="20.0" nom="rsmin">250.00000</param>
       </choix>
     </option>
     <option choix="2" nom="interception of water by foliage" nomParam="codeintercept">
@@ -476,8 +476,8 @@
       <variete nom="Variete.II">
         <formalismev nom="phenological stages">
           <param format="real" max="6000.0" min="0.0" nom="stlevamf">290</param>
-          <param format="real" max="6000.0" min="0.0" nom="stamflax">684.407459997705</param>
-          <param format="real" max="6000.0" min="0.0" nom="stlevdrp">867.222141600879</param>
+          <param format="real" max="6000.0" min="0.0" nom="stamflax">683.47775104817</param>
+          <param format="real" max="6000.0" min="0.0" nom="stlevdrp">900</param>
           <param format="real" max="500.0" min="0.0" nom="stflodrp">0</param>
           <param format="real" max="900.0" min="0.0" nom="stdrpdes">150</param>
           <param format="integer" max="70" min="0" nom="jvc">0</param>
@@ -496,19 +496,19 @@
           <param format="real" max="2.0" min="0.1" nom="hautbase">0</param>
           <param format="real" max="5.0" min="0.1" nom="hautmax">1.066666667</param>
           <param format="real" max="2.0" min="0.2" nom="khaut">0.7</param>
-          <param format="real" max="500.0" min="10.0" nom="durvieF">271.278311006193</param>
+          <param format="real" max="500.0" min="10.0" nom="durvieF">330</param>
           <optionv nom="codlainet">
             <param code="1" format="real" max="6000.0" min="0.0" nom="stlaxsen">260</param>
             <param code="1" format="real" max="6000.0" min="0.0" nom="stsenlan">160</param>
             <param code="1" format="real" max="0.5" min="5.0E-6" nom="dlaimax">9e-04</param>
-            <param code="2" format="real" max="0.5" min="5.0E-6" nom="dlaimaxbrut">0.00134004629145298</param>
-            <param code="2" format="real" max="1.0" min="-2.0" nom="innsen">0.786308314106871</param>
+            <param code="2" format="real" max="0.5" min="5.0E-6" nom="dlaimaxbrut">0.001</param>
+            <param code="2" format="real" max="1.0" min="-2.0" nom="innsen">0.8</param>
             <param code="2" format="real" max="1.5" min="0.5" nom="rapsenturg">0.3</param>
           </optionv>
         </formalismev>
         <formalismev nom="radiation interception">
           <optionv nom="codetransrad">
-            <param code="1" format="real" max="1.5" min="0.1" nom="extin">0.879835929109582</param>
+            <param code="1" format="real" max="1.5" min="0.1" nom="extin">1</param>
             <param code="2" format="real" max="2.0" min="0.1" nom="ktrou">1</param>
           </optionv>
         </formalismev>
@@ -530,10 +530,10 @@
             <param code="1" format="integer" max="40" min="5" nom="nbjgrain">12</param>
             <param code="1" format="real" max="10000.0" min="0.0" nom="nbgrmin">0</param>
             <param code="1" format="real" max="1000000.0" min="0.0" nom="nbgrmax">3500</param>
-            <param code="1" format="real" max="2000.0" min="0.0" nom="stdrpmat">560.504630962392</param>
+            <param code="1" format="real" max="2000.0" min="0.0" nom="stdrpmat">555</param>
             <optionv code="1" nom="codeir">
               <param code="1" format="real" max="0.02" min="0.001" nom="vitircarb">0.02</param>
-              <param code="2" format="real" max="0.002" min="5.0E-5" nom="vitircarbT">0.00139441906444595</param>
+              <param code="2" format="real" max="0.002" min="5.0E-5" nom="vitircarbT">0.001353</param>
             </optionv>
             <param code="2" format="real" max="20.0" min="0.5" nom="afruitpot">0</param>
             <param code="2" format="real" max="2000.0" min="10.0" nom="dureefruit">0</param>

@@ -63,7 +63,7 @@
     </Hinitf>
     <NO3initf>
       <horizon nh="1">13.0</horizon>
-      <horizon nh="2">4.0</horizon>
+      <horizon nh="2">14.0</horizon>
       <horizon nh="3">6.4</horizon>
       <horizon nh="4">3.4</horizon>
       <horizon nh="5">0.0</horizon>
@@ -83,4 +83,3 @@
     <ps0>0.0</ps0>
   </snow>
 </initialisations>
-

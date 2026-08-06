@@ -15,6 +15,11 @@ library(dplyr)
 library(lubridate)
 library(SticsRPacks) # v0.7.1
 source("1-code/functions.R")
+
+
+# Prevent implicit diagnostic plots from creating Rplots.pdf. The paper figure
+# is written explicitly with ggsave below.
+pdf(NULL)
 # detach(package:CroPlotR, unload = TRUE)
 
 # Define javaStics installation -------------------------------------------
@@ -24,6 +29,9 @@ source("1-code/functions.R")
 javastics <- normalizePath(
   "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
   winslash = "/"
+)
+stics_executable <- calibration_stics_executable(
+  Sys.getenv("STICS_EXECUTABLE", unset = "")
 )
 main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
@@ -53,6 +61,28 @@ link_IC_SC <-
     )
   )
 
+plant_species <- data.frame(
+  sit_name = rep(names(link_IC_SC), each = 2),
+  Dominance = rep(c("Principal", "Associated"), length(link_IC_SC)),
+  Plant_species = c(
+    "Pea", "Barley",
+    "Wheat", "Pea",
+    "Wheat", "Pea",
+    "Sunflower", "Soybean",
+    "Fababean", "Wheat"
+  )
+)
+
+set_plant_species <- function(x, sit_name) {
+  lookup <- plant_species[plant_species$sit_name == sit_name, ]
+  species <- lookup$Plant_species[match(x$Dominance, lookup$Dominance)]
+  if (anyNA(species)) {
+    stop("Could not identify every plant species in situation: ", sit_name)
+  }
+  x$Plant <- species
+  x
+}
+
 usms_sc <- unname(unlist(link_IC_SC))
 usms_ic <- names(link_IC_SC)
 usms_to_simulate <- c(usms_ic, usms_sc)
@@ -69,73 +99,102 @@ sim_variables <- c(
   "CNgrain"
 )
 
-# Run the IC simulations -----------------------------------------------------
-SticsRFiles::gen_varmod(main_dir, sim_variables)
+first_non_missing <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0) NA_real_ else x[[1]]
+}
 
-# Generate the txt files
-gen_usms_xml2txt(workspace = main_dir, usm = usms_to_simulate)
+last_non_missing <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0) NA_real_ else x[[length(x)]]
+}
 
-# Setting the mandatory simulations options
-sim_options <- stics_wrapper_options(
-  javastics = javastics,
-  workspace = main_dir
-)
+max_non_missing <- function(x) {
+  if (length(x) == 0 || all(is.na(x))) NA_real_ else max(x, na.rm = TRUE)
+}
 
-# Making the simulations:
-sim <- stics_wrapper(
-  sim_options,
-  situation = usms_to_simulate,
-  var = sim_variables
-)$sim_list
+julian_day <- function(x) {
+  value <- first_non_missing(as.integer(x))
+  if (is.na(value)) NA_integer_ else ((value - 1L) %% 365L) + 1L
+}
 
-sim <- get_sim(
-  workspace = main_dir,
-  usm = usms_to_simulate,
-  usms_file = file.path(main_dir, "usms.xml")
-)
+# Run from clean text inputs outside the tracked XML workspace and remove them
+# even if input generation or STICS fails.
+sim_result <- local({
+  run_workspace <- tempfile("figure-5-stics-")
+  dir.create(run_workspace)
+  on.exit(unlink(run_workspace, recursive = TRUE, force = TRUE), add = TRUE)
+
+  gen_usms_xml2txt(
+    javastics = javastics,
+    workspace = main_dir,
+    out_dir = run_workspace,
+    usm = usms_to_simulate,
+    stics_version = "11.0",
+    verbose = FALSE,
+    java_converter = FALSE
+  )
+  for (usm in usms_to_simulate) {
+    SticsRFiles::gen_varmod(
+      file.path(run_workspace, usm),
+      sim_variables,
+      force = TRUE
+    )
+  }
+
+  sim_options <- stics_wrapper_options(
+    javastics = javastics,
+    stics_exe = normalizePath(stics_executable, winslash = "/", mustWork = TRUE),
+    workspace = run_workspace,
+    parallel = FALSE,
+    verbose = FALSE,
+    force = TRUE
+  )
+
+  stics_wrapper(
+    sim_options,
+    situation = usms_to_simulate,
+    var = sim_variables
+  )
+})
+if (isTRUE(sim_result$error) ||
+  !setequal(names(sim_result$sim_list), usms_to_simulate)) {
+  stop("STICS did not return every requested Figure 5 simulation.")
+}
+sim <- sim_result$sim_list
 
 # Compute new variables ---------------------------------------------------
 
-# Add NDFA to sim + put all stages at same value along the whole crop for plotting +
-# make their value relative to ilev:
-sim <- sapply(
+# Reduce each simulated crop to the critical values used in the figure.
+sim <- lapply(
   usms_ic,
   function(usm_ic) {
-    # usm_ic <- "Auzeville_IC_1_Sunflower_2_Soybean_2012" # usms_ic[1]
     usm_sc <- link_IC_SC[[usm_ic]]
-    df_sc <- bind_rows(sim[usm_sc[["p"]]][[1]], sim[usm_sc[["a"]]][[1]])
+    sole_crop_yield <- c(
+      Principal = max_non_missing(sim[[usm_sc[["p"]]]]$mafruit),
+      Associated = max_non_missing(sim[[usm_sc[["a"]]]]$mafruit)
+    )
 
-    print(usm_ic)
-    df <-
-      sim[[usm_ic]] %>%
-      group_by(.data$Plant) %>%
-      mutate(
-        iflos = unique(as.integer(.data$iflos))[2] %% 365,
-        imats = unique(as.integer(.data$imats))[2] %% 365,
-        # We only want the maximum value for masec_n and QNplante and hauteur (value at harvest):
-        masec_n = max(.data$masec_n, na.rm = TRUE),
-        QNplante = max(.data$QNplante, na.rm = TRUE),
-        hauteur = max(.data$hauteur, na.rm = TRUE),
-        mafruit = max(.data$mafruit, na.rm = TRUE),
-        CNgrain = tail(.data$CNgrain, 1),
-        # Same for LAI, we want the maximum LAI:
-        lai_n = max(.data$lai_n, na.rm = TRUE),
-        LER = max(.data$mafruit) /
-          max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)])
+    sim[[usm_ic]] %>%
+      group_by(.data$Plant, .data$Dominance) %>%
+      summarise(
+        Date = as.POSIXct("2022-08-18", tz = "UTC"),
+        iflos = julian_day(.data$iflos),
+        imats = julian_day(.data$imats),
+        masec_n = max_non_missing(.data$masec_n),
+        QNplante = max_non_missing(.data$QNplante),
+        hauteur = max_non_missing(.data$hauteur),
+        mafruit = max_non_missing(.data$mafruit),
+        CNgrain = last_non_missing(.data$CNgrain),
+        lai_n = max_non_missing(.data$lai_n),
+        LER = max_non_missing(.data$mafruit) /
+          sole_crop_yield[first(.data$Dominance)],
+        .groups = "drop"
       )
-
-    if ("Qfix" %in% names(df)) {
-      df <- df %>% mutate(NDFA = Qfix / QNplante)
-    }
-
-    # Take the first row only
-    df <- filter(group_by(df, Plant), .data$Date == min(.data$Date))
-    df$Date <- as.POSIXct("2022-08-18")
-
-    return(df)
-  },
-  simplify = FALSE
+  }
 )
+names(sim) <- usms_ic
+sim <- Map(set_plant_species, sim, names(sim))
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
@@ -143,157 +202,86 @@ attr(sim, "class") <- "cropr_simulation"
 obs <- get_obs(
   workspace = main_dir,
   usm = usms_to_simulate,
-  usms_file = file.path(main_dir, "usms.xml")
+  usms_file = file.path(main_dir, "usms.xml"),
+  var = sim_variables
 )
 # Remove duplicated columns:
 obs <- lapply(obs, function(x) {
   x[, !duplicated(names(x))]
 })
 
-# Add NDFA to obs:
-obs <- sapply(
+# Reduce observations to the same critical values as the simulations.
+obs <- lapply(
   usms_ic,
   function(usm_ic) {
-    # usm_ic <- "Fababean_Wheat_IC_2007"
-
     usm_sc <- link_IC_SC[[usm_ic]]
-    df_sc <- bind_rows(obs[usm_sc[["p"]]][[1]], obs[usm_sc[["a"]]][[1]])
-    df_sc <- df_sc[, !duplicated(names(df_sc))]
+    sole_crop_yield <- c(
+      Principal = if ("mafruit" %in% names(obs[[usm_sc[["p"]]]])) {
+        max_non_missing(obs[[usm_sc[["p"]]]]$mafruit)
+      } else {
+        NA_real_
+      },
+      Associated = if ("mafruit" %in% names(obs[[usm_sc[["a"]]]])) {
+        max_non_missing(obs[[usm_sc[["a"]]]]$mafruit)
+      } else {
+        NA_real_
+      }
+    )
     x <- obs[[usm_ic]]
+    x <- group_by(x, .data$Plant, .data$Dominance)
+
     if ("iflos" %in% names(x)) {
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          iflos = ifelse(
-            length(na.omit(.data$iflos)) > 0,
-            na.omit(.data$iflos),
-            NA
-          ) %%
-            365
-        )
+      x <- mutate(x, iflos = julian_day(.data$iflos))
     }
     if ("imats" %in% names(x)) {
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          imats = ifelse(
-            length(na.omit(.data$imats)) > 0,
-            na.omit(.data$imats),
-            NA
-          ) %%
-            365
-        )
+      x <- mutate(x, imats = julian_day(.data$imats))
     }
     if ("masec_n" %in% names(x)) {
-      # We only want the maximum value for masec_n (biomass at harvest):
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          masec_n = ifelse(
-            .data$masec_n == max(.data$masec_n, na.rm = TRUE),
-            .data$masec_n,
-            NA
-          ),
-          masec_n = replace(
-            .data$masec_n,
-            is.na(.data$masec_n),
-            na.omit(masec_n)
-          )
-        )
+      x <- mutate(x, masec_n = max_non_missing(.data$masec_n))
     }
     if ("mafruit" %in% names(x)) {
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          mafruit = replace(
-            .data$mafruit,
-            is.na(.data$mafruit),
-            na.omit(mafruit)
-          ),
-          LER = .data$mafruit /
-            max(df_sc$mafruit[df_sc$Plant == unique(.data$Plant)], na.rm = TRUE)
-        )
+      x <- mutate(
+        x,
+        mafruit = max_non_missing(.data$mafruit),
+        LER = .data$mafruit / sole_crop_yield[first(.data$Dominance)]
+      )
     }
     if ("CNgrain" %in% names(x)) {
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          CNgrain = replace(
-            .data$CNgrain,
-            is.na(.data$CNgrain),
-            na.omit(CNgrain)
-          )
-        )
+      x <- mutate(x, CNgrain = last_non_missing(.data$CNgrain))
     }
     if ("hauteur" %in% names(x)) {
-      # We only want the maximum value for QNplante (N at harvest):
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          hauteur = ifelse(
-            .data$hauteur == max(.data$hauteur, na.rm = TRUE),
-            .data$hauteur,
-            NA
-          ),
-          hauteur = replace(
-            .data$hauteur,
-            is.na(.data$hauteur),
-            unique(na.omit(hauteur))
-          ),
-        )
+      x <- mutate(x, hauteur = max_non_missing(.data$hauteur))
     }
     if ("QNplante" %in% names(x)) {
-      # We only want the maximum value for QNplante (N at harvest):
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          dup = duplicated(.data$QNplante),
-          QNplante = ifelse(
-            .data$QNplante == max(.data$QNplante, na.rm = TRUE),
-            .data$QNplante,
-            NA
-          ),
-          QNplante = replace(
-            .data$QNplante,
-            is.na(.data$QNplante),
-            na.omit(QNplante)
-          ),
-        )
+      x <- mutate(x, QNplante = max_non_missing(.data$QNplante))
     }
     if ("lai_n" %in% names(x)) {
-      # Same for LAI, we want the maximum LAI:
-      x <-
-        x %>%
-        group_by(Plant) %>%
-        mutate(
-          lai_n = ifelse(
-            .data$lai_n == max(.data$lai_n, na.rm = TRUE),
-            .data$lai_n,
-            NA
-          ),
-          lai_n = replace(.data$lai_n, is.na(.data$lai_n), na.omit(lai_n)),
-        )
+      x <- mutate(x, lai_n = max_non_missing(.data$lai_n))
     }
 
     if ("Qfix" %in% names(x)) {
       x <- x %>% mutate(NDFA = Qfix / QNplante)
     }
 
-    # Take the first row only
-    x <- filter(group_by(x, Plant), .data$Date == min(.data$Date))
-    x$Date <- as.POSIXct("2022-08-18")
-
-    return(x)
-  },
-  simplify = FALSE
+    x %>%
+      slice_min(.data$Date, n = 1, with_ties = FALSE) %>%
+      mutate(Date = as.POSIXct("2022-08-18", tz = "UTC")) %>%
+      ungroup()
+  }
 )
+names(obs) <- usms_ic
+obs <- Map(set_plant_species, obs, names(obs))
+attr(obs, "class") <- "cropr_simulation"
+
+for (sit_name in usms_ic) {
+  expected_species <- plant_species$Plant_species[
+    plant_species$sit_name == sit_name
+  ]
+  if (!setequal(unique(sim[[sit_name]]$Plant), expected_species) ||
+    !setequal(unique(obs[[sit_name]]$Plant), expected_species)) {
+    stop("Simulation and observation species do not match for: ", sit_name)
+  }
+}
 
 
 # Make the plots:
@@ -349,15 +337,6 @@ df_ic <-
   plots$all_situations$data %>%
   filter(var != "Qfix") %>%
   mutate(
-    Plant = recode(
-      Plant,
-      "poi" = "Pea",
-      "ble" = "Wheat",
-      "soj" = "Soybean",
-      "faba" = "Fababean",
-      "tou" = "Sunflower",
-      "esc" = "Barley"
-    ),
     Association = recode(
       sit_name,
       "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
@@ -404,8 +383,14 @@ var_ <- c(
   "Partial~LER"
 )
 
+variable_levels <- unique(var_)
+df_ic <- df_ic %>%
+  mutate(var = factor(as.character(var), levels = variable_levels, ordered = TRUE))
+stats <- stats %>%
+  mutate(var = factor(as.character(var), levels = variable_levels, ordered = TRUE))
+
 df_limits <- data.frame(
-  var = factor(var_, levels = unique(var_), ordered = TRUE),
+  var = factor(var_, levels = variable_levels, ordered = TRUE),
   Observed = c(
     100,
     300,
@@ -499,7 +484,7 @@ p <-
     data = fig_num,
     hjust = 0,
     size = 3.1,
-    label.size = NA,
+    linewidth = 0,
     fontface = "bold",
     parse = FALSE,
     color = text_color,
@@ -529,7 +514,7 @@ p <-
     data = left_join(stats, fig_num, by = "var"),
     hjust = 0,
     size = 2.6,
-    label.size = NA,
+    linewidth = 0,
     inherit.aes = FALSE,
     parse = FALSE,
     color = text_color,
@@ -633,47 +618,3 @@ df_LER <-
 write.csv(df_LER, "2-outputs/stats/stats_LER.csv", row.names = FALSE)
 
 mean(df_LER$nerror)
-
-
-plot(sim$`SC_Pea_2005-2006_N0`$hauteur)
-
-
-sim_pea <- stics_wrapper(
-  sim_options,
-  situation = "SC_Pea_2005-2006_N0",
-  var = c(sim_variables, "somupvtsem")
-)$sim_list
-
-sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
-
-plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
-plot(
-  sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem,
-  sim_pea$`SC_Pea_2005-2006_N0`$hauteur
-)
-plot(
-  sim_pea$`SC_Pea_2005-2006_N0`$Date,
-  sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
-)
-
-obs
-
-P_hautbase <- 0.0
-P_hautmax <- 0.883333333333333
-P_haut_dev_k <- 0.0113605979397447
-P_haut_dev_x0 <- 685.395497474724
-somupvtsem <- sim_pea$`SC_Pea_2005-2006_N0`$somupvtsem
-potential_height <- P_hautbase +
-  P_hautmax / (1 + exp(-P_haut_dev_k * (somupvtsem - P_haut_dev_x0)))
-
-plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
-lines(sim_pea$`SC_Pea_2005-2006_N0`$Date, potential_height, col = "red")
-
-plot(sim_pea$`SC_Pea_2005-2006_N0`$Date, sim_pea$`SC_Pea_2005-2006_N0`$hauteur)
-lines(sim_pea$`SC_Pea_2005-2006_N0`$Date, potential_height, col = "red")
-points(
-  obs$`SC_Pea_2005-2006_N0`$Date,
-  obs$`SC_Pea_2005-2006_N0`$hauteur,
-  col = "blue",
-  pch = 16
-)

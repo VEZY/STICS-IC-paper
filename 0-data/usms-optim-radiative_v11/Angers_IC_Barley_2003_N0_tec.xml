@@ -90,7 +90,7 @@
   </formalisme>
   <formalisme nom="irrigation">
     <param format="real" max="1.0" min="0.2" nom="effirr">1.00000</param>
-    <option choix="1" nom="automatic calculation of irrigations" nomParam="codecalirrig">
+    <option choix="2" nom="automatic calculation of irrigations" nomParam="codecalirrig">
       <choix code="1" nom="yes">
         <param format="real" max="1.0" min="0.2" nom="ratiol">0.95</param>
         <param format="real" max="500.0" min="10.0" nom="dosimx">40.00000</param>
@@ -119,19 +119,19 @@
           </ta_entete>
           <intervention nb_colonnes="2">
             <colonne nom="julapI_or_sum_upvt">80</colonne>
-            <colonne nom="amount">15</colonne>
+            <colonne nom="amount">7.5</colonne>
           </intervention>
           <intervention nb_colonnes="2">
             <colonne nom="julapI_or_sum_upvt">107</colonne>
-            <colonne nom="amount">30</colonne>
+            <colonne nom="amount">15</colonne>
           </intervention>
           <intervention nb_colonnes="2">
             <colonne nom="julapI_or_sum_upvt">136</colonne>
-            <colonne nom="amount">30</colonne>
+            <colonne nom="amount">15</colonne>
           </intervention>
           <intervention nb_colonnes="2">
             <colonne nom="julapI_or_sum_upvt">161</colonne>
-            <colonne nom="amount">30</colonne>
+            <colonne nom="amount">15</colonne>
           </intervention>
         </ta>
       </choix>
@@ -383,4 +383,3 @@
     </option>
   </formalisme>
 </fichiertec>
-

@@ -1,331 +1,75 @@
-# Purpose: automatically optimize the main parameter values of the model for
-# contrasted situations, using the beer's law of light extinction.
-# Date: 13/05/2022
-# Author: R. Vezy
-
-# Install the packages (to do only once) ----------------------------------
-
-# remotes::install_github("SticsRPacks/SticsRPacks")
-
-# Import the packages -----------------------------------------------------
+# Optimize the six species independently with Beer-Lambert light interception.
+#
+# The screened starting factors, reduced bounds, observations, eligible sole
+# crops, and rationale are all declared in 0-data/calibration.csv. Intercrop
+# observations are never used to select parameters.
 
 library(SticsRPacks)
-library(foreach)
-library(doParallel)
-library(dplyr)
 source("1-code/functions.R")
 
-update <- FALSE
+# CroptimizR draws diagnostic plots during optimization. Route them to a null
+# device because this script's reproducible products are the calibrated XML
+# workspace and CSV summary, not an implicit Rplots.pdf file.
+pdf(NULL)
 
-# First step --------------------------------------------------------------
+source_workspace <- "0-data/usms_v11"
+optimized_workspace <- "0-data/usms-optim-beer_v11"
+output_file <- "2-outputs/optimization/optim_results_beer.csv"
 
-# Copy all USMs into a new folder were we will change the parameter values (and keep the original files).
-# The original folder is 0-data/usms_v11, the destination folder is 0-data/usms-optim-beer_v11
-
-# Set-up the optimization process:
-df_optim <- read.csv("0-data/calibration.csv", sep = ";")
-# /!\ Important step: change ktrou for extin for beer-lambert law
-df_optim$Parameter[grep("ktrou", df_optim$Parameter)] <- "extin"
-df_optim$low_boundary[grep("extin", df_optim$Parameter)] <- 0.6
-df_optim$high_boundary[grep("extin", df_optim$Parameter)] <- 1.9
-
-javastics_path <- normalizePath(
-  "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
-  winslash = "/"
+# Override these paths through environment variables on another computer.
+javastics <- Sys.getenv(
+  "JAVASTICS_PATH",
+  unset = "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2"
 )
+stics_executable <- Sys.getenv(
+  "STICS_EXECUTABLE",
+  unset = ""
+)
+maxeval <- as.integer(Sys.getenv("CROPTIMIZR_MAXEVAL", unset = "150"))
+args <- commandArgs(trailingOnly = TRUE)
 
-worspaces_path <- normalizePath("0-data/usms-optim-beer_v11", winslash = "/")
-if (update) {
-  unlink(worspaces_path, recursive = TRUE, force = TRUE)
-  dir.create(worspaces_path, recursive = TRUE, showWarnings = FALSE)
-  system2("cp", c("-R", "0-data/usms_v11/.", worspaces_path))
-}
-
-# workspace_usms is a list of workspace-name -> usm names for all sole crop USMs
-workspace_usms <-
-  list(
-    "Angers-SC-Barley" = "Angers_SC_Barley_2003_N0",
-    "Angers-SC-Pea" = "Angers_SC_Pea_2003_N0",
-    "Auzeville-Pea-SC" = "Auzeville_SC_Pea_2005_N0", # substitutive (mixed between rows)
-    "Auzeville-Wheat-SC" = "Auzeville_SC_Wheat_2005_N0", # substitutive
-    "Auzeville-Pea-2012-SC" = "Auzeville_SC_Pea_2012_N1", # mixed on the row
-    "Auzeville-Wheat-2012-SC" = "Auzeville_SC_Wheat_2012_N1", # mixed on the row
-    "sojaTardif2012-SC" = "Auzeville_SC_Soybean_Late_2012",
-    "tourPrecoce2012-SC" = "Auzeville_SC_Sunflower_Early_2012",
-    "Auzeville_wfb-Fababean-SC" = "Auzeville_SC_FabaBean_2006",
-    "Auzeville_wfb-Wheat-SC" = "Auzeville_SC_Wheat_2006"
+if (identical(args, "--audit")) {
+  plan <- read_calibration_plan("beer")
+  validate_calibration_plan(plan, source_workspace)
+  validate_angers_management_inputs(source_workspace)
+  print(
+    plan[c(
+      "species",
+      "step",
+      "factor_name",
+      "start_factor",
+      "lower_factor",
+      "upper_factor",
+      "eligible_usms",
+      "optimize",
+      "reason"
+    )],
+    row.names = FALSE
   )
-
-plant_files <- list.files(
-  file.path("0-data/usms-optim-beer_v11", "plant"),
-  full.names = TRUE
-)
-
-# workspace_usms_IC is a list of workspace-name -> usm names for all intercrop USMs
-workspace_usms_IC <-
-  list(
-    "Angers-IC-Pea_Barley" = "Angers_IC_Pea_Barley_2003_N0", # replace by N1?
-    "Auzeville-IC" = "Auzeville_IC_alt_Wheat_Pea_2005_N0",
-    "Auzeville-IC-2012" = "Auzeville_IC_mix_Wheat_Pea_2012_N1",
-    "1Tprecoce2Stardif2012" = "Auzeville_IC_1_Sunflower_2_Soybean_2012",
-    "Auzeville_wfb-Fababean-Wheat-IC" = "Auzeville_IC_FabaBean_Wheat_2006"
+} else if (identical(args, "--diagnose-angers")) {
+  diagnostic <- run_angers_barley_n_diagnostic(
+    workspace = source_workspace,
+    javastics = javastics,
+    stics_executable = calibration_stics_executable(stics_executable)
   )
-
-# Activate Beer's law:
-lapply(plant_files, function(x) {
-  set_param_xml(
-    file = x,
-    param = "codetransrad",
-    values = 1,
-    overwrite = TRUE
+  print(diagnostic, row.names = FALSE, digits = 5)
+} else {
+  if (length(args) > 0L) {
+    stop("Supported arguments are --audit and --diagnose-angers.")
+  }
+  result <- run_calibration_phase(
+    phase = "beer",
+    source_workspace = source_workspace,
+    destination_workspace = optimized_workspace,
+    output_file = output_file,
+    javastics = normalizePath(javastics, winslash = "/", mustWork = TRUE),
+    stics_executable = calibration_stics_executable(stics_executable),
+    maxeval = maxeval
   )
-})
-
-# Extract the information about the parameters to calibrate:
-parameters_vars <- extract_parameters(df_optim)
-# Careful, this is very long (2/3 days):
-param_values <- optimize_workspace(
-  worspaces_path,
-  unlist(workspace_usms),
-  parameters_vars,
-  javastics_path
-  # stics_version = "Stics_IC_v24-05-2022_mac"
-)
-
-# Summarizing the optimization results ------------------------------------
-
-workspaces_orig <- normalizePath(
-  "0-data/usms_v11",
-  winslash = "/"
-)
-workspaces_opti <- normalizePath(
-  worspaces_path,
-  winslash = "/"
-)
-parameters_vars <- extract_parameters(df_optim)
-
-df <- summarize_optimization(workspaces_orig, workspaces_opti, parameters_vars)
-
-write.csv(
-  df,
-  "2-outputs/optimization/optim_results_beer.csv",
-  row.names = FALSE
-)
-
-# Remove generated simulation folders
-
-all_dirs <- list.dirs(
-  file.path(worspaces_path),
-  full.names = TRUE,
-  recursive = FALSE
-)
-
-# Select simulation directories names after the usm names and parameter optimized name:
-grep_pattern <- paste0(
-  "(",
-  paste(unlist(workspace_usms), collapse = "|"),
-  ")"
-)
-sim_dirs <- all_dirs[grep(grep_pattern, all_dirs)]
-
-unlink(sim_dirs, recursive = TRUE, force = TRUE)
-
-# Comparison before and after ---------------------------------------------
-
-# sim_variables = c("lai(n)","QNplante","Qfix","masec(n)","hauteur","CNgrain","mafruit","chargefruit")
-sim_variables <- unique(unlist(lapply(parameters_vars, function(x) x$vars)))
-sim_variables <- c(sim_variables, "hauteur", "largeur")
-
-# Run the simulations -----------------------------------------------------
-
-plotting_var <- sim_variables
-# plotting_var = c("fapar","lai_n", "hauteur", "QNplante")
-# plotting_var = c("hauteur", "QNplante", "lai_n")
-
-# plotting_var <- c(
-#   "lai_n",
-#   # "fapar",
-#   "Qfix",
-#   "QNplante",
-#   "masec_n",
-#   # "chargefruit",
-#   # "mafruit",
-#   # "CNgrain",
-#   "hauteur"
-# )
-
-gen_varmod(
-  worspaces_path,
-  sim_variables
-)
-
-worspaces_path_orig <- normalizePath("0-data/usms_v11", winslash = "/")
-
-gen_varmod(
-  worspaces_path_orig,
-  sim_variables
-)
-
-gen_usms_xml2txt(
-  javastics = javastics_path,
-  workspace = worspaces_path_orig,
-  usm = unlist(workspace_usms_IC),
-  verbose = TRUE,
-  java_converter = TRUE # Because I'm waiting for the new version of SticsRFiles to be released (compatible with Stics v11)
-)
-
-model_options_orig <- stics_wrapper_options(
-  javastics = javastics_path,
-  workspace = worspaces_path_orig,
-  parallel = TRUE
-)
-
-sim_orig_beer <- stics_wrapper(
-  model_options_orig,
-  situation = unlist(workspace_usms_IC)
-)$sim_list
-
-for (i in 1:length(sim_orig_beer)) {
-  sim_orig_beer[[i]]$Plant <- sim_orig_beer[[i]]$pla
+  message(
+    "Beer optimization complete: ",
+    length(unique(result$species)),
+    " species; summary written to ",
+    output_file
+  )
 }
-
-gen_usms_xml2txt(
-  javastics = javastics_path,
-  workspace = worspaces_path,
-  usm = unlist(workspace_usms_IC),
-  verbose = TRUE,
-  java_converter = TRUE
-)
-
-model_options_opti <- stics_wrapper_options(
-  javastics = javastics_path,
-  workspace = worspaces_path,
-  parallel = TRUE
-)
-
-sim_opti_beer <- stics_wrapper(
-  model_options_opti,
-  situation = unlist(workspace_usms_IC)
-)$sim_list
-
-for (i in 1:length(sim_opti_beer)) {
-  sim_opti_beer[[i]]$Plant <- sim_opti_beer[[i]]$pla
-}
-
-# Make the plots ----------------------------------------------------------
-
-obs <- get_obs(
-  workspace = worspaces_path_orig,
-  usm = unlist(workspace_usms_IC),
-  var = plotting_var
-)
-
-# Rename the plant names in the obs data frame to match the simulation data frames
-for (i in 1:length(obs)) {
-  usm <- names(obs)[[i]]
-  obs[[usm]]$Plant[obs[[usm]]$Dominance == "Principal"] <-
-    sim_opti_beer[[usm]]$Plant[sim_opti_beer[[usm]]$Dominance == "Principal"][1]
-  obs[[usm]]$Plant[obs[[usm]]$Dominance == "Associated"] <-
-    sim_opti_beer[[usm]]$Plant[sim_opti_beer[[usm]]$Dominance == "Associated"][
-      1
-    ]
-}
-
-plot(
-  # original = sim_orig_beer,
-  optimized = sim_opti_beer,
-  obs = obs,
-  type = "scatter",
-  var = plotting_var,
-  shape_sit = "symbol"
-)
-
-p <- plot(
-  original = sim_orig_beer,
-  optimized = sim_opti_beer,
-  obs = obs,
-  type = "dynamic"
-)
-
-p[4]
-
-# ---------- Sole crops (used for calibration) -----------------------------
-
-gen_usms_xml2txt(
-  javastics = javastics_path,
-  workspace = worspaces_path,
-  usm = unlist(workspace_usms),
-  verbose = TRUE,
-  java_converter = TRUE # Because I'm waiting for the new version of SticsRFiles to be released (compatible with Stics v11)
-)
-
-model_options_opti_SC <- stics_wrapper_options(
-  javastics = javastics_path,
-  workspace = worspaces_path,
-  parallel = TRUE
-)
-
-sim_opti_beer_SC <- stics_wrapper(
-  model_options_opti_SC,
-  situation = unlist(workspace_usms)
-)$sim_list
-
-for (i in 1:length(sim_opti_beer_SC)) {
-  sim_opti_beer_SC[[i]]$Plant <- sim_opti_beer_SC[[i]]$pla
-}
-
-plotting_var <- c(
-  "lai_n",
-  # "fapar",
-  "Qfix",
-  "QNplante",
-  "masec_n",
-  # "chargefruit",
-  # "mafruit",
-  # "CNgrain",
-  "hauteur"
-)
-
-obs_SC <- get_obs(
-  workspace = worspaces_path_orig,
-  usm = unlist(workspace_usms),
-  var = plotting_var
-)
-
-# Rename the plant names in the obs data frame to match the simulation data frames
-for (i in 1:length(obs_SC)) {
-  usm <- names(obs_SC)[[i]]
-  obs_SC[[usm]]$Plant[obs_SC[[usm]]$Dominance == "Principal"] <-
-    sim_opti_beer_SC[[usm]]$Plant[
-      sim_opti_beer_SC[[usm]]$Dominance == "Principal"
-    ][1]
-  obs_SC[[usm]]$Plant[obs_SC[[usm]]$Dominance == "Associated"] <-
-    sim_opti_beer_SC[[usm]]$Plant[
-      sim_opti_beer_SC[[usm]]$Dominance == "Associated"
-    ][
-      1
-    ]
-}
-
-plot(
-  # original = sim_orig_beer,
-  optimized = sim_opti_beer_SC,
-  obs = obs_SC,
-  type = "scatter",
-  var = plotting_var,
-  shape_sit = "symbol"
-)
-
-
-p_SC <- plot(
-  # original = sim_orig_beer,
-  optimized = sim_opti_beer_SC,
-  obs = obs_SC,
-  type = "dynamic"
-)
-
-p_SC[7]
-
-names(p_SC)
-
-# Look at Auzeville_SC_Wheat_2005_N0 -> the lai is badly calilbrated (too high at the begining)

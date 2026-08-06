@@ -37,7 +37,7 @@
   <formalisme nom="sowing">
     <param format="integer" max="731" min="1" nom="iplt0">71</param>
     <param format="real" max="10.0" min="0.0" nom="profsem">3</param>
-    <param format="real" max="2000.0" min="0.05" nom="densitesem">100</param>
+    <param format="real" max="2000.0" min="0.05" nom="densitesem">125</param>
     <param format="integer" max="200" min="1" nom="variete">2</param>
     <option choix="1" nom="planting structure (if radiative transfer)" nomParam="codetradtec">
       <choix code="1" nom="yes">
@@ -64,7 +64,7 @@
     </option>
   </formalisme>
   <formalisme nom="phenological stages">
-    <option choix="1" nom="forcing" nomParam="codestade">
+    <option choix="2" nom="forcing" nomParam="codestade">
       <choix code="1" nom="yes">
         <param format="integer" max="999" min="1" nom="ilev">83</param>
         <param format="integer" max="999" min="1" nom="iamf">999</param>
@@ -374,4 +374,3 @@
     </option>
   </formalisme>
 </fichiertec>
-

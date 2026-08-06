@@ -81,7 +81,7 @@
   </formalisme>
   <formalisme nom="irrigation">
     <param format="real" max="1.0" min="0.2" nom="effirr">1.00000</param>
-    <option choix="1" nom="automatic calculation of irrigations" nomParam="codecalirrig">
+    <option choix="2" nom="automatic calculation of irrigations" nomParam="codecalirrig">
       <choix code="1" nom="yes">
         <param format="real" max="1.0" min="0.2" nom="ratiol">0.5</param>
         <param format="real" max="500.0" min="10.0" nom="dosimx">40.00000</param>
@@ -374,4 +374,3 @@
     </option>
   </formalisme>
 </fichiertec>
-

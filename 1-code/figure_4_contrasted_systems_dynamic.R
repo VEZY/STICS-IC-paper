@@ -14,6 +14,10 @@ library(lubridate)
 library(SticsRPacks)
 source("1-code/functions.R")
 
+# Prevent implicit diagnostic plots from creating Rplots.pdf. The paper figure
+# is written explicitly with ggsave below.
+pdf(NULL)
+
 # Define javaStics installation -------------------------------------------
 
 # STICS version -----------------------------------------------------------
@@ -21,6 +25,9 @@ source("1-code/functions.R")
 javastics <- normalizePath(
   "/Users/rvezy/Documents/dev/stics/JavaSTICS-v11.0.0-rc2",
   winslash = "/"
+)
+stics_executable <- calibration_stics_executable(
+  Sys.getenv("STICS_EXECUTABLE", unset = "")
 )
 main_dir <- normalizePath("0-data/usms-optim-radiative_v11", winslash = "/")
 
@@ -50,6 +57,28 @@ link_IC_SC <-
     )
   )
 
+plant_species <- data.frame(
+  sit_name = rep(names(link_IC_SC), each = 2),
+  Dominance = rep(c("Principal", "Associated"), length(link_IC_SC)),
+  Plant_species = c(
+    "Pea", "Barley",
+    "Wheat", "Pea",
+    "Wheat", "Pea",
+    "Sunflower", "Soybean",
+    "Fababean", "Wheat"
+  )
+)
+
+set_plant_species <- function(x, sit_name) {
+  lookup <- plant_species[plant_species$sit_name == sit_name, ]
+  species <- lookup$Plant_species[match(x$Dominance, lookup$Dominance)]
+  if (anyNA(species)) {
+    stop("Could not identify every plant species in situation: ", sit_name)
+  }
+  x$Plant <- species
+  x
+}
+
 usms_sc <- unname(unlist(link_IC_SC))
 usms_ic <- names(link_IC_SC)
 usms_to_simulate <- c(usms_ic, usms_sc)
@@ -62,42 +91,61 @@ sim_variables <- c(
   "masec(n)",
   "QNplante",
   "Qfix",
-  "fapar",
   "chargefruit"
 )
-# SticsRFiles::get_var_info("Qfix")
-SticsRFiles::gen_varmod(main_dir, sim_variables)
+# Intercrop fAPAR observations integrate both canopies and cannot be compared
+# with the plant-component fAPAR returned by STICS. Retain fAPAR for sole-crop
+# calibration, but exclude it from this intercrop evaluation.
+# Generate clean STICS text inputs outside the tracked XML workspace and
+# remove them even if input generation or STICS fails.
+sim_result <- local({
+  run_workspace <- tempfile("figure-4-stics-")
+  dir.create(run_workspace)
+  on.exit(unlink(run_workspace, recursive = TRUE, force = TRUE), add = TRUE)
 
-# Generate the txt files
-gen_usms_xml2txt(workspace = main_dir, usm = usms_to_simulate)
+  gen_usms_xml2txt(
+    javastics = javastics,
+    workspace = main_dir,
+    out_dir = run_workspace,
+    usm = usms_to_simulate,
+    stics_version = "11.0",
+    verbose = FALSE,
+    java_converter = FALSE
+  )
+  for (usm in usms_to_simulate) {
+    SticsRFiles::gen_varmod(
+      file.path(run_workspace, usm),
+      sim_variables,
+      force = TRUE
+    )
+  }
 
-# Setting the mandatory simulations options
-sim_options <- stics_wrapper_options(
-  javastics = javastics,
-  workspace = main_dir
-)
-# SticsRFiles::get_usms_list("0-data/usms-optim-radiative/tourPrecoce2012-SC/usms.xml")
+  sim_options <- stics_wrapper_options(
+    javastics = javastics,
+    stics_exe = normalizePath(stics_executable, winslash = "/", mustWork = TRUE),
+    workspace = run_workspace,
+    parallel = FALSE,
+    verbose = FALSE,
+    force = TRUE
+  )
 
-# Making the simulations:
-sim <- stics_wrapper(
-  sim_options,
-  situation = usms_to_simulate,
-  var = sim_variables
-)$sim_list
+  stics_wrapper(
+    sim_options,
+    situation = usms_to_simulate,
+    var = sim_variables
+  )
+})
+if (isTRUE(sim_result$error) ||
+  !setequal(names(sim_result$sim_list), usms_to_simulate)) {
+  stop("STICS did not return every requested Figure 4 simulation.")
+}
+sim <- sim_result$sim_list
 
 # Compute new variables ---------------------------------------------------
-
-sim <- get_sim(
-  workspace = main_dir,
-  usm = usms_to_simulate,
-  usms_file = file.path(main_dir, "usms.xml")
-)
 
 # Add NDFA to sim:
 sim <- mapply(
   function(x, usms_sc) {
-    df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
-
     if ("Qfix" %in% names(x)) {
       return(x %>% mutate(NDFA = Qfix / QNplante))
     } else {
@@ -108,6 +156,7 @@ sim <- mapply(
   link_IC_SC,
   SIMPLIFY = FALSE
 )
+sim <- Map(set_plant_species, sim, names(sim))
 attr(sim, "class") <- "cropr_simulation"
 
 # Get the observations ----------------------------------------------------
@@ -115,14 +164,13 @@ attr(sim, "class") <- "cropr_simulation"
 obs <- get_obs(
   workspace = main_dir,
   usm = usms_to_simulate,
-  usms_file = file.path(main_dir, "usms.xml")
+  usms_file = file.path(main_dir, "usms.xml"),
+  var = sim_variables
 )
 
 # Add NDFA to obs:
 obs <- mapply(
   function(x, usms_sc) {
-    df_sc <- bind_rows(sim[usms_sc[["p"]]][[1]], sim[usms_sc[["a"]]][[1]])
-
     if ("Qfix" %in% names(x)) {
       return(x %>% mutate(NDFA = Qfix / QNplante))
     } else {
@@ -135,7 +183,7 @@ obs <- mapply(
 )
 
 obs <- lapply(obs, function(x) {
-  data.frame(x)[,
+  x <- data.frame(x)[,
     (colnames(x) %in%
       c(
         "Date",
@@ -146,7 +194,20 @@ obs <- lapply(obs, function(x) {
       )),
     drop = FALSE
   ]
+  x
 })
+obs <- Map(set_plant_species, obs, names(obs))
+attr(obs, "class") <- "cropr_simulation"
+
+for (sit_name in usms_ic) {
+  expected_species <- plant_species$Plant_species[
+    plant_species$sit_name == sit_name
+  ]
+  if (!setequal(unique(sim[[sit_name]]$Plant), expected_species) ||
+    !setequal(unique(obs[[sit_name]]$Plant), expected_species)) {
+    stop("Simulation and observation species do not match for: ", sit_name)
+  }
+}
 
 # Make the plots:
 plots <- plot(sim, obs = obs, type = "scatter", shape_sit = "txt")
@@ -197,15 +258,6 @@ df_ic <-
   plots$all_situations$data %>%
   # filter(variable != "Qfix")%>%
   mutate(
-    Plant = recode(
-      Plant,
-      "poi" = "Pea",
-      "ble" = "Wheat",
-      "soj" = "Soybean",
-      "faba" = "Fababean",
-      "tou" = "Sunflower",
-      "esc" = "Barley"
-    ),
     Association = recode(
       sit_name,
       "Angers_IC_Pea_Barley_2003_N0" = "Pea-Barley",
@@ -273,7 +325,7 @@ p <-
     data = fig_num,
     hjust = 0,
     size = 3.1,
-    label.size = NA,
+    linewidth = 0,
     fontface = "bold",
     parse = FALSE,
     color = text_color,
@@ -303,7 +355,7 @@ p <-
     data = left_join(stats, fig_num, by = "var"),
     hjust = 0,
     size = 2.6,
-    label.size = NA,
+    linewidth = 0,
     inherit.aes = FALSE,
     parse = FALSE,
     color = text_color,
@@ -375,7 +427,7 @@ if (!presentation) {
     filename = "Fig.4_contrasted_systems_all.png",
     path = "2-outputs/plots",
     width = 16,
-    height = 14,
+    height = 18,
     units = "cm"
   )
 } else {

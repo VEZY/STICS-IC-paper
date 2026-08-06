@@ -1,16 +1,51 @@
-Step;Process;Parameter;low_boundary;high_boundary;Variable;usm;comment
-1;Phenology;stlevamf;100;400;iamfs;all;
-2;Phenology;stlevdrp;450;1300;idrps;all;idrps=iflos
-3;Phenology;stamflax;100;900;ilaxs;all;
-4;Phenology;stdrpmat;300;850;imats;all;
-5;Harvest date;stdrpdes;100;750;irecs;all;
-6;LAI potential for high N;dlaimaxbrut, vlaimax, pentlaimax;0.0001,1.5,1;0.002,2.5,3;lai_n;At potential;
-7;Leaf senescence;durvieF;100;400;lai_n;At potential;
-8;Light interception;ktrou,rapforme;0.6,2;1.9,5;fapar;all;Check forme, rapforme and dfolhaut/bas
-9;N Fixation;fixmaxveg, fixmaxgr;5,5;50,50;Qfix;all;
-10;Root growth & N uptake;Vmax2, inngrain2;0.004,0.8;0.15,1.6;QNplante;all;
-11;LAI (stresses & frost effect on LAI);innturgmin, innsen, rsmin;-0.75,0.1,50;1,0.8,300;lai_n;all;
-12;Shoot biomass;efcroijuv, efcroiveg, efcroirepro;1,1,1;4.5,4.5,4.5;masec_n;all;
-13;Yield formation;cgrain, nbgrmin;0.01,100;0.15,3000;chargefruit;all;
-14;Yield;vitircarbT;0.0005;0.003;mafruit;all;
-15;Protein concentration;vitirazo;0.001;0.05;CNgrain;all;
+phase;species;step;process;factor_name;model_parameters;start_factor;lower_factor;upper_factor;variables;eligible_usms;optimize;reason
+beer;barley;0;standard barley grain structure;fixed_cgrainv0;cgrainv0;0;1;1;;Angers_SC_Barley_2003_N0;FALSE;Set the zero-growth intercept to the STICS standard barley value so absolute grain number is not sustained without pre-flowering growth
+beer;barley;0;standard barley nitrogen response;fixed_codazofruit;codazofruit;0.5;1;1;;Angers_SC_Barley_2003_N0;FALSE;Use the STICS standard barley option without a second direct INN multiplier because pre-grain biomass already integrates nitrogen stress
+beer;barley;0;screened fixed protein state;fixed_protein;vitirazo;0.9;1;1;;Angers_SC_Barley_2003_N0;FALSE;Retain the screened protein value because one observation cannot identify it jointly with grain formation
+beer;barley;1;light interception;extin;extin;1.155;0.9;1.1;fapar;Angers_SC_Barley_2003_N0;TRUE;Four fAPAR observations support one narrow extinction refinement
+beer;barley;2;nitrogen uptake;Vmax2;Vmax2;0.9;0.9;1.1;QNplante;Angers_SC_Barley_2003_N0;TRUE;Angers N0 is intentionally unfertilized, and retained soil N during reproductive stress supports fitting uptake capacity before biomass but not a joint uptake parameter fit
+beer;barley;3;biomass;efcroi;efcroijuv,efcroiveg,efcroirepro;1.1;0.9;1.1;masec_n;Angers_SC_Barley_2003_N0;TRUE;Fit only after Vmax2 so conversion efficiency does not compensate for unresolved N uptake while one factor preserves the three efficiency ratios
+beer;barley;4;grain number;cgrain;cgrain;1.86721991701245;0.85;1.15;chargefruit;Angers_SC_Barley_2003_N0;TRUE;Start from the STICS standard barley slope of 0.036 and refine one parameter within 0.0306 to 0.0414 using sole-crop grain number only
+beer;barley;5;height;hautmax;hautmax;1.2;0.9;1.15;hauteur;Angers_SC_Barley_2003_N0;TRUE;Repeated height observations identify one height parameter
+beer;pea;1;harvest stage;stdrpdes;stdrpdes;0.6;0.85;1.15;irecs;Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Two unforced harvest stage observations support a narrow refinement
+beer;pea;2;leaf senescence;durvieF;durvieF;0.9;0.9;1.1;lai_n;Auzeville_SC_Pea_2012_N1;TRUE;Use only the complete whole USM at-potential dataset
+beer;pea;3;nitrogen fixation;fixmaxgr;fixmaxgr;0.6;0.8;1.2;Qfix;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Repeated fixation observations support fixmaxgr while fixmaxveg stays fixed
+beer;pea;4;nitrogen uptake;Vmax2;Vmax2;0.9;0.9;1.1;QNplante;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Three seasons support Vmax2 while inngrain2 stays fixed
+beer;pea;5;biomass;efcroi;efcroijuv,efcroiveg,efcroirepro;0.9;0.9;1.1;masec_n;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;One shared factor limits compensation among conversion efficiencies
+beer;pea;6;yield;vitircarbT;vitircarbT;1.1;0.95;1.05;mafruit;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Three yield observations permit only a very narrow refinement
+beer;fababean;1;nitrogen uptake;Vmax2;Vmax2;1.1;0.9;1.1;QNplante;Auzeville_SC_FabaBean_2006;TRUE;Crop N observations support one uptake parameter
+beer;fababean;2;height;hautmax;hautmax;1.2;0.9;1.15;hauteur;Auzeville_SC_FabaBean_2006;TRUE;Repeated height observations identify one height parameter
+beer;soybean;0;screened fixed state;fixed_yield;vitircarbT;1.1;1;1;;Auzeville_SC_Soybean_Late_2012;FALSE;Retain the screened yield value but do not fit it from one observation
+beer;soybean;1;phenology;stamflax;stamflax;1.4;0.85;1.15;ilaxs;Auzeville_SC_Soybean_Late_2012;TRUE;The observed unforced stage is identifiable while growth and stress parameters remain fixed
+beer;sunflower;1;phenology;stamflax;stamflax;1.2;0.9;1.1;ilaxs;Auzeville_SC_Sunflower_Early_2012;TRUE;The observed unforced stage is identifiable while growth and stress parameters remain fixed
+beer;wheat;1;light interception;extin;extin;1.155;0.9;1.1;fapar;Auzeville_SC_Wheat_2005_N0;TRUE;The 2005 fAPAR series supports one narrow extinction refinement
+beer;wheat;2;grain number;cgrain;cgrain;0.9;0.9;1.1;chargefruit;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2012_N1;TRUE;Two grain number observations support cgrain while nbgrmin stays fixed
+beer;wheat;3;yield;vitircarbT;vitircarbT;1.1;0.9;1.1;mafruit;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2006,Auzeville_SC_Wheat_2012_N1;TRUE;Three seasons support a narrow yield refinement
+beer;wheat;4;protein;vitirazo;vitirazo;0.9;0.9;1.1;CNgrain;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2012_N1;TRUE;Two protein observations support one narrow refinement
+radiative;barley;1;radiative geometry;ktrou;ktrou;1;0.9;1.05;fapar;Angers_SC_Barley_2003_N0;TRUE;Calibrate radiative geometry first and revisit it in the second complete pass
+radiative;barley;2;Beer fallback extinction;extin;extin;1;0.9;1.1;fapar;Angers_SC_Barley_2003_N0;TRUE;Re-estimate Beer fallback extinction after activating radiative transfer
+radiative;barley;3;height;hautmax;hautmax;1;0.9;1.15;hauteur;Angers_SC_Barley_2003_N0;TRUE;Canopy height controls radiative partitioning and must be consistent with observations
+radiative;barley;4;nitrogen uptake;Vmax2;Vmax2;1;0.9;1.1;QNplante;Angers_SC_Barley_2003_N0;TRUE;Re-estimate uptake after radiative geometry because Angers N0 retains soil N during reproductive stress despite no water stress or leaching
+radiative;barley;5;biomass;efcroi;efcroijuv,efcroiveg,efcroirepro;1;0.9;1.1;masec_n;Angers_SC_Barley_2003_N0;TRUE;Fit the shared biomass factor only after light and N uptake so it cannot compensate for unresolved stress
+radiative;barley;6;grain number;cgrain;cgrain;1;0.9;1.1;chargefruit;Angers_SC_Barley_2003_N0;TRUE;Re-estimate the standard-barley grain slope after radiative geometry and biomass while retaining sole-crop-only calibration
+radiative;pea;1;radiative geometry;ktrou;ktrou;1;0.95;1.1;fapar;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0;TRUE;Calibrate radiative geometry first and revisit it in the second complete pass
+radiative;pea;2;harvest stage;stdrpdes;stdrpdes;1;0.85;1.15;irecs;Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Verify the Beer harvest-stage estimate under the radiative model
+radiative;pea;3;leaf senescence;durvieF;durvieF;1;0.9;1.1;lai_n;Auzeville_SC_Pea_2012_N1;TRUE;Leaf duration affects LAI and therefore intercepted radiation
+radiative;pea;4;nitrogen fixation;fixmaxgr;fixmaxgr;1;0.8;1.2;Qfix;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Re-estimate fixation after the change in light and carbon supply
+radiative;pea;5;nitrogen uptake;Vmax2;Vmax2;1;0.9;1.1;QNplante;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Re-estimate nitrogen uptake after the change in intercepted radiation
+radiative;pea;6;biomass;efcroi;efcroijuv,efcroiveg,efcroirepro;1;0.9;1.1;masec_n;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Re-estimate the shared biomass conversion factor after light and nitrogen adjustments
+radiative;pea;7;yield;vitircarbT;vitircarbT;1;0.95;1.05;mafruit;Angers_SC_Pea_2003_N0,Auzeville_SC_Pea_2005_N0,Auzeville_SC_Pea_2012_N1;TRUE;Re-estimate yield after the radiative biomass calibration
+radiative;fababean;1;nitrogen uptake;Vmax2;Vmax2;1;0.9;1.1;QNplante;Auzeville_SC_FabaBean_2006;TRUE;No fAPAR data identify geometry but downstream nitrogen uptake must be checked
+radiative;fababean;2;height;hautmax;hautmax;1;0.9;1.15;hauteur;Auzeville_SC_FabaBean_2006;TRUE;Re-estimate observed height under the radiative model despite absent fAPAR data
+radiative;soybean;0;screened canopy shape;fixed_vlaimax;vlaimax;1.5;1;1;;Auzeville_SC_Soybean_Late_2012;FALSE;Fix vlaimax at 2.4 after V11 profile screening and comparison with the historical soybean calibration
+radiative;soybean;0;screened canopy shape;fixed_pentlaimax;pentlaimax;0.338461538461538;1;1;;Auzeville_SC_Soybean_Late_2012;FALSE;Fix pentlaimax at 2.2 because five LAI dates cannot identify all leaf-curve parameters simultaneously
+radiative;soybean;1;potential leaf expansion;dlaimaxbrut;dlaimaxbrut;1.35;0.9;1.1;lai_n;Auzeville_SC_Soybean_Late_2012;TRUE;Reduced absolute range 0.001215 to 0.001485 from V11 sole-crop profiles and the historical radiative estimate
+radiative;soybean;2;leaf senescence;durvieF;durvieF;0.696969696969697;0.869565217391304;1.1304347826087;lai_n;Auzeville_SC_Soybean_Late_2012;TRUE;Reduced absolute range 200 to 260 from late sole-crop LAI and rejection of persistent pathological canopies
+radiative;soybean;3;radiative geometry;rapforme;rapforme;1.1;0.85;1.2;fapar;Auzeville_SC_Soybean_Late_2012;TRUE;Estimate absolute range 0.4675 to 0.66 from sole-crop fAPAR only after LAI calibration
+radiative;sunflower;1;radiative geometry;rapforme;rapforme;1;0.9;1.05;fapar;Auzeville_SC_Sunflower_Early_2012;TRUE;Calibrate radiative geometry first and revisit it in the second complete pass
+radiative;sunflower;2;phenology;stamflax;stamflax;1;0.9;1.1;ilaxs;Auzeville_SC_Sunflower_Early_2012;TRUE;Verify the identifiable stage parameter under the radiative model
+radiative;wheat;1;radiative geometry;ktrou;ktrou;1;0.9;1;fapar;Auzeville_SC_Wheat_2005_N0;TRUE;Keep the one-sided geometry diagnostic and revisit it in the second complete pass
+radiative;wheat;2;Beer fallback extinction;extin;extin;1;0.9;1.1;fapar;Auzeville_SC_Wheat_2005_N0;TRUE;Re-estimate Beer fallback extinction after activating radiative transfer
+radiative;wheat;3;grain number;cgrain;cgrain;1;0.9;1.1;chargefruit;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2012_N1;TRUE;Re-estimate grain formation after the change in intercepted radiation and biomass
+radiative;wheat;4;yield;vitircarbT;vitircarbT;1;0.9;1.1;mafruit;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2006,Auzeville_SC_Wheat_2012_N1;TRUE;Re-estimate yield after the radiative biomass response
+radiative;wheat;5;protein;vitirazo;vitirazo;1;0.9;1.1;CNgrain;Auzeville_SC_Wheat_2005_N0,Auzeville_SC_Wheat_2012_N1;TRUE;Re-estimate grain nitrogen concentration after uptake and yield responses
