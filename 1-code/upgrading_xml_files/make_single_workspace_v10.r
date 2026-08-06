@@ -365,9 +365,14 @@ single_workspace_from_folders <- function(
     lapply(sol_nodes, function(sol_node) {
       # sol_node = sol_nodes[[1]]
       soil_name <- XML::xmlAttrs(sol_node)["nom"]
-      if (!(soil_name %in% existing_soil_names)) {
+      new_soil_name <- soil_rename[[soil_name]]
+      merged_soil_name <- if (is.null(new_soil_name)) {
+        soil_name
+      } else {
+        new_soil_name
+      }
+      if (!(merged_soil_name %in% existing_soil_names)) {
         # Rename soil if needed:
-        new_soil_name <- soil_rename[[soil_name]]
         if (!is.null(new_soil_name)) {
           XML::xmlAttrs(sol_node)["nom"] <- new_soil_name
           # Also need to update the usms.xml file accordingly:
@@ -390,7 +395,7 @@ single_workspace_from_folders <- function(
         }
         existing_soil_names <<- c(
           existing_soil_names,
-          XML::xmlAttrs(sol_node)["nom"]
+          merged_soil_name
         )
       }
     })

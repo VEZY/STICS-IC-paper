@@ -131,7 +131,7 @@ ini_files_rename <- list(
 soil_rename <- list(
   "toursoja2010" = "Auzeville_Sunflower_Soybean_2010",
   "toursoja2012" = "Auzeville_Sunflower_Soybean_2012",
-  "Clay-Sand_2003-2004" = "Angers_Clay_Sand_2003_2004",
+  "Clay-Sand_2003-2004" = "Angers_Clay_Loam_2003",
   "Sol_Auzevillle.2007" = "Auzeville_Fababean_Wheat_2007",
   "AuzAS13-N1" = "Auzeville_2012_AS13_N1",
   "AuzAS6-N0" = "Auzeville_2005_AS6_N0"
